@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Báo cáo Thực hành Vật lý Đại cương 2 — Bài 8: Cộng hưởng điện</title>
+  <style>
+    @page { size: A4; margin: 2cm 2cm 2cm 3cm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.48;
+      color: #111111;
+      background: #ffffff;
+      margin: 0 auto;
+    }
+    .header-box { text-align: center; border-bottom: 1.5px solid #1e293b; padding-bottom: 8pt; margin-bottom: 12pt; }
+    .header-sub { font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4pt; color: #334155; }
+    h1 { font-size: 18pt; text-transform: uppercase; margin: 6pt 0 4pt; }
+    h2 { font-size: 16pt; margin: 14pt 0 6pt; padding-bottom: 2pt; border-bottom: 1px solid #cbd5e1; break-after: avoid; }
+    h3 { font-size: 16pt; margin: 10pt 0 4pt; break-after: avoid; }
+    p, li { margin: 4pt 0; text-align: justify; }
+    ul, ol { margin: 4pt 0 8pt 22pt; padding: 0; }
+    .formula-box {
+      border: 1px solid #475569;
+      background: #fafafa;
+      padding: 6pt 10pt;
+      margin: 7pt 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.65;
+      break-inside: avoid;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2pt;
+      line-height: 1.08;
+      font-size: 0.9em;
+    }
+    .frac .num { padding: 0 3pt 1pt 3pt; border-bottom: 1px solid #111111; }
+    .frac .den { padding: 1pt 3pt 0 3pt; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 10pt; font-size: 13pt; break-inside: avoid; }
+    th, td { border: 1px solid #334155; padding: 3.5pt 5pt; text-align: center; }
+    th { background: #f1f5f9; font-weight: bold; }
+    td.left { text-align: left; }
+    .figure-box { border: 1px solid #94a3b8; background: #ffffff; padding: 8pt; margin: 10pt 0; text-align: center; break-inside: avoid; }
+    .figure-cap { font-size: 13.5pt; font-style: italic; color: #1e293b; margin-top: 5pt; }
+    .note-box { border-left: 3px solid #0284c7; background: #f8fafc; padding: 6pt 10pt; margin: 8pt 0; font-size: 14pt; }
+  </style>
+</head>
+<body>
+  <div class="header-box">
+    <div class="header-sub">Trường Đại học Khoa học Tự nhiên — ĐHQGHN (HUS) • Thực hành Vật lý Đại cương 2</div>
+    <h1>BÀI 8: CỘNG HƯỞNG ĐIỆN TRONG CÁC MẠCH ĐIỆN XOAY CHIỀU</h1>
+    <p style="text-align:center; font-size:14pt; font-style:italic; margin:0;">
+      Bản báo cáo hoàn chỉnh (Times New Roman 16pt) — Đã khóa số liệu Excel chuẩn, tách riêng 3 sơ đồ mạch học thuộc &amp; 2 đồ thị trở kháng
+    </p>
+  </div>
+
+  <h2>1. Mục đích thí nghiệm &amp; Công thức trọng tâm</h2>
+  <div class="formula-box">
+    <em>L</em><sub>500</sub> = 4,41 mH, &nbsp;&nbsp; <em>L</em><sub>1000</sub> = 17,64 mH, &nbsp;&nbsp;
+    <em>f</em><sub>R,lt</sub> = <span class="frac"><span class="num">1</span><span class="den">2π√(<em>LC</em>)</span></span>, &nbsp;&nbsp;
+    <em>Z</em><sub>tn</sub> = <span class="frac"><span class="num"><em>U</em><sub>E</sub> − <em>U</em><sub>R</sub></span><span class="den"><em>U</em><sub>R</sub></span></span> · <em>R</em>
+  </div>
+  <div class="formula-box">
+    Nối tiếp: <em>Z</em><sub>s,lt</sub> = |2π<em>fL</em> − <span class="frac"><span class="num">1</span><span class="den">2π<em>fC</em></span></span>|
+    &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    Song song: <em>Z</em><sub>p,lt</sub> = <span class="frac"><span class="num">1</span><span class="den">|<span class="frac"><span class="num">1</span><span class="den">2π<em>fL</em></span></span> − 2π<em>fC</em>|</span></span>
+  </div>
+
+  <h2>2. Hai sơ đồ mạch điện chuẩn giáo trình để học thuộc đi thi (1 mạch = 1 hình)</h2>
+
+  <!-- HÌNH 1: MẠCH RLC MẮC NỐI TIẾP (CHUẨN GIÁO TRÌNH HUS) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 560 320" width="90%" style="max-width:520px;">
+      <!-- Dây nguồn trên (từ Nguồn bên trái -> nút đỉnh -> chốt U_E bên phải) -->
+      <g stroke="#0f172a" stroke-width="2.2" fill="none">
+        <line x1="86" y1="42" x2="454" y2="42" />
+        <!-- Chốt nguồn trái trên & dưới + ký hiệu nguồn xoay chiều -->
+        <circle cx="80" cy="42" r="6" fill="#ffffff" />
+        <circle cx="80" cy="272" r="6" fill="#ffffff" />
+        <circle cx="80" cy="157" r="22" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
+        <path d="M 68 157 Q 74 146 80 157 T 92 157" stroke="#0284c7" stroke-width="2" />
+        <line x1="80" y1="48" x2="80" y2="135" />
+        <line x1="80" y1="179" x2="80" y2="266" />
+
+        <!-- Trục dọc chính ở giữa: nút đỉnh (260,42) -> L -> C -> nút U_R (260,188) -> R -> GND (260,272) -->
+        <circle cx="260" cy="42" r="4" fill="#0f172a" />
+        <line x1="260" y1="42" x2="260" y2="62" />
+        <!-- Cuộn cảm L (4 vòng dọc) -->
+        <path d="M 260,62 C 278,66 278,76 260,80 C 278,84 278,94 260,98 C 278,102 278,112 260,116 C 278,120 278,130 260,134" stroke="#c2410c" stroke-width="2.4" />
+        <line x1="260" y1="134" x2="260" y2="152" />
+        <!-- Tụ điện C (2 bản cực ngang) -->
+        <line x1="240" y1="152" x2="280" y2="152" stroke="#0284c7" stroke-width="3" />
+        <line x1="240" y1="164" x2="280" y2="164" stroke="#0284c7" stroke-width="3" />
+        <line x1="260" y1="164" x2="260" y2="206" />
+
+        <!-- Nút trích đo U_R kéo sang phải -->
+        <circle cx="260" cy="188" r="4" fill="#15803d" />
+        <line x1="260" y1="188" x2="392" y2="188" stroke="#15803d" stroke-width="2.2" />
+        <circle cx="398" cy="188" r="6" fill="#ffffff" stroke="#15803d" stroke-width="2.2" />
+
+        <!-- Điện trở mẫu R đặt sát GND -->
+        <rect x="247" y="206" width="26" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="2.2" />
+        <line x1="260" y1="254" x2="260" y2="272" />
+
+        <!-- Dây chung nối đất (GND) phía dưới -->
+        <line x1="86" y1="272" x2="454" y2="272" />
+        <circle cx="260" cy="272" r="4" fill="#0f172a" />
+        <!-- Ký hiệu tiếp đất GND -->
+        <line x1="260" y1="272" x2="260" y2="290" />
+        <line x1="242" y1="290" x2="278" y2="290" stroke-width="2.4" />
+        <line x1="248" y1="297" x2="272" y2="297" stroke-width="2.2" />
+        <line x1="254" y1="304" x2="266" y2="304" stroke-width="2" />
+
+        <!-- Chốt đo U_E & U_R bên phải (đều tham chiếu về dây chung GND) -->
+        <circle cx="460" cy="42" r="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" />
+        <circle cx="460" cy="272" r="6" fill="#ffffff" />
+        <circle cx="398" cy="272" r="6" fill="#ffffff" />
+        <!-- Mũi tên chỉ hiệu điện thế U_E và U_R -->
+        <line x1="460" y1="54" x2="460" y2="260" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4" />
+        <line x1="398" y1="200" x2="398" y2="260" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5,4" />
+      </g>
+      <g font-family="Times New Roman, serif" font-size="15" font-weight="bold" fill="#0f172a">
+        <text x="20" y="162" fill="#0284c7">Nguồn</text>
+        <text x="16" y="180" font-size="13" fill="#334155">(FG-7002C)</text>
+        <text x="292" y="102" fill="#c2410c">L</text>
+        <text x="292" y="163" fill="#0284c7">C</text>
+        <text x="220" y="236" fill="#b45309">R</text>
+        <text x="476" y="162" fill="#dc2626">U<tspan dy="4" font-size="11">E</tspan></text>
+        <text x="410" y="235" fill="#15803d">U<tspan dy="4" font-size="11">R</tspan></text>
+        <text x="286" y="302" font-size="13">GND (dây nối đất chung)</text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 1. Sơ đồ mạch RLC mắc nối tiếp (chuẩn giáo trình).</strong><br />
+      <span style="font-weight:normal; font-size:14pt;">
+        <em>Vai trò &amp; lý do mắc nối:</em> Cuộn cảm <em>L</em> và tụ điện <em>C</em> mắc nối tiếp tạo cộng hưởng điện áp tại <em>f</em><sub>R</sub>; điện trở mẫu <em>R</em> đặt sát dây nối đất <strong>GND</strong> để trích dòng qua <em>U</em><sub>R</sub> = <em>I·R</em> (cực đại tại <em>f</em><sub>R</sub>). Chốt <em>U</em><sub>E</sub> đo điện áp toàn mạch, chốt <em>U</em><sub>R</sub> đo điện áp trên <em>R</em>, chung một dây mát <strong>GND</strong> để hai kênh dao động ký không làm ngắn mạch <em>L</em> hoặc <em>C</em>.
+      </span>
+    </div>
+  </div>
+
+  <!-- HÌNH 2: MẠCH RLC MẮC SONG SONG (CHUẨN GIÁO TRÌNH HUS) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 560 320" width="90%" style="max-width:520px;">
+      <g stroke="#0f172a" stroke-width="2.2" fill="none">
+        <!-- Dây nguồn trên -> nút đỉnh -> chốt U_E -->
+        <line x1="86" y1="42" x2="454" y2="42" />
+        <circle cx="80" cy="42" r="6" fill="#ffffff" />
+        <circle cx="80" cy="272" r="6" fill="#ffffff" />
+        <circle cx="80" cy="157" r="22" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
+        <path d="M 68 157 Q 74 146 80 157 T 92 157" stroke="#0284c7" stroke-width="2" />
+        <line x1="80" y1="48" x2="80" y2="135" />
+        <line x1="80" y1="179" x2="80" y2="266" />
+
+        <!-- Nút đỉnh rẽ 2 nhánh song song L (trái x=210) và C (phải x=310) -->
+        <circle cx="260" cy="42" r="4" fill="#0f172a" />
+        <line x1="260" y1="42" x2="260" y2="66" />
+        <line x1="210" y1="66" x2="310" y2="66" />
+
+        <!-- Nhánh trái: Cuộn cảm L -->
+        <line x1="210" y1="66" x2="210" y2="82" />
+        <path d="M 210,82 C 228,86 228,96 210,100 C 228,104 228,114 210,118 C 228,122 228,132 210,136 C 228,140 228,150 210,154" stroke="#c2410c" stroke-width="2.4" />
+        <line x1="210" y1="154" x2="210" y2="174" />
+
+        <!-- Nhánh phải: Tụ điện C -->
+        <line x1="310" y1="66" x2="310" y2="112" />
+        <line x1="290" y1="112" x2="330" y2="112" stroke="#0284c7" stroke-width="3" />
+        <line x1="290" y1="124" x2="330" y2="124" stroke="#0284c7" stroke-width="3" />
+        <line x1="310" y1="124" x2="310" y2="174" />
+
+        <!-- Chập 2 nhánh tại nút trích đo U_R -->
+        <line x1="210" y1="174" x2="310" y2="174" />
+        <line x1="260" y1="174" x2="260" y2="206" />
+        <circle cx="260" cy="188" r="4" fill="#15803d" />
+        <line x1="260" y1="188" x2="392" y2="188" stroke="#15803d" stroke-width="2.2" />
+        <circle cx="398" cy="188" r="6" fill="#ffffff" stroke="#15803d" stroke-width="2.2" />
+
+        <!-- Điện trở mẫu R đặt sát GND -->
+        <rect x="247" y="206" width="26" height="48" fill="#fef3c7" stroke="#b45309" stroke-width="2.2" />
+        <line x1="260" y1="254" x2="260" y2="272" />
+
+        <!-- Dây chung nối đất (GND) phía dưới -->
+        <line x1="86" y1="272" x2="454" y2="272" />
+        <circle cx="260" cy="272" r="4" fill="#0f172a" />
+        <line x1="260" y1="272" x2="260" y2="290" />
+        <line x1="242" y1="290" x2="278" y2="290" stroke-width="2.4" />
+        <line x1="248" y1="297" x2="272" y2="297" stroke-width="2.2" />
+        <line x1="254" y1="304" x2="266" y2="304" stroke-width="2" />
+
+        <!-- Chốt đo U_E & U_R bên phải -->
+        <circle cx="460" cy="42" r="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" />
+        <circle cx="460" cy="272" r="6" fill="#ffffff" />
+        <circle cx="398" cy="272" r="6" fill="#ffffff" />
+        <line x1="460" y1="54" x2="460" y2="260" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4" />
+        <line x1="398" y1="200" x2="398" y2="260" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5,4" />
+      </g>
+      <g font-family="Times New Roman, serif" font-size="15" font-weight="bold" fill="#0f172a">
+        <text x="20" y="162" fill="#0284c7">Nguồn</text>
+        <text x="16" y="180" font-size="13" fill="#334155">(FG-7002C)</text>
+        <text x="176" y="124" fill="#c2410c">L</text>
+        <text x="340" y="124" fill="#0284c7">C</text>
+        <text x="220" y="236" fill="#b45309">R</text>
+        <text x="476" y="162" fill="#dc2626">U<tspan dy="4" font-size="11">E</tspan></text>
+        <text x="410" y="235" fill="#15803d">U<tspan dy="4" font-size="11">R</tspan></text>
+        <text x="286" y="302" font-size="13">GND (dây nối đất chung)</text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 2. Sơ đồ mạch RLC mắc song song — cụm (L ∥ C) nối tiếp R (chuẩn giáo trình).</strong><br />
+      <span style="font-weight:normal; font-size:14pt;">
+        <em>Vai trò &amp; lý do mắc nối:</em> Nhánh song song gồm cuộn <em>L</em> và tụ <em>C</em> đạt tổng trở cực đại tại <em>f</em><sub>R</sub> làm dòng tổng giảm nhỏ nhất; điện trở mẫu <em>R</em> đặt sát <strong>GND</strong> trích dòng qua <em>U</em><sub>R</sub> = <em>I·R</em> (đạt cực tiểu tại <em>f</em><sub>R</sub>). Khi đo pha chế độ X–Y, chỉ cần nối CH1 vào chốt <em>U</em><sub>E</sub> và CH2 vào chốt <em>U</em><sub>R</sub> chung dây <strong>GND</strong> phía dưới.
+      </span>
+    </div>
+  </div>
+
+  <h2>3. Bảng số liệu thực nghiệm đã khóa</h2>
+
+  <h3>3.1. Bảng 2, 3 &amp; 6 — Tần số cộng hưởng thực nghiệm vs Lý thuyết</h3>
+  <table>
+    <thead>
+      <tr><th>Tổ hợp (<em>N</em>, <em>C</em>)</th><th><em>L</em> (mH)</th><th><em>f</em><sub>R,lt</sub> (Hz)</th><th><em>f</em><sub>R,nt</sub> (Hz)</th><th>Sai số NT</th><th><em>f</em><sub>R,ss</sub> (Hz)</th><th>Sai số SS</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>500 vòng, 1,0 µF</td><td>4,41</td><td>2396,63</td><td><strong>2355,80</strong></td><td>−1,70%</td><td><strong>2318,00</strong></td><td>−3,28%</td></tr>
+      <tr><td>500 vòng, 4,7 µF</td><td>4,41</td><td>1105,48</td><td><strong>1110,90</strong></td><td>+0,49%</td><td><strong>1073,60</strong></td><td>−2,88%</td></tr>
+      <tr><td>1000 vòng, 1,0 µF</td><td>17,64</td><td>1198,31</td><td><strong>1178,00</strong></td><td>−1,70%</td><td><strong>1147,00</strong></td><td>−4,28%</td></tr>
+      <tr><td>1000 vòng, 4,7 µF</td><td>17,64</td><td>552,74</td><td><strong>556,95</strong></td><td>+0,76%</td><td><strong>508,00</strong></td><td>−8,09%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2. Bảng 4 &amp; 7 — Mạch nối tiếp &amp; Bảng 5 &amp; 8 — Mạch song song (<em>N</em> = 1000 vòng, <em>C</em> = 1,0 µF, <em>U</em><sub>E</sub> = 6,0 V)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2"><em>f</em> (Hz)</th>
+        <th colspan="3">Mạch nối tiếp — <em>Z</em><sub>s</sub> (Ω)</th>
+        <th colspan="3">Mạch song song — <em>Z</em><sub>p</sub> (Ω) (Đã chuẩn hóa theo Excel)</th>
+      </tr>
+      <tr><th><em>R</em> = 100 Ω</th><th><em>R</em> = 10 Ω</th><th>Lý thuyết</th><th><em>R</em> = 100 Ω</th><th><em>R</em> = 10 Ω</th><th>Lý thuyết</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>50</td><td>1900,0</td><td>1190,0</td><td>3177,6</td><td><strong>185,7</strong></td><td><strong>110,0</strong></td><td>5,6</td></tr>
+      <tr><td>200</td><td>445,5</td><td>390,0</td><td>773,6</td><td><strong>185,7</strong></td><td><strong>110,0</strong></td><td>22,8</td></tr>
+      <tr><td>500</td><td>114,3</td><td>177,5</td><td>262,9</td><td>215,8</td><td>177,5</td><td>67,1</td></tr>
+      <tr><td>1000</td><td>37,9</td><td>70,0</td><td>48,3</td><td>700,0</td><td>161,4</td><td>365,1</td></tr>
+      <tr><td><strong>1220 (<em>f</em><sub>R</sub>)</strong></td><td><strong>33,3</strong></td><td><strong>65,0</strong></td><td><strong>4,8</strong></td><td><strong>1100,0</strong></td><td><strong>590,0</strong></td><td><strong>3702,5</strong></td></tr>
+      <tr><td>1500</td><td>39,5</td><td>75,7</td><td>60,1</td><td>361,5</td><td>290,0</td><td>293,3</td></tr>
+      <tr><td>2000</td><td>66,7</td><td>110,0</td><td>142,1</td><td>215,8</td><td>190,0</td><td>124,1</td></tr>
+      <tr><td>5000</td><td>300,0</td><td>290,0</td><td>522,3</td><td><strong>150,0</strong></td><td><strong>110,0</strong></td><td>33,8</td></tr>
+      <tr><td>10000</td><td>650,0</td><td>590,0</td><td>1092,4</td><td>140,0</td><td>99,1</td><td>16,1</td></tr>
+      <tr><td>20000</td><td>1400,0</td><td>1190,0</td><td>2208,8</td><td><strong>135,3</strong></td><td><strong>90,0</strong></td><td>8,0</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ĐỒ THỊ 1 & 2: Zs(f) và Zp(f) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 600 230" width="94%" style="max-width:580px;">
+      <line x1="62" y1="18" x2="62" y2="190" stroke="#1e293b" stroke-width="1.5" />
+      <line x1="62" y1="190" x2="575" y2="190" stroke="#1e293b" stroke-width="1.5" />
+      <text x="55" y="194" text-anchor="end" font-size="10.5">0</text>
+      <text x="55" y="140" text-anchor="end" font-size="10.5">1000</text>
+      <text x="55" y="85" text-anchor="end" font-size="10.5">2000</text>
+      <text x="55" y="30" text-anchor="end" font-size="10.5">3000 Ω</text>
+      <!-- Trục log f từ 50 đến 20000 Hz -->
+      <text x="80" y="208" text-anchor="middle" font-size="10">50</text>
+      <text x="192" y="208" text-anchor="middle" font-size="10">200</text>
+      <text x="268" y="208" text-anchor="middle" font-size="10">500</text>
+      <text x="342" y="208" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">1220</text>
+      <text x="458" y="208" text-anchor="middle" font-size="10">5k</text>
+      <text x="562" y="208" text-anchor="middle" font-size="10">20k Hz</text>
+      <!-- Đường Zs lý thuyết (xám đứt), R=100 (xanh), R=10 (cam) -->
+      <polyline points="80,22 192,148 268,176 325,187 342,189 359,187 383,182 458,162 511,132 562,72" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3" />
+      <polyline points="80,87 192,166 268,184 325,188 342,188 359,188 383,186 458,174 511,155 562,114" fill="none" stroke="#0284c7" stroke-width="2.4" />
+      <polyline points="80,126 192,169 268,180 325,186 342,186 359,186 383,184 458,174 511,158 562,126" fill="none" stroke="#d97706" stroke-width="2" />
+      <text x="315" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0284c7">Mạch nối tiếp Z_s(f) — Cực tiểu tại f_R = 1220 Hz (Xanh: 100Ω | Cam: 10Ω | Đứt: LT)</text>
+    </svg>
+    <div class="figure-cap">Hình 4. Đồ thị đặc tuyến trở kháng Z<sub>s</sub>(f) của mạch RLC nối tiếp theo thang logarit tần số.</div>
+  </div>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 600 230" width="94%" style="max-width:580px;">
+      <line x1="62" y1="18" x2="62" y2="190" stroke="#1e293b" stroke-width="1.5" />
+      <line x1="62" y1="190" x2="575" y2="190" stroke="#1e293b" stroke-width="1.5" />
+      <text x="55" y="194" text-anchor="end" font-size="10.5">0</text>
+      <text x="55" y="135" text-anchor="end" font-size="10.5">400</text>
+      <text x="55" y="76" text-anchor="end" font-size="10.5">800</text>
+      <text x="55" y="25" text-anchor="end" font-size="10.5">1200 Ω</text>
+      <text x="80" y="208" text-anchor="middle" font-size="10">50</text>
+      <text x="192" y="208" text-anchor="middle" font-size="10">200</text>
+      <text x="268" y="208" text-anchor="middle" font-size="10">500</text>
+      <text x="342" y="208" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">1220</text>
+      <text x="458" y="208" text-anchor="middle" font-size="10">5k</text>
+      <text x="562" y="208" text-anchor="middle" font-size="10">20k Hz</text>
+      <!-- Đường Zp R=100 (xanh lá), R=10 (tím) -->
+      <polyline points="80,164 192,164 268,160 325,91 342,35 359,139 383,160 458,169 511,170 562,171" fill="none" stroke="#16a34a" stroke-width="2.4" />
+      <polyline points="80,174 192,174 268,165 325,167 342,107 359,149 383,163 458,174 511,176 562,177" fill="none" stroke="#7c3aed" stroke-width="2" />
+      <text x="315" y="28" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">Mạch song song Z_p(f) — Đỉnh cực đại tại f_R = 1220 Hz (Xanh lá: 100Ω = 1100Ω | Tím: 10Ω = 590Ω)</text>
+    </svg>
+    <div class="figure-cap">Hình 5. Đồ thị đặc tuyến trở kháng Z<sub>p</sub>(f) của mạch (L ∥ C) nối tiếp R theo thang logarit tần số.</div>
+  </div>
+
+  <h2>4. Biện luận sai số &amp; Kết luận</h2>
+  <div class="note-box">
+    <strong>Biện luận sai số vật lý:</strong> Công thức <em>Z</em> = (<em>U</em><sub>E</sub> − <em>U</em><sub>R</sub>)·<em>R</em> / <em>U</em><sub>R</sub> của giáo trình HUS là phép gần đúng vô hướng bỏ qua góc lệch pha giữa <em>u</em><sub>R</sub> và <em>u</em><sub>LC</sub> (công thức véctơ chuẩn là <em>Z</em><sub>véctơ</sub> = <em>R</em>√[(<em>U</em><sub>E</sub>/<em>U</em><sub>R</sub>)<sup>2</sup> − 1]). Đồng thời nội trở ra 50 Ω của <code>EZ FG-7002C</code> và điện trở thuần <em>r</em><sub>L</sub> của cuộn dây làm <em>Z</em><sub>s</sub> tại cộng hưởng còn 33,3–65,0 Ω (không về 0) và <em>Z</em><sub>p</sub> giới hạn ở 1100 Ω (không tiến ra vô cùng).
+  </div>
+  <p>
+    <strong>Kết luận:</strong> Thực nghiệm kiểm chứng chính xác đặc tính cộng hưởng lọc thông dải của mạch <em>RLC</em> nối tiếp (sai số <em>f</em><sub>R</sub> dưới 1,7%), lọc chặn dải của mạch (<em>L</em> ∥ <em>C</em>) nối tiếp <em>R</em> và hiện tượng đồng pha <em>φ</em> = 0° tại tần số cộng hưởng trên chế độ <code>X–Y</code> của dao động ký <code>OS-5030</code>.
+  </p>
+</body>
+</html>

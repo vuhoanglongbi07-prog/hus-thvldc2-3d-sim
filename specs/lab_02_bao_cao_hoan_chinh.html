@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài 2: Hiện tượng cảm ứng điện từ — Báo cáo hoàn chỉnh</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm 2cm 2cm 3cm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.42;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .page-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+    h1 {
+      font-size: 18pt;
+      text-align: center;
+      margin: 14px 0 10px;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: 16pt;
+      margin: 14px 0 6px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 16pt;
+      margin: 10px 0 4px;
+      color: #1e293b;
+      break-after: avoid;
+    }
+    p, li { margin: 4px 0; text-align: justify; }
+    ul, ol { margin: 4px 0 8px; padding-left: 24px; }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 14pt;
+      break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 5px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    td.left { text-align: left; }
+    .formula-box {
+      text-align: center;
+      margin: 8px 0;
+      font-style: italic;
+      break-inside: avoid;
+    }
+    .note-box {
+      background: #f8fafc;
+      border-left: 3px solid #334155;
+      padding: 6px 10px;
+      margin: 8px 0;
+      font-size: 14.5pt;
+      break-inside: avoid;
+    }
+    .chart-card {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      margin: 10px 0 14px;
+      break-inside: avoid;
+      background: #ffffff;
+    }
+    .chart-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 15pt;
+      margin-bottom: 4px;
+    }
+    .chart-caption {
+      text-align: center;
+      font-size: 13.5pt;
+      color: #334155;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="header-grid">
+    <div><strong>Họ và tên:</strong> Vũ Hoàng Long</div>
+    <div><strong>Môn:</strong> Thực hành Vật lý đại cương 2</div>
+    <div><strong>MSV:</strong> 25000741</div>
+    <div><strong>Mã lớp:</strong> PHY2308 8 (Chiều T4)</div>
+    <div><strong>Ngành:</strong> Công Nghệ Bán Dẫn</div>
+    <div><strong>GV hướng dẫn:</strong> PGS.TS Trịnh Thị Loan</div>
+  </div>
+
+  <h1>Bài 2: Hiện tượng cảm ứng điện từ</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:50%">Nhận xét của giảng viên về công việc chuẩn bị</th>
+        <th style="width:50%">Nhận xét của giảng viên về công việc thực hành và xử lý số liệu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="height:68px"></td>
+        <td style="height:68px"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1. Mục đích thí nghiệm</h2>
+  <ul>
+    <li>Khảo sát hiện tượng cảm ứng điện từ trong cuộn cảm đặt trong từ trường biến thiên theo thời gian.</li>
+    <li>Khảo sát định lượng sự phụ thuộc của biên độ suất điện động cảm ứng <i>U</i> theo 3 thông số: tiết diện cuộn cảm <i>A</i>, số vòng dây <i>N</i><sub>1</sub> và tốc độ biến thiên dòng điện <i>dI/dt</i> qua cuộn Solenoid.</li>
+    <li>Xác định hệ số góc thực nghiệm từ đồ thị, tính sai số và so sánh với giá trị lý thuyết.</li>
+  </ul>
+
+  <h2>2. Cơ sở lý thuyết</h2>
+  <p>Khi đặt cuộn cảm gồm <i>N</i><sub>1</sub> vòng dây, tiết diện <i>A</i> vuông góc với từ trường có cảm ứng từ <i>B</i>(<i>t</i>) biến thiên theo thời gian, từ thông gửi qua cuộn dây là <i>Φ</i> = <i>N</i><sub>1</sub>·<i>B</i>·<i>A</i>. Theo định luật Faraday, suất điện động cảm ứng xuất hiện ở hai đầu cuộn dây là:</p>
+  <div class="formula-box"><i>U</i> = − <i>dΦ/dt</i> = − <i>N</i><sub>1</sub> · <i>A</i> · <i>dB/dt</i> &nbsp;&nbsp;&nbsp;(1)</div>
+  <p>Cho dòng điện <i>I</i>(<i>t</i>) chạy qua cuộn Solenoid lõi không khí dài <i>L</i> = 0,41 m, gồm <i>N</i><sub>2</sub> = 120 vòng dây (đường kính <i>d</i> = 0,12 m). Cảm ứng từ gần đúng trong lòng Solenoid là:</p>
+  <div class="formula-box"><i>B</i> = <i>μ</i><sub>0</sub> · (<i>N</i><sub>2</sub> / <i>L</i>) · <i>I</i> &nbsp;&nbsp;&nbsp;(2), với <i>μ</i><sub>0</sub> = 4π × 10<sup>−7</sup> V·s/(A·m)</div>
+  <p>Thay (2) vào (1) thu được phương trình suất điện động cảm ứng trong thí nghiệm:</p>
+  <div class="formula-box"><i>U</i> = − <i>μ</i><sub>0</sub> · (<i>N</i><sub>2</sub> / <i>L</i>) · <i>A</i> · <i>N</i><sub>1</sub> · (<i>dI/dt</i>) &nbsp;&nbsp;&nbsp;(3)</div>
+
+  <h2>3. Dụng cụ và lắp đặt thí nghiệm</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">STT</th>
+        <th style="width:52%">Tên dụng cụ / Thiết bị</th>
+        <th style="width:28%">Thông số chính</th>
+        <th style="width:12%">Số lượng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td class="left">Bộ giao diện đo Sensor-CASSY 2</td><td class="left">Thu nhận tín hiệu nối máy tính</td><td>01</td></tr>
+      <tr><td>2</td><td class="left">Bộ cấp nguồn Power-CASSY</td><td class="left">Phát dòng tam giác tại ngõ U, I</td><td>01</td></tr>
+      <tr><td>3</td><td class="left">Phần mềm CASSY Lab 2 &amp; Máy tính</td><td class="left">Hiển thị &amp; phân tích đồ thị</td><td>01</td></tr>
+      <tr><td>4</td><td class="left">Hộp đo điện áp cỡ microvolt (µV box)</td><td class="left">Cắm cổng INPUT B (524040)</td><td>01</td></tr>
+      <tr><td>5</td><td class="left">Cuộn Solenoid lõi không khí</td><td class="left"><i>L</i> = 0,41 m; <i>N</i><sub>2</sub> = 120 vòng; <i>d</i> = 120 mm</td><td>01</td></tr>
+      <tr><td>6</td><td class="left">Giá đỡ Solenoid</td><td class="left">Giá mica cố định trên bàn</td><td>01</td></tr>
+      <tr><td>7</td><td class="left">Bộ 03 cuộn dây cảm ứng <i>N</i><sub>1</sub></td><td class="left">50×50; 30×50; 20×50 mm²</td><td>01 bộ</td></tr>
+      <tr><td>8</td><td class="left">Dây nối 100 cm (đỏ / xanh)</td><td class="left">02 dây đỏ, 02 dây xanh</td><td>04</td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>Đặt cuộn Solenoid lên giá mica; mắc 2 dây từ ngõ ra dòng của Power-CASSY nối tiếp với hai đầu cuộn Solenoid <i>N</i><sub>2</sub>.</li>
+    <li>Cắm hộp µV box vào cổng INPUT B của Sensor-CASSY 2; nối hai đầu cuộn cảm ứng <i>N</i><sub>1</sub> vào 2 lỗ của µV box (đo áp mạch hở kiểu Vôn kế mắc song song) và đặt cuộn <i>N</i><sub>1</sub> đồng trục tại tâm lòng Solenoid.</li>
+    <li>Mở CASSY Lab 2, chọn bài <i>Induce.labx</i>, chuẩn hóa điểm 0 cho hộp µV box trước khi bấm F9 đo.</li>
+  </ol>
+
+  <h2>4. Số liệu thực nghiệm (Khóa cứng từ bản đo gốc)</h2>
+
+  <h3>Bảng 2. Biên độ <i>U</i> theo tiết diện <i>A</i> (<i>N</i><sub>1</sub> = 300 vòng, <i>I</i><sub>max</sub> = 0,5000 A, <i>T</i> = 2,0000 s)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tiết diện <i>A</i> (m²)</th>
+        <th><i>U</i> Lần 1 (mV)</th>
+        <th><i>U</i> Lần 2 (mV)</th>
+        <th><i>U</i> Lần 3 (mV)</th>
+        <th><i>U</i><sub>tb</sub> (mV)</th>
+        <th>Độ lệch chuẩn <i>s<sub>U</sub></i> (mV)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0,0025</td><td>0,2525</td><td>0,2500</td><td>0,2455</td><td>0,2493</td><td>0,0035</td></tr>
+      <tr><td>0,0015</td><td>0,1480</td><td>0,1470</td><td>0,1450</td><td>0,1467</td><td>0,0015</td></tr>
+      <tr><td>0,0010</td><td>0,1000</td><td>0,0985</td><td>0,0995</td><td>0,0993</td><td>0,0008</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 3. Biên độ <i>U</i> theo số vòng dây <i>N</i><sub>1</sub> (<i>A</i> = 0,0025 m², <i>I</i><sub>max</sub> = 0,5000 A, <i>T</i> = 2,0000 s)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Số vòng <i>N</i><sub>1</sub> (vòng)</th>
+        <th><i>U</i> Lần 1 (mV)</th>
+        <th><i>U</i> Lần 2 (mV)</th>
+        <th><i>U</i> Lần 3 (mV)</th>
+        <th><i>U</i><sub>tb</sub> (mV)</th>
+        <th>Độ lệch chuẩn <i>s<sub>U</sub></i> (mV)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>300</td><td>0,2505</td><td>0,2485</td><td>0,2450</td><td>0,2480</td><td>0,0028</td></tr>
+      <tr><td>200</td><td>0,1665</td><td>0,1650</td><td>0,1630</td><td>0,1648</td><td>0,0018</td></tr>
+      <tr><td>100</td><td>0,0840</td><td>0,0840</td><td>0,0833</td><td>0,0838</td><td>0,0004</td></tr>
+    </tbody>
+  </table>
+  <div class="note-box">
+    <strong>Ghi chú đối chiếu:</strong> Tại hàng <i>N</i><sub>1</sub> = 100 vòng, lần 2: giữ nguyên 0,0840 mV theo báo cáo PDF chính thức (<i>U</i><sub>tb</sub> = 0,0838 mV); trong file Excel nháp ghi 0,08395 mV (cho <i>U</i><sub>tb</sub> = 0,08375 mV). Cột <i>N</i><sub>1</sub> đã chuẩn hóa về đúng 300; 200; 100 vòng.
+  </div>
+
+  <h3>Bảng 4. Biên độ <i>U</i> và tốc độ biến thiên <i>dI/dt</i> theo <i>I</i><sub>max</sub> (<i>A</i> = 0,0025 m², <i>N</i><sub>1</sub> = 300 vòng)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><i>I</i><sub>max</sub> (A)</th>
+        <th>0,1000</th><th>0,2000</th><th>0,3000</th><th>0,4000</th><th>0,5000</th>
+        <th>0,6000</th><th>0,7000</th><th>0,8000</th><th>0,9000</th><th>1,0000</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><i>dI/dt</i> (A/s)</strong></td>
+        <td>0,1960</td><td>0,3950</td><td>0,5860</td><td>0,7710</td><td>0,9990</td>
+        <td>1,1840</td><td>1,3720</td><td>1,5910</td><td>1,8390</td><td>1,9910</td>
+      </tr>
+      <tr>
+        <td><strong><i>U</i> (mV)</strong></td>
+        <td>0,0490</td><td>0,0988</td><td>0,1505</td><td>0,1995</td><td>0,2480</td>
+        <td>0,3040</td><td>0,3500</td><td>0,4070</td><td>0,4480</td><td>0,5051</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Xử lý số liệu và đồ thị chuẩn</h2>
+  <p><strong>1) Giải thích xung vuông <i>U</i>(<i>t</i>) khi dòng <i>I</i>(<i>t</i>) dạng tam giác:</strong> Trong mỗi nửa chu kỳ Δ<i>t</i> = <i>T</i>/2 = 1,0000 s, dòng điện biến thiên đều từ −<i>I</i><sub>max</sub> đến +<i>I</i><sub>max</sub> (Δ<i>I</i> = 2<i>I</i><sub>max</sub>), nên tốc độ biến thiên có độ lớn không đổi |<i>dI/dt</i>| = 4<i>I</i><sub>max</sub>/<i>T</i> = 4 × 0,5000 / 2,0000 = 1,0000 A/s. Khi <i>I</i>(<i>t</i>) tăng đều, <i>U</i>(<i>t</i>) = −<i>U</i><sub>0</sub> âm không đổi; khi <i>I</i>(<i>t</i>) giảm đều, <i>U</i>(<i>t</i>) = +<i>U</i><sub>0</sub> dương không đổi, tạo thành đồ thị xung vuông. Độ vát cạnh và trễ nhẹ ở điểm đảo chiều là do độ tự cảm mạch và bộ lọc thông thấp của hộp µV box.</p>
+
+  <p><strong>2) Hồi quy tuyến tính 3 đồ thị (bình phương tối thiểu, dấu phẩy thập phân):</strong></p>
+
+  <!-- Đồ thị 1: U(A) -->
+  <div class="chart-card">
+    <div class="chart-title">Đồ thị 1: Sự phụ thuộc của biên độ <i>U</i><sub>tb</sub> theo tiết diện <i>A</i> (<i>N</i><sub>1</sub> = 300 vòng)</div>
+    <svg viewBox="0 0 640 275" width="100%" aria-label="Đồ thị U theo A">
+      <rect x="0" y="0" width="640" height="275" fill="#ffffff" />
+      <!-- Grid & Axes: x from 0.0005 to 0.0028 -> px 80..600; y from 0 to 0.30 -> py 225..30 -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="80" y1="30" x2="600" y2="30" /><line x1="80" y1="62.5" x2="600" y2="62.5" />
+        <line x1="80" y1="95" x2="600" y2="95" /><line x1="80" y1="127.5" x2="600" y2="127.5" />
+        <line x1="80" y1="160" x2="600" y2="160" /><line x1="80" y1="192.5" x2="600" y2="192.5" />
+        <line x1="166.7" y1="30" x2="166.7" y2="225" /><line x1="253.3" y1="30" x2="253.3" y2="225" />
+        <line x1="340" y1="30" x2="340" y2="225" /><line x1="426.7" y1="30" x2="426.7" y2="225" />
+        <line x1="513.3" y1="30" x2="513.3" y2="225" /><line x1="600" y1="30" x2="600" y2="225" />
+      </g>
+      <line x1="80" y1="225" x2="600" y2="225" stroke="#0f172a" stroke-width="1.5" />
+      <line x1="80" y1="30" x2="80" y2="225" stroke="#0f172a" stroke-width="1.5" />
+      <!-- Y ticks -->
+      <g font-size="11" fill="#0f172a" text-anchor="end" font-family="Times New Roman, serif">
+        <text x="74" y="229">0,00</text><text x="74" y="196.5">0,05</text><text x="74" y="164">0,10</text>
+        <text x="74" y="131.5">0,15</text><text x="74" y="99">0,20</text><text x="74" y="66.5">0,25</text><text x="74" y="34">0,30</text>
+      </g>
+      <!-- X ticks: 0.0000 to 0.0030 -->
+      <g font-size="11" fill="#0f172a" text-anchor="middle" font-family="Times New Roman, serif">
+        <text x="80" y="241">0,0000</text><text x="166.7" y="241">0,0005</text><text x="253.3" y="241">0,0010</text>
+        <text x="340" y="241">0,0015</text><text x="426.7" y="241">0,0020</text><text x="513.3" y="241">0,0025</text><text x="600" y="241">0,0030</text>
+      </g>
+      <text x="340" y="262" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Times New Roman, serif">Tiết diện A (m²)</text>
+      <text x="22" y="128" text-anchor="middle" font-size="12.5" font-weight="bold" transform="rotate(-90 22 128)" font-family="Times New Roman, serif">U_tb (mV)</text>
+      <!-- Regression line: A=0.0010 -> x=253.33, y=161.2; A=0.0025 -> x=513.33, y=63.33 -->
+      <line x1="230" y1="170.0" x2="535" y2="54.7" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+      <!-- Data points: (0.0010, 0.0993)->(253.3, 160.45); (0.0015, 0.1467)->(340, 129.65); (0.0025, 0.2493)->(513.3, 62.95) -->
+      <circle cx="253.3" cy="160.45" r="4.5" fill="#1d4ed8" />
+      <circle cx="340" cy="129.65" r="4.5" fill="#1d4ed8" />
+      <circle cx="513.3" cy="62.95" r="4.5" fill="#1d4ed8" />
+      <!-- Legend -->
+      <rect x="96" y="38" width="248" height="58" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+      <circle cx="110" cy="53" r="4" fill="#1d4ed8" />
+      <text x="122" y="57" font-size="11.5" font-family="Times New Roman, serif">Số liệu đo gốc U_tb</text>
+      <line x1="103" y1="73" x2="119" y2="73" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+      <text x="122" y="77" font-size="11.5" font-family="Times New Roman, serif">y = 100,381x − 0,0022 | R² = 0,9996</text>
+    </svg>
+    <div class="chart-caption">Hệ số góc thực nghiệm: <i>a</i><sub>tn1</sub> = (100,4 ± 2,0) mV/m² — Lý thuyết (<i>dI/dt</i> = 1,0000 A/s): 110,34 mV/m² (lệch 9,02%).</div>
+  </div>
+
+  <!-- Đồ thị 2: U(N1) -->
+  <div class="chart-card">
+    <div class="chart-title">Đồ thị 2: Sự phụ thuộc của biên độ <i>U</i><sub>tb</sub> theo số vòng dây <i>N</i><sub>1</sub> (<i>A</i> = 0,0025 m²)</div>
+    <svg viewBox="0 0 640 275" width="100%" aria-label="Đồ thị U theo N1">
+      <rect x="0" y="0" width="640" height="275" fill="#ffffff" />
+      <!-- X: 0..350 -> 80..600; Y: 0..0.30 -> 225..30 -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="80" y1="30" x2="600" y2="30" /><line x1="80" y1="62.5" x2="600" y2="62.5" />
+        <line x1="80" y1="95" x2="600" y2="95" /><line x1="80" y1="127.5" x2="600" y2="127.5" />
+        <line x1="80" y1="160" x2="600" y2="160" /><line x1="80" y1="192.5" x2="600" y2="192.5" />
+        <line x1="154.3" y1="30" x2="154.3" y2="225" /><line x1="228.6" y1="30" x2="228.6" y2="225" />
+        <line x1="302.9" y1="30" x2="302.9" y2="225" /><line x1="377.1" y1="30" x2="377.1" y2="225" />
+        <line x1="451.4" y1="30" x2="451.4" y2="225" /><line x1="525.7" y1="30" x2="525.7" y2="225" />
+        <line x1="600" y1="30" x2="600" y2="225" />
+      </g>
+      <line x1="80" y1="225" x2="600" y2="225" stroke="#0f172a" stroke-width="1.5" />
+      <line x1="80" y1="30" x2="80" y2="225" stroke="#0f172a" stroke-width="1.5" />
+      <g font-size="11" fill="#0f172a" text-anchor="end" font-family="Times New Roman, serif">
+        <text x="74" y="229">0,00</text><text x="74" y="196.5">0,05</text><text x="74" y="164">0,10</text>
+        <text x="74" y="131.5">0,15</text><text x="74" y="99">0,20</text><text x="74" y="66.5">0,25</text><text x="74" y="34">0,30</text>
+      </g>
+      <g font-size="11" fill="#0f172a" text-anchor="middle" font-family="Times New Roman, serif">
+        <text x="80" y="241">0</text><text x="154.3" y="241">50</text><text x="228.6" y="241">100</text>
+        <text x="302.9" y="241">150</text><text x="377.1" y="241">200</text><text x="451.4" y="241">250</text>
+        <text x="525.7" y="241">300</text><text x="600" y="241">350</text>
+      </g>
+      <text x="340" y="262" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Times New Roman, serif">Số vòng dây N₁ (vòng)</text>
+      <text x="22" y="128" text-anchor="middle" font-size="12.5" font-weight="bold" transform="rotate(-90 22 128)" font-family="Times New Roman, serif">U_tb (mV)</text>
+      <!-- Points: N1=100->(228.6, 170.55); N1=200->(377.1, 117.86); N1=300->(525.7, 63.8) -->
+      <line x1="205" y1="179.0" x2="555" y2="53.1" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+      <circle cx="228.6" cy="170.55" r="4.5" fill="#1d4ed8" />
+      <circle cx="377.1" cy="117.86" r="4.5" fill="#1d4ed8" />
+      <circle cx="525.7" cy="63.8" r="4.5" fill="#1d4ed8" />
+      <rect x="96" y="38" width="262" height="58" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+      <circle cx="110" cy="53" r="4" fill="#1d4ed8" />
+      <text x="122" y="57" font-size="11.5" font-family="Times New Roman, serif">Số liệu đo gốc U_tb (đã chuẩn hóa trục N₁)</text>
+      <line x1="103" y1="73" x2="119" y2="73" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+      <text x="122" y="77" font-size="11.5" font-family="Times New Roman, serif">y = 0,000821x + 0,0013 | R² = 0,99995</text>
+    </svg>
+    <div class="chart-caption">Hệ số góc thực nghiệm: <i>a</i><sub>tn2</sub> = (0,000821 ± 0,000006) mV/vòng — Lý thuyết: 0,0009195 mV/vòng (lệch 10,69%).</div>
+  </div>
+
+  <!-- Đồ thị 3: U(dI/dt) -->
+  <div class="chart-card">
+    <div class="chart-title">Đồ thị 3: Sự phụ thuộc của biên độ <i>U</i> theo tốc độ biến thiên <i>dI/dt</i> (<i>A</i> = 0,0025 m², <i>N</i><sub>1</sub> = 300 vòng)</div>
+    <svg viewBox="0 0 640 275" width="100%" aria-label="Đồ thị U theo dI/dt">
+      <rect x="0" y="0" width="640" height="275" fill="#ffffff" />
+      <!-- X: 0..2.2 -> 80..600; Y: 0..0.60 -> 225..30 -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="80" y1="30" x2="600" y2="30" /><line x1="80" y1="62.5" x2="600" y2="62.5" />
+        <line x1="80" y1="95" x2="600" y2="95" /><line x1="80" y1="127.5" x2="600" y2="127.5" />
+        <line x1="80" y1="160" x2="600" y2="160" /><line x1="80" y1="192.5" x2="600" y2="192.5" />
+        <line x1="198.2" y1="30" x2="198.2" y2="225" /><line x1="316.4" y1="30" x2="316.4" y2="225" />
+        <line x1="434.5" y1="30" x2="434.5" y2="225" /><line x1="552.7" y1="30" x2="552.7" y2="225" />
+      </g>
+      <line x1="80" y1="225" x2="600" y2="225" stroke="#0f172a" stroke-width="1.5" />
+      <line x1="80" y1="30" x2="80" y2="225" stroke="#0f172a" stroke-width="1.5" />
+      <g font-size="11" fill="#0f172a" text-anchor="end" font-family="Times New Roman, serif">
+        <text x="74" y="229">0,00</text><text x="74" y="196.5">0,10</text><text x="74" y="164">0,20</text>
+        <text x="74" y="131.5">0,30</text><text x="74" y="99">0,40</text><text x="74" y="66.5">0,50</text><text x="74" y="34">0,60</text>
+      </g>
+      <g font-size="11" fill="#0f172a" text-anchor="middle" font-family="Times New Roman, serif">
+        <text x="80" y="241">0,0</text><text x="198.2" y="241">0,5</text><text x="316.4" y="241">1,0</text>
+        <text x="434.5" y="241">1,5</text><text x="552.7" y="241">2,0</text>
+      </g>
+      <text x="340" y="262" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Times New Roman, serif">Tốc độ biến thiên dI/dt (A/s)</text>
+      <text x="22" y="128" text-anchor="middle" font-size="12.5" font-weight="bold" transform="rotate(-90 22 128)" font-family="Times New Roman, serif">U (mV)</text>
+      <line x1="115" y1="211.3" x2="575" y2="54.2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4" />
+      <circle cx="126.3" cy="209.1" r="4" fill="#1d4ed8" />
+      <circle cx="173.4" cy="192.9" r="4" fill="#1d4ed8" />
+      <circle cx="218.5" cy="176.1" r="4" fill="#1d4ed8" />
+      <circle cx="262.2" cy="160.2" r="4" fill="#1d4ed8" />
+      <circle cx="316.1" cy="144.4" r="4" fill="#1d4ed8" />
+      <circle cx="359.9" cy="126.2" r="4" fill="#1d4ed8" />
+      <circle cx="404.3" cy="111.3" r="4" fill="#1d4ed8" />
+      <circle cx="456.1" cy="92.7" r="4" fill="#1d4ed8" />
+      <circle cx="514.7" cy="79.4" r="4" fill="#1d4ed8" />
+      <circle cx="550.6" cy="60.8" r="4" fill="#1d4ed8" />
+      <rect x="96" y="38" width="256" height="58" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+      <circle cx="110" cy="53" r="4" fill="#1d4ed8" />
+      <text x="122" y="57" font-size="11.5" font-family="Times New Roman, serif">Số liệu đo gốc U (10 mức I_max)</text>
+      <line x1="103" y1="73" x2="119" y2="73" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+      <text x="122" y="77" font-size="11.5" font-family="Times New Roman, serif">y = 0,2503x + 0,0025 | R² = 0,9982</text>
+    </svg>
+    <div class="chart-caption">Hệ số góc thực nghiệm: <i>a</i><sub>tn3</sub> = (0,250 ± 0,004) mV/(A/s) [1σ] / (0,250 ± 0,009) mV/(A/s) [95%] — Lý thuyết: 0,2758 mV/(A/s) (lệch 9,25%).</div>
+  </div>
+
+  <h3>Bảng 5. Tổng hợp và so sánh hệ số góc của 3 đường thẳng</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Chỉ số so sánh</th>
+        <th>Đường <i>U</i>(<i>A</i>) (mV/m²)</th>
+        <th>Đường <i>U</i>(<i>N</i><sub>1</sub>) (mV/vòng)</th>
+        <th>Đường <i>U</i>(<i>dI/dt</i>) (mV/(A/s))</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="left"><strong>Hệ số góc thực nghiệm</strong></td>
+        <td>100,4 ± 2,0</td>
+        <td>0,000821 ± 0,000006</td>
+        <td>0,250 ± 0,004 (1σ) / ± 0,009 (95%)</td>
+      </tr>
+      <tr>
+        <td class="left"><strong>Hệ số góc lý thuyết</strong> (<i>dI/dt</i> = 1,0000 A/s)</td>
+        <td>110,34<br /><i>(hoặc 110,23 tại 0,9990 A/s)</i></td>
+        <td>0,0009195<br /><i>(hoặc 0,0009186 tại 0,9990 A/s)</i></td>
+        <td>0,2758</td>
+      </tr>
+      <tr>
+        <td class="left"><strong>Độ lệch tương đối (%)</strong></td>
+        <td>9,02%<br /><i>(hoặc 8,93%)</i></td>
+        <td>10,69%<br /><i>(hoặc 10,60%)</i></td>
+        <td>9,25%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Nhận xét và biện luận sai số</h2>
+  <ul>
+    <li>Cả ba đường thực nghiệm đều tuyến tính rất tốt (<i>R</i>² từ 0,9982 đến 0,99995), xác nhận định luật Faraday <i>U</i> ∝ <i>A</i> · <i>N</i><sub>1</sub> · (<i>dI/dt</i>).</li>
+    <li><strong>Nguyên nhân độ dốc thực nghiệm thấp hơn lý thuyết (~9–11%):</strong> (1) Solenoid có chiều dài hữu hạn <i>L</i> = 0,41 m và đường kính <i>d</i> = 0,12 m nên từ trường tại tâm giảm theo hệ số <i>k</i> = <i>L</i>/√(<i>L</i>²+<i>d</i>²) = 0,9597 (giảm sẵn 4,03%), cộng thêm độ tản mạn ở hai đầu cuộn <i>N</i><sub>1</sub>; (2) Sai lệch nhẹ khi đặt cuộn <i>N</i><sub>1</sub> hơi lệch tâm hoặc nghiêng góc <i>θ</i>; (3) Tín hiệu cỡ fraction mV dễ bị ảnh hưởng bởi điện trở tiếp xúc chốt cắm, độ trôi điểm 0 hộp µV box và thao tác chọn vùng hồi quy trên CASSY Lab 2.</li>
+    <li><strong>Lưu ý ảnh chụp CASSY Lab 2 (nếu chèn thêm vào bản Word):</strong> Cắt bỏ viền đen ngoài màn hình, xoay thẳng khung lưới và ghi chú thích rõ đường tam giác <i>I</i><sub>2</sub>(<i>t</i>), đường xung vuông <i>U</i><sub>B1</sub>(<i>t</i>) và giá trị đo <i>Draw Mean</i> dưới từng ảnh.</li>
+  </ul>
+</div>
+</body>
+</html>

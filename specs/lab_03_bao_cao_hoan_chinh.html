@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Thực Hành Vật Lý Đại Cương II - Bài 3 (HUS)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 20mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.48;
+      color: #111827;
+      background: #ffffff;
+      margin: 0;
+      padding: 24px 36px;
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h1, h2, h3 {
+      font-family: "Times New Roman", Times, serif;
+      color: #0f172a;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h1 {
+      font-size: 20pt;
+      text-align: center;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 16pt;
+      font-weight: bold;
+      margin-bottom: 14px;
+      color: #1e293b;
+    }
+    h2 {
+      font-size: 16.5pt;
+      border-bottom: 1.5px solid #334155;
+      padding-bottom: 3px;
+    }
+    h3 {
+      font-size: 16pt;
+    }
+    p, li {
+      font-size: 16pt;
+      margin: 6px 0;
+      text-align: justify;
+    }
+    .meta-box {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+    .meta-box p {
+      margin: 3px 0;
+      text-align: left;
+    }
+    .formula-box {
+      border-left: 3px solid #1d4ed8;
+      background: #f8fafc;
+      padding: 10px 14px;
+      margin: 10px 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.75;
+    }
+    .formula-stack {
+      border-left: 3px solid #1d4ed8;
+      background: #f8fafc;
+      padding: 10px 16px;
+      margin: 10px 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 2.05;
+      page-break-inside: avoid;
+    }
+    .math-text {
+      font-style: normal;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.88em;
+    }
+    .frac .num {
+      padding: 0 4px 2px 4px;
+      border-bottom: 1px solid #0f172a;
+    }
+    .frac .den {
+      padding: 2px 4px 0 4px;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      vertical-align: middle;
+    }
+    .sqrt .rad {
+      font-style: normal;
+      margin-right: 1px;
+    }
+    .sqrt .radicand {
+      border-top: 1px solid #0f172a;
+      padding: 0 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 14pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #475569;
+      padding: 5px 7px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: bold;
+    }
+    .left {
+      text-align: left;
+    }
+    .note {
+      font-size: 14.5pt;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px dashed #64748b;
+      padding: 8px 12px;
+      margin: 8px 0 14px 0;
+      text-align: justify;
+    }
+    .chart-block {
+      margin: 16px 0;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .chart-title {
+      font-size: 15.5pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .chart-caption {
+      font-size: 14pt;
+      text-align: center;
+      font-style: italic;
+      color: #334155;
+      margin-top: 4px;
+    }
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      font-family: "Times New Roman", Times, serif;
+    }
+    .result-highlight {
+      border: 1.5px solid #0f766e;
+      background: #f0fdfa;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>BÁO CÁO THỰC HÀNH VẬT LÝ ĐẠI CƯƠNG II</h1>
+  <div class="subtitle">
+    BÀI 3: CHUYỂN ĐỘNG CỦA ĐIỆN TỬ TRONG ĐIỆN – TỪ TRƯỜNG, XÁC ĐỊNH TỈ SỐ
+    <span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>
+  </div>
+
+  <div class="meta-box">
+    <p><strong>Sinh viên thực hiện:</strong> Vũ Hoàng Long &nbsp;|&nbsp; <strong>MSV:</strong> 25000741 &nbsp;|&nbsp; <strong>Ngành:</strong> Công Nghệ Bán Dẫn</p>
+    <p><strong>Lớp học phần:</strong> PHY2308 8 (Chiều Thứ 4) &nbsp;|&nbsp; <strong>Giảng viên hướng dẫn:</strong> PGS.TS Trịnh Thị Loan</p>
+    <p><strong>Cấu hình số liệu:</strong> Khóa cứng 100% số đo gốc từ <em>số liệu bài 3 chuẩn.xlsx</em> (Phương án A); chuẩn công thức sách hướng dẫn HUS (<em>d</em> = 0,055 m; <em>R</em> = 0,067 m; <em>C</em><sub>B</sub> = 4,2945 × 10<sup>−3</sup> T/A; <em>E</em><sub>lt</sub> = 0,75 · <span class="frac"><span class="num"><em>U</em><sub>p</sub></span><span class="den"><em>d</em></span></span>).</p>
+  </div>
+
+  <h2>I. MỤC ĐÍCH THÍ NGHIỆM</h2>
+  <ul>
+    <li>Khảo sát quỹ đạo chùm điện tử trong điện trường đều (khi đặt hiệu điện thế <em>U</em><sub>p</sub> giữa hai bản tụ phẳng), trong từ trường đều (khi cấp dòng <em>I</em> qua cặp cuộn dây Helmholtz), và trong điện – từ trường vuông góc nhau (bộ lọc vận tốc).</li>
+    <li>Xác định điện tích riêng <span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span> của điện tử bằng phương pháp quỹ đạo tròn và phương pháp bộ lọc vận tốc; so sánh với giá trị chuẩn (<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>lt</sub> = 1,7588 × 10<sup>11</sup> C/kg và phân tích nguyên nhân sai số thực nghiệm.</li>
+  </ul>
+
+  <h2>II. CƠ SỞ LÝ THUYẾT VÀ HỆ THỐNG CÔNG THỨC CHUẨN</h2>
+  <p><strong>1. Trong điện trường đều (<em>U</em><sub>p</sub> ≠ 0, <em>I</em> = 0 A):</strong> Điện tử được gia tốc qua hiệu điện thế anốt <em>U</em><sub>A</sub> đạt vận tốc ban đầu:</p>
+  <div class="formula-stack">
+    <em>v</em><sub>0</sub> = <span class="sqrt"><span class="rad">√</span><span class="radicand">2 · <span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span> · <em>U</em><sub>A</sub></span></span>
+  </div>
+  <p>Khi bay vào vùng tụ phẳng có khoảng cách hai bản tụ <em>d</em> = 0,055 m và điện trường hiệu chỉnh hiệu ứng biên <em>E</em><sub>lt</sub> = 0,75 · <span class="frac"><span class="num"><em>U</em><sub>p</sub></span><span class="den"><em>d</em></span></span>, quỹ đạo là một nhánh parabol:</p>
+  <div class="formula-stack">
+    <em>y</em> = <span class="frac"><span class="num"><em>e · E</em></span><span class="den">2 · <em>m · v</em><sub>0</sub><sup>2</sup></span></span> · <em>x</em><sup>2</sup> = <span class="frac"><span class="num"><em>E</em></span><span class="den">4 · <em>U</em><sub>A</sub></span></span> · <em>x</em><sup>2</sup> = <em>k</em><sub>E</sub> · <em>x</em><sup>2</sup>
+    <br />
+    ⇒ &nbsp; <em>E</em><sub>đo</sub> = 4 · <em>U</em><sub>A</sub> · <em>k</em><sub>E</sub> <span class="math-text">(V/m)</span>
+  </div>
+
+  <p><strong>2. Trong từ trường đều (<em>U</em><sub>p</sub> = 0 V, <em>I</em> ≠ 0 A):</strong> Cặp cuộn dây Helmholtz gồm <em>N</em> = 320 vòng mỗi cuộn, bán kính trung bình <em>R</em> = 0,067 m đặt cách nhau một khoảng bằng <em>R</em>, tạo cảm ứng từ đều tại vùng tâm:</p>
+  <div class="formula-stack">
+    <em>B</em> = <em>C</em><sub>B</sub> · <em>I</em>, &nbsp;&nbsp; với &nbsp;&nbsp; <em>C</em><sub>B</sub> = μ<sub>0</sub> · (<span class="frac"><span class="num">4</span><span class="den">5</span></span>)<sup>3/2</sup> · <span class="frac"><span class="num"><em>N</em></span><span class="den"><em>R</em></span></span> ≈ 4,2945 × 10<sup>−3</sup> <span class="math-text">T/A</span>
+  </div>
+  <p>Lực Lorentz bẻ cong chùm tia thành cung tròn bán kính <em>r</em> = <span class="frac"><span class="num"><em>x</em><sup>2</sup> + <em>y</em><sup>2</sup></span><span class="den">2<em>y</em></span></span>:</p>
+  <div class="formula-stack">
+    <em>r</em> = <span class="frac"><span class="num">1</span><span class="den"><em>B</em></span></span> · <span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">2 · <em>U</em><sub>A</sub></span><span class="den"><em>e/m</em></span></span></span></span>
+    &nbsp;&nbsp;⇒&nbsp;&nbsp;
+    <span class="frac"><span class="num">1</span><span class="den"><em>r̄</em><sup>2</sup></span></span> = <span class="frac"><span class="num">(<em>e/m</em>) · <em>C</em><sub>B</sub><sup>2</sup></span><span class="den">2 · <em>U</em><sub>A</sub></span></span> · <em>I</em><sup>2</sup> = <em>k</em><sub>r</sub> · <em>I</em><sup>2</sup>
+    <br />
+    ⇒ &nbsp; (<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>1</sub> = <span class="frac"><span class="num">2 · <em>U</em><sub>A</sub> · <em>k</em><sub>r</sub></span><span class="den"><em>C</em><sub>B</sub><sup>2</sup></span></span>
+  </div>
+
+  <p><strong>3. Trong điện – từ trường vuông góc (bộ lọc vận tốc):</strong> Khi cân bằng lực điện và lực Lorentz sao cho chùm tia đi thẳng (<em>y</em> = 0 cm), ta có <em>v</em><sub>0</sub> = <span class="frac"><span class="num"><em>E</em></span><span class="den"><em>B</em></span></span>, suy ra mối liên hệ tuyến tính giữa <span class="frac"><span class="num">1</span><span class="den"><em>U</em><sub>A</sub></span></span> và <em>Ī</em><sup>2</sup>:</p>
+  <div class="formula-stack">
+    <span class="frac"><span class="num">1</span><span class="den"><em>U</em><sub>A</sub></span></span> = <span class="frac"><span class="num">2 · (<em>e/m</em>) · <em>C</em><sub>B</sub><sup>2</sup></span><span class="den"><em>E</em><sup>2</sup></span></span> · <em>Ī</em><sup>2</sup> = <em>k</em><sub>v</sub> · <em>Ī</em><sup>2</sup>
+    <br />
+    ⇒ &nbsp; (<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>2</sub> = <span class="frac"><span class="num"><em>k</em><sub>v</sub> · <em>E</em><sup>2</sup></span><span class="den">2 · <em>C</em><sub>B</sub><sup>2</sup></span></span>
+  </div>
+
+  <h2>III. BẢNG THÔNG SỐ VÀ SỐ LIỆU ĐO GỐC (KHÓA CỨNG)</h2>
+
+  <h3>Bảng 1. Thông số thiết bị LEYBOLD và đối chiếu tài liệu hướng dẫn</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="left">Đại lượng</th>
+        <th>Ký hiệu</th>
+        <th>Giá trị dùng tính chuẩn (HUS &amp; Excel)</th>
+        <th>Giá trị ghi trong Bảng 1 mẫu PDF</th>
+        <th>Đơn vị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="left">Số vòng dây mỗi cuộn Helmholtz</td>
+        <td><em>N</em></td>
+        <td>320</td>
+        <td>320</td>
+        <td>vòng</td>
+      </tr>
+      <tr>
+        <td class="left">Bán kính cuộn dây Helmholtz</td>
+        <td><em>R</em></td>
+        <td>0,067</td>
+        <td>0,0675 (<em>d</em><sub>cuộn</sub> = 13,5 cm)</td>
+        <td>m</td>
+      </tr>
+      <tr>
+        <td class="left">Khoảng cách hai bản tụ phẳng</td>
+        <td><em>d</em></td>
+        <td>0,055</td>
+        <td>0,050 (50 mm)</td>
+        <td>m</td>
+      </tr>
+      <tr>
+        <td class="left">Hệ số tỉ lệ từ trường Helmholtz</td>
+        <td><em>C</em><sub>B</sub></td>
+        <td>4,2945 × 10<sup>−3</sup></td>
+        <td>4,26 × 10<sup>−3</sup> (theo <em>R</em> = 6,75 cm)</td>
+        <td>T/A</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 2. Tọa độ chùm tia điện tử trong điện trường đều (<em>U</em><sub>A</sub> = 4,0 kV, <em>I</em> = 0 A)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>x</em> (cm)</th>
+        <th><em>x</em><sup>2</sup> (cm<sup>2</sup>)</th>
+        <th><em>y</em> tại <em>U</em><sub>p</sub> = 2,0 kV (cm)</th>
+        <th><em>y</em> tại <em>U</em><sub>p</sub> = 3,0 kV (cm)</th>
+        <th><em>y</em> tại <em>U</em><sub>p</sub> = 4,0 kV (cm)</th>
+        <th><em>y</em> tại <em>U</em><sub>p</sub> = 5,0 kV (cm)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>1</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+      <tr><td>2</td><td>4</td><td>0,10</td><td>0,10</td><td>0,12</td><td>0,20</td></tr>
+      <tr><td>3</td><td>9</td><td>0,19</td><td>0,29</td><td>0,35</td><td>0,40</td></tr>
+      <tr><td>4</td><td>16</td><td>0,35</td><td>0,52</td><td>0,70</td><td>0,80</td></tr>
+      <tr><td>5</td><td>25</td><td>0,55</td><td>0,89</td><td>1,10</td><td>1,35</td></tr>
+      <tr><td>6</td><td>36</td><td>0,85</td><td>1,39</td><td>1,70</td><td>1,95</td></tr>
+      <tr><td>7</td><td>49</td><td>1,25</td><td>1,90</td><td>2,30</td><td>—</td></tr>
+      <tr><td>8</td><td>64</td><td>1,65</td><td>2,40</td><td>—</td><td>—</td></tr>
+      <tr><td>9</td><td>81</td><td>2,10</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 3. Tọa độ và bán kính quỹ đạo tròn trong từ trường đều (<em>U</em><sub>A</sub> = 4,0 kV, <em>U</em><sub>p</sub> = 0 V)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>x</em> (cm)</th>
+        <th><em>y</em> (0,10 A)</th><th><em>r</em> (cm)</th>
+        <th><em>y</em> (0,15 A)</th><th><em>r</em> (cm)</th>
+        <th><em>y</em> (0,20 A)</th><th><em>r</em> (cm)</th>
+        <th><em>y</em> (0,25 A)</th><th><em>r</em> (cm)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>0,00</td><td>—</td><td>0,00</td><td>—</td><td>0,00</td><td>—</td><td>0,00</td><td>—</td></tr>
+      <tr><td>2</td><td>0,02</td><td>100,01</td><td>0,03</td><td>66,68</td><td>0,04</td><td>50,02</td><td>0,05</td><td>40,03</td></tr>
+      <tr><td>3</td><td>0,08</td><td>56,29</td><td>0,10</td><td>45,05</td><td>0,14</td><td>32,21</td><td>0,18</td><td>25,09</td></tr>
+      <tr><td>4</td><td>0,18</td><td>44,53</td><td>0,22</td><td>36,47</td><td>0,30</td><td>26,82</td><td>0,40</td><td>20,20</td></tr>
+      <tr><td>5</td><td>0,31</td><td>40,48</td><td>0,39</td><td>32,25</td><td>0,52</td><td>24,30</td><td>0,70</td><td>18,21</td></tr>
+      <tr><td>6</td><td>0,48</td><td>37,74</td><td>0,60</td><td>30,30</td><td>0,81</td><td>22,63</td><td>1,10</td><td>16,91</td></tr>
+      <tr><td>7</td><td>0,68</td><td>36,37</td><td>0,85</td><td>29,25</td><td>1,15</td><td>21,88</td><td>1,58</td><td>16,30</td></tr>
+      <tr><td>8</td><td>0,92</td><td>35,24</td><td>1,15</td><td>28,40</td><td>1,55</td><td>21,42</td><td>2,15</td><td>15,96</td></tr>
+      <tr><td>9</td><td>1,20</td><td>34,35</td><td>1,50</td><td>27,75</td><td>2,00</td><td>21,25</td><td>2,80</td><td>15,86</td></tr>
+      <tr>
+        <th><em>r̄</em> (cm)</th>
+        <th colspan="2">48,13</th>
+        <th colspan="2">37,02</th>
+        <th colspan="2">27,57</th>
+        <th colspan="2">21,07</th>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>Ghi chú đối chiếu số liệu gốc phục vụ vấn đáp:</strong> Bảng 3 được khóa cứng 100% theo file chuẩn <em>số liệu bài 3 chuẩn.xlsx</em> (tính <em>r̄</em> bằng trung bình trên <em>x</em> = 2…9 cm, bỏ qua điểm gốc <em>x</em> = 1 cm có <em>y</em> = 0,00). Trong file báo cáo mẫu cũ (<em>Bài 3_THVL2.pdf</em>), số đo nháp từng điểm tại <em>I</em> = 0,10 A ghi từ 0,15 cm cho giá trị <em>r̄</em> nhỏ hơn nhiều (26,82; 21,38; 16,91; 13,14 cm) và làm kết quả (<em>e/m</em>)<sub>1</sub> bị lệch tới 3,64 × 10<sup>11</sup> C/kg.
+  </div>
+
+  <h3>Bảng 4. Dòng điện cân bằng trong bộ lọc vận tốc tại <em>U</em><sub>p</sub> = 4,0 kV</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>U</em><sub>A</sub> (kV)</th>
+        <th>1/<em>U</em><sub>A</sub> (kV<sup>−1</sup>)</th>
+        <th><em>I</em><sub>1</sub> (A)</th>
+        <th><em>I</em><sub>2</sub> (A)</th>
+        <th><em>I</em><sub>3</sub> (A)</th>
+        <th><em>Ī</em> (A)</th>
+        <th><em>Ī</em><sup>2</sup> (A<sup>2</sup>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>3,0</td><td>0,333</td><td>0,62</td><td>0,62</td><td>0,62</td><td>0,620</td><td>0,3844</td></tr>
+      <tr><td>4,0</td><td>0,250</td><td>0,46</td><td>0,47</td><td>0,48</td><td>0,470</td><td>0,2209</td></tr>
+      <tr><td>5,0</td><td>0,200</td><td>0,40</td><td>0,40</td><td>0,40</td><td>0,400</td><td>0,1600</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>Ghi chú đối chiếu:</strong> Trong <em>Bài 3_THVL2.pdf</em> trước chuẩn hóa, cột <em>Ī</em> ghi 0,590; 0,447; 0,383 A. Toàn bộ bảng trên giữ đúng giá trị đo khóa cứng trong <em>số liệu bài 3 chuẩn.xlsx</em>.
+  </div>
+
+  <h2>IV. XỬ LÝ SỐ LIỆU, ĐỒ THỊ VÀ TÍNH KẾT QUẢ</h2>
+
+  <h3>1. Bảng 5. Cường độ điện trường thực nghiệm <em>E</em><sub>đo</sub> từ hồi quy <em>y</em> theo <em>x</em><sup>2</sup> (<em>U</em><sub>A</sub> = 4,0 kV)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>U</em><sub>p</sub> (kV)</th>
+        <th>Độ dốc <em>k</em><sub>E</sub> (cm/cm<sup>2</sup>)</th>
+        <th>Sai số Δ<em>k</em><sub>E</sub> (cm/cm<sup>2</sup>)</th>
+        <th>Hệ số <em>R</em><sup>2</sup></th>
+        <th><em>E</em><sub>đo</sub> = 4·<em>U</em><sub>A</sub>·<em>k</em><sub>E</sub> (V/m)</th>
+        <th><em>E</em><sub>lt</sub> = 0,75·<em>U</em><sub>p</sub>/<em>d</em> (V/m)</th>
+        <th>Sai lệch (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2,0</td><td>0,0263</td><td>0,0005</td><td>0,9979</td><td>42 125</td><td>27 273</td><td>+54,46%</td></tr>
+      <tr><td>3,0</td><td>0,0390</td><td>0,0006</td><td>0,9984</td><td>62 443</td><td>40 909</td><td>+52,64%</td></tr>
+      <tr><td>4,0</td><td>0,0484</td><td>0,0006</td><td>0,9993</td><td>77 467</td><td>54 545</td><td>+42,02%</td></tr>
+      <tr><td>5,0</td><td>0,0557</td><td>0,0011</td><td>0,9984</td><td>89 164</td><td>68 182</td><td>+30,77%</td></tr>
+    </tbody>
+  </table>
+
+  <!-- CHART 1: y = f(x) in electric field -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 1: Quỹ đạo <em>y</em> theo <em>x</em> trong điện trường đều (<em>U</em><sub>A</sub> = 4,0 kV)</div>
+    <svg viewBox="0 0 700 330" width="660" height="310" aria-label="Đồ thị 1: y theo x trong điện trường đều">
+      <rect x="0" y="0" width="700" height="330" fill="#ffffff" />
+      <!-- Plot frame: x in [0,10] -> [75..640], y in [0,2.6] -> [275..30] -->
+      <!-- Grid vertical x = 2,4,6,8,10 -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="188" y1="30" x2="188" y2="275" />
+        <line x1="301" y1="30" x2="301" y2="275" />
+        <line x1="414" y1="30" x2="414" y2="275" />
+        <line x1="527" y1="30" x2="527" y2="275" />
+        <line x1="640" y1="30" x2="640" y2="275" />
+        <!-- Grid horizontal y = 0.5, 1.0, 1.5, 2.0, 2.5 -->
+        <line x1="75" y1="227.9" x2="640" y2="227.9" />
+        <line x1="75" y1="180.8" x2="640" y2="180.8" />
+        <line x1="75" y1="133.7" x2="640" y2="133.7" />
+        <line x1="75" y1="86.5" x2="640" y2="86.5" />
+        <line x1="75" y1="39.4" x2="640" y2="39.4" />
+      </g>
+      <!-- Axes -->
+      <line x1="75" y1="275" x2="650" y2="275" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="275" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <!-- Ticks X: 0..10 (step 56.5px per cm) -->
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="294">0</text>
+        <text x="188" y="294">2</text>
+        <text x="301" y="294">4</text>
+        <text x="414" y="294">6</text>
+        <text x="527" y="294">8</text>
+        <text x="640" y="294">10</text>
+        <text x="360" y="318" font-size="15" font-weight="bold">x (cm)</text>
+      </g>
+      <!-- Ticks Y: 0, 0.5, 1.0, 1.5, 2.0, 2.5 (94.23px per cm) -->
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="279">0,0</text>
+        <text x="67" y="232">0,5</text>
+        <text x="67" y="185">1,0</text>
+        <text x="67" y="138">1,5</text>
+        <text x="67" y="91">2,0</text>
+        <text x="67" y="44">2,5</text>
+      </g>
+      <text x="22" y="152" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 152)" text-anchor="middle">y (cm)</text>
+
+      <!-- Up = 2 kV (#2563eb): y = 0.0263*x^2, data (1,0),(2,0.10),(3,0.19),(4,0.35),(5,0.55),(6,0.85),(7,1.25),(8,1.65),(9,2.10) -->
+      <polyline fill="none" stroke="#2563eb" stroke-width="2" points="75,275 131.5,272.5 188,265.1 244.5,252.7 301,235.3 357.5,213.0 414,185.8 470.5,153.6 527,116.4 583.5,74.3" />
+      <g fill="#2563eb">
+        <circle cx="131.5" cy="275" r="3.8" />
+        <circle cx="188" cy="265.6" r="3.8" />
+        <circle cx="244.5" cy="257.1" r="3.8" />
+        <circle cx="301" cy="242.0" r="3.8" />
+        <circle cx="357.5" cy="223.2" r="3.8" />
+        <circle cx="414" cy="194.9" r="3.8" />
+        <circle cx="470.5" cy="157.2" r="3.8" />
+        <circle cx="527" cy="119.5" r="3.8" />
+        <circle cx="583.5" cy="77.1" r="3.8" />
+      </g>
+
+      <!-- Up = 3 kV (#ea580c): y = 0.0390*x^2, data up to x=8 (2.40) -->
+      <polyline fill="none" stroke="#ea580c" stroke-width="2" points="75,275 131.5,271.3 188,260.3 244.5,241.9 301,216.2 357.5,183.1 414,142.7 470.5,94.9 527,39.8" />
+      <g fill="#ea580c">
+        <rect x="128" y="271.5" width="7" height="7" />
+        <rect x="184.5" y="262.1" width="7" height="7" />
+        <rect x="241" y="244.2" width="7" height="7" />
+        <rect x="297.5" y="222.5" width="7" height="7" />
+        <rect x="354" y="187.6" width="7" height="7" />
+        <rect x="410.5" y="140.5" width="7" height="7" />
+        <rect x="467" y="92.5" width="7" height="7" />
+        <rect x="523.5" y="45.3" width="7" height="7" />
+      </g>
+
+      <!-- Up = 4 kV (#059669): y = 0.0484*x^2, data up to x=7 (2.30) -->
+      <polyline fill="none" stroke="#059669" stroke-width="2" points="75,275 131.5,270.4 188,256.8 244.5,234.0 301,202.0 357.5,161.0 414,110.8 470.5,51.5" />
+      <g fill="#059669">
+        <polygon points="131.5,270.5 136,278.5 127,278.5" />
+        <polygon points="188,259.2 192.5,267.2 183.5,267.2" />
+        <polygon points="244.5,237.5 249,245.5 240,245.5" />
+        <polygon points="301,204.5 305.5,212.5 296.5,212.5" />
+        <polygon points="357.5,166.8 362,174.8 353,174.8" />
+        <polygon points="414,110.3 418.5,118.3 409.5,118.3" />
+        <polygon points="470.5,53.8 475,61.8 466,61.8" />
+      </g>
+
+      <!-- Up = 5 kV (#dc2626): y = 0.0557*x^2, data up to x=6 (1.95) -->
+      <polyline fill="none" stroke="#dc2626" stroke-width="2" points="75,275 131.5,269.8 188,254.0 244.5,227.8 301,191.0 357.5,143.8 414,86.1 440,54.0" />
+      <g fill="#dc2626">
+        <circle cx="131.5" cy="275" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="188" cy="256.2" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="244.5" cy="237.3" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="301" cy="199.6" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="357.5" cy="147.8" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="414" cy="91.3" r="3.6" stroke="#ffffff" stroke-width="1" />
+      </g>
+
+      <!-- Legend -->
+      <g transform="translate(96, 42)" font-size="13">
+        <rect x="0" y="0" width="150" height="92" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="10" y1="18" x2="34" y2="18" stroke="#2563eb" stroke-width="2" /><circle cx="22" cy="18" r="3.5" fill="#2563eb" />
+        <text x="42" y="22" fill="#0f172a">Up = 2,0 kV</text>
+        <line x1="10" y1="39" x2="34" y2="39" stroke="#ea580c" stroke-width="2" /><rect x="18.5" y="35.5" width="7" height="7" fill="#ea580c" />
+        <text x="42" y="43" fill="#0f172a">Up = 3,0 kV</text>
+        <line x1="10" y1="60" x2="34" y2="60" stroke="#059669" stroke-width="2" /><polygon points="22,55.5 26.5,63.5 17.5,63.5" fill="#059669" />
+        <text x="42" y="64" fill="#0f172a">Up = 4,0 kV</text>
+        <line x1="10" y1="81" x2="34" y2="81" stroke="#dc2626" stroke-width="2" /><circle cx="22" cy="81" r="3.5" fill="#dc2626" />
+        <text x="42" y="85" fill="#0f172a">Up = 5,0 kV</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 1. Các điểm đo thực nghiệm và đường parabol lý thuyết khớp Bảng 2.</div>
+  </div>
+
+  <!-- CHART 2: y = f(x^2) linear regression -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 2: Sự phụ thuộc tuyến tính của <em>y</em> theo <em>x</em><sup>2</sup> trong điện trường đều</div>
+    <svg viewBox="0 0 700 340" width="660" height="320" aria-label="Đồ thị 2: y theo x bình phương">
+      <rect x="0" y="0" width="700" height="340" fill="#ffffff" />
+      <!-- x2 in [0, 90] -> [75..640] (6.278 px/cm2), y in [0, 2.6] -> [282..30] (96.923 px/cm) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="200.6" y1="30" x2="200.6" y2="282" />
+        <line x1="326.1" y1="30" x2="326.1" y2="282" />
+        <line x1="451.7" y1="30" x2="451.7" y2="282" />
+        <line x1="577.2" y1="30" x2="577.2" y2="282" />
+        <line x1="75" y1="233.5" x2="640" y2="233.5" />
+        <line x1="75" y1="185.1" x2="640" y2="185.1" />
+        <line x1="75" y1="136.6" x2="640" y2="136.6" />
+        <line x1="75" y1="88.2" x2="640" y2="88.2" />
+        <line x1="75" y1="39.7" x2="640" y2="39.7" />
+      </g>
+      <line x1="75" y1="282" x2="650" y2="282" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="282" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="301">0</text>
+        <text x="200.6" y="301">20</text>
+        <text x="326.1" y="301">40</text>
+        <text x="451.7" y="301">60</text>
+        <text x="577.2" y="301">80</text>
+        <text x="360" y="326" font-size="15" font-weight="bold">x² (cm²)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="286">0,0</text>
+        <text x="67" y="238">0,5</text>
+        <text x="67" y="189">1,0</text>
+        <text x="67" y="141">1,5</text>
+        <text x="67" y="92">2,0</text>
+        <text x="67" y="44">2,5</text>
+      </g>
+      <text x="22" y="156" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 156)" text-anchor="middle">y (cm)</text>
+
+      <!-- Up = 2 kV: y = 0.0263*x2 - 0.0566 (exact OLSE: k=0.0263, b=-0.0566); x2=1..81 -->
+      <line x1="81.3" y1="285.0" x2="583.5" y2="81.1" stroke="#2563eb" stroke-width="2" />
+      <g fill="#2563eb">
+        <circle cx="81.3" cy="282.0" r="3.6" />
+        <circle cx="100.1" cy="272.3" r="3.6" />
+        <circle cx="131.5" cy="263.6" r="3.6" />
+        <circle cx="175.4" cy="248.1" r="3.6" />
+        <circle cx="231.9" cy="228.7" r="3.6" />
+        <circle cx="301.0" cy="199.6" r="3.6" />
+        <circle cx="382.6" cy="160.8" r="3.6" />
+        <circle cx="476.8" cy="122.1" r="3.6" />
+        <circle cx="583.5" cy="78.5" r="3.6" />
+      </g>
+
+      <!-- Up = 3 kV: k=0.0390, b=-0.0558; x2=1..64 -->
+      <line x1="81.3" y1="283.6" x2="476.8" y2="45.5" stroke="#ea580c" stroke-width="2" />
+      <g fill="#ea580c">
+        <rect x="77.8" y="278.5" width="7" height="7" />
+        <rect x="96.6" y="268.8" width="7" height="7" />
+        <rect x="128.0" y="250.4" width="7" height="7" />
+        <rect x="171.9" y="228.1" width="7" height="7" />
+        <rect x="228.4" y="192.2" width="7" height="7" />
+        <rect x="297.5" y="143.8" width="7" height="7" />
+        <rect x="379.1" y="94.3" width="7" height="7" />
+        <rect x="473.3" y="45.9" width="7" height="7" />
+      </g>
+
+      <!-- Up = 4 kV: k=0.0484, b=-0.0686; x2=1..49 -->
+      <line x1="81.3" y1="284.0" x2="382.6" y2="58.8" stroke="#059669" stroke-width="2" />
+      <g fill="#059669">
+        <polygon points="81.3,277.5 85.8,285.5 76.8,285.5" />
+        <polygon points="100.1,265.9 104.6,273.9 95.6,273.9" />
+        <polygon points="131.5,243.6 136.0,251.6 127.0,251.6" />
+        <polygon points="175.4,209.7 179.9,217.7 170.9,217.7" />
+        <polygon points="231.9,170.9 236.4,178.9 227.4,178.9" />
+        <polygon points="301.0,112.7 305.5,120.7 296.5,120.7" />
+        <polygon points="382.6,54.6 387.1,62.6 378.1,62.6" />
+      </g>
+
+      <!-- Up = 5 kV: k=0.0557, b=-0.0566; x2=1..36 -->
+      <line x1="81.3" y1="282.1" x2="301.0" y2="93.1" stroke="#dc2626" stroke-width="2" />
+      <g fill="#dc2626">
+        <circle cx="81.3" cy="282.0" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="100.1" cy="262.6" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="131.5" cy="243.2" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="175.4" cy="204.5" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="231.9" cy="151.2" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="301.0" cy="93.0" r="3.6" stroke="#ffffff" stroke-width="1" />
+      </g>
+
+      <!-- Legend with exact slopes -->
+      <g transform="translate(385, 165)" font-size="12.5">
+        <rect x="0" y="0" width="250" height="96" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="10" y1="19" x2="32" y2="19" stroke="#2563eb" stroke-width="2" />
+        <text x="38" y="23" fill="#0f172a">2,0 kV: k = 0,0263 cm/cm² (R² = 0,9979)</text>
+        <line x1="10" y1="40" x2="32" y2="40" stroke="#ea580c" stroke-width="2" />
+        <text x="38" y="44" fill="#0f172a">3,0 kV: k = 0,0390 cm/cm² (R² = 0,9984)</text>
+        <line x1="10" y1="61" x2="32" y2="61" stroke="#059669" stroke-width="2" />
+        <text x="38" y="65" fill="#0f172a">4,0 kV: k = 0,0484 cm/cm² (R² = 0,9993)</text>
+        <line x1="10" y1="82" x2="32" y2="82" stroke="#dc2626" stroke-width="2" />
+        <text x="38" y="86" fill="#0f172a">5,0 kV: k = 0,0557 cm/cm² (R² = 0,9984)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 2. Đồ thị hồi quy tuyến tính <em>y</em> theo <em>x</em><sup>2</sup> khớp chính xác các giá trị ở Bảng 5.</div>
+  </div>
+
+  <h3>2. Bảng 6. Bảng trung gian xác định (<em>e/m</em>)<sub>1</sub> trong từ trường đều</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>I</em> (A)</th>
+        <th><em>I</em><sup>2</sup> (A<sup>2</sup>)</th>
+        <th><em>r̄</em> (cm)</th>
+        <th><em>r̄</em> (m)</th>
+        <th>1/<em>r̄</em><sup>2</sup> (m<sup>−2</sup>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0,10</td><td>0,0100</td><td>48,13</td><td>0,4813</td><td>4,32</td></tr>
+      <tr><td>0,15</td><td>0,0225</td><td>37,02</td><td>0,3702</td><td>7,30</td></tr>
+      <tr><td>0,20</td><td>0,0400</td><td>27,57</td><td>0,2757</td><td>13,16</td></tr>
+      <tr><td>0,25</td><td>0,0625</td><td>21,07</td><td>0,2107</td><td>22,53</td></tr>
+    </tbody>
+  </table>
+
+  <!-- CHART 3: y = f(x) in magnetic field (CIRCULAR ARC ONLY, NO POLYNOMIAL FIT) -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 3: Quỹ đạo <em>y</em> theo <em>x</em> trong từ trường đều (chỉ dựng cung tròn <em>y</em> = <em>r̄</em> − √(<em>r̄</em><sup>2</sup> − <em>x</em><sup>2</sup>), không fit đa thức)</div>
+    <svg viewBox="0 0 700 340" width="660" height="320" aria-label="Đồ thị 3: Quỹ đạo tròn trong từ trường đều">
+      <rect x="0" y="0" width="700" height="340" fill="#ffffff" />
+      <!-- x in [0,10] -> [75..640] (56.5 px/cm), y in [0,3.2] -> [282..30] (78.75 px/cm) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="188" y1="30" x2="188" y2="282" />
+        <line x1="301" y1="30" x2="301" y2="282" />
+        <line x1="414" y1="30" x2="414" y2="282" />
+        <line x1="527" y1="30" x2="527" y2="282" />
+        <line x1="640" y1="30" x2="640" y2="282" />
+        <line x1="75" y1="242.6" x2="640" y2="242.6" />
+        <line x1="75" y1="203.3" x2="640" y2="203.3" />
+        <line x1="75" y1="163.9" x2="640" y2="163.9" />
+        <line x1="75" y1="124.5" x2="640" y2="124.5" />
+        <line x1="75" y1="85.1" x2="640" y2="85.1" />
+        <line x1="75" y1="45.8" x2="640" y2="45.8" />
+      </g>
+      <line x1="75" y1="282" x2="650" y2="282" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="282" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="301">0</text>
+        <text x="188" y="301">2</text>
+        <text x="301" y="301">4</text>
+        <text x="414" y="301">6</text>
+        <text x="527" y="301">8</text>
+        <text x="640" y="301">10</text>
+        <text x="360" y="326" font-size="15" font-weight="bold">x (cm)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="286">0,0</text>
+        <text x="67" y="247">0,5</text>
+        <text x="67" y="207">1,0</text>
+        <text x="67" y="168">1,5</text>
+        <text x="67" y="129">2,0</text>
+        <text x="67" y="89">2,5</text>
+        <text x="67" y="50">3,0</text>
+      </g>
+      <text x="22" y="156" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 156)" text-anchor="middle">y (cm)</text>
+
+      <!-- Circular arcs y = r_bar - sqrt(r_bar^2 - x^2) sampled at x=0..9 cm -->
+      <!-- I = 0.10 A, r_bar = 48.13 cm (#2563eb) -->
+      <polyline fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,3"
+        points="75,282 131.5,281.2 188,278.7 244.5,274.6 301,268.9 357.5,261.5 414,252.4 470.5,241.7 527,229.3 583.5,215.2" />
+      <g fill="#2563eb">
+        <circle cx="131.5" cy="282.0" r="3.6" />
+        <circle cx="188" cy="280.4" r="3.6" />
+        <circle cx="244.5" cy="275.7" r="3.6" />
+        <circle cx="301" cy="267.8" r="3.6" />
+        <circle cx="357.5" cy="257.6" r="3.6" />
+        <circle cx="414" cy="244.2" r="3.6" />
+        <circle cx="470.5" cy="228.5" r="3.6" />
+        <circle cx="527" cy="209.6" r="3.6" />
+        <circle cx="583.5" cy="187.5" r="3.6" />
+      </g>
+
+      <!-- I = 0.15 A, r_bar = 37.02 cm (#ea580c) -->
+      <polyline fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6,3"
+        points="75,282 131.5,280.9 188,277.7 244.5,272.4 301,264.9 357.5,255.3 414,243.4 470.5,229.4 527,213.1 583.5,194.5" />
+      <g fill="#ea580c">
+        <rect x="128" y="278.5" width="7" height="7" />
+        <rect x="184.5" y="276.1" width="7" height="7" />
+        <rect x="241" y="270.6" width="7" height="7" />
+        <rect x="297.5" y="261.2" width="7" height="7" />
+        <rect x="354" y="247.8" width="7" height="7" />
+        <rect x="410.5" y="231.3" width="7" height="7" />
+        <rect x="467" y="211.6" width="7" height="7" />
+        <rect x="523.5" y="187.9" width="7" height="7" />
+        <rect x="580" y="160.4" width="7" height="7" />
+      </g>
+
+      <!-- I = 0.20 A, r_bar = 27.57 cm (#059669) -->
+      <polyline fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,3"
+        points="75,282 131.5,280.6 188,276.3 244.5,269.1 301,259.0 357.5,246.0 414,230.0 470.5,210.8 527,188.6 583.5,163.1" />
+      <g fill="#059669">
+        <polygon points="131.5,277.5 136,285.5 127,285.5" />
+        <polygon points="188,274.4 192.5,282.4 183.5,282.4" />
+        <polygon points="244.5,266.5 249,274.5 240,274.5" />
+        <polygon points="301,253.9 305.5,261.9 296.5,261.9" />
+        <polygon points="357.5,236.6 362,244.6 353,244.6" />
+        <polygon points="414,213.7 418.5,221.7 409.5,221.7" />
+        <polygon points="470.5,186.9 475,194.9 466,194.9" />
+        <polygon points="527,155.4 531.5,163.4 522.5,163.4" />
+        <polygon points="583.5,120.0 588,128.0 579,128.0" />
+      </g>
+
+      <!-- I = 0.25 A, r_bar = 21.07 cm (#dc2626) -->
+      <polyline fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,3"
+        points="75,282 131.5,280.1 188,274.5 244.5,265.1 301,251.8 357.5,234.6 414,213.3 470.5,187.8 527,157.8 583.5,123.0" />
+      <g fill="#dc2626">
+        <circle cx="131.5" cy="282.0" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="188" cy="278.1" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="244.5" cy="267.8" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="301" cy="250.5" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="357.5" cy="226.9" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="414" cy="195.4" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="470.5" cy="157.6" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="527" cy="112.7" r="3.6" stroke="#ffffff" stroke-width="1" />
+        <circle cx="583.5" cy="61.5" r="3.6" stroke="#ffffff" stroke-width="1" />
+      </g>
+
+      <g transform="translate(96, 42)" font-size="12.5">
+        <rect x="0" y="0" width="235" height="92" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="10" y1="18" x2="32" y2="18" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2" />
+        <text x="38" y="22" fill="#0f172a">I = 0,10 A (cung tròn r̄ = 48,13 cm)</text>
+        <line x1="10" y1="39" x2="32" y2="39" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,2" />
+        <text x="38" y="43" fill="#0f172a">I = 0,15 A (cung tròn r̄ = 37,02 cm)</text>
+        <line x1="10" y1="60" x2="32" y2="60" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" />
+        <text x="38" y="64" fill="#0f172a">I = 0,20 A (cung tròn r̄ = 27,57 cm)</text>
+        <line x1="10" y1="81" x2="32" y2="81" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" />
+        <text x="38" y="85" fill="#0f172a">I = 0,25 A (cung tròn r̄ = 21,07 cm)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 3. Đúng nguyên tắc chấm bài HUS: biểu diễn điểm đo Bảng 3 kèm cung tròn hình học, không fit đa thức bậc cao.</div>
+  </div>
+
+  <!-- CHART 4: 1/r^2 vs I^2 -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 4: Sự phụ thuộc tuyến tính của 1/<em>r̄</em><sup>2</sup> theo <em>I</em><sup>2</sup> để xác định (<em>e/m</em>)<sub>1</sub></div>
+    <svg viewBox="0 0 700 330" width="660" height="310" aria-label="Đồ thị 4: 1/r bình phương theo I bình phương">
+      <rect x="0" y="0" width="700" height="330" fill="#ffffff" />
+      <!-- I2 in [0, 0.07] -> [80..640] (8000 px/A2), 1/r2 in [0, 25] -> [275..30] (9.8 px/m-2) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="160" y1="30" x2="160" y2="275" />
+        <line x1="240" y1="30" x2="240" y2="275" />
+        <line x1="320" y1="30" x2="320" y2="275" />
+        <line x1="400" y1="30" x2="400" y2="275" />
+        <line x1="480" y1="30" x2="480" y2="275" />
+        <line x1="560" y1="30" x2="560" y2="275" />
+        <line x1="640" y1="30" x2="640" y2="275" />
+        <line x1="80" y1="226" x2="640" y2="226" />
+        <line x1="80" y1="177" x2="640" y2="177" />
+        <line x1="80" y1="128" x2="640" y2="128" />
+        <line x1="80" y1="79" x2="640" y2="79" />
+        <line x1="80" y1="30" x2="640" y2="30" />
+      </g>
+      <line x1="80" y1="275" x2="650" y2="275" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="80" y1="275" x2="80" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="80" y="294">0,00</text>
+        <text x="160" y="294">0,01</text>
+        <text x="240" y="294">0,02</text>
+        <text x="320" y="294">0,03</text>
+        <text x="400" y="294">0,04</text>
+        <text x="480" y="294">0,05</text>
+        <text x="560" y="294">0,06</text>
+        <text x="640" y="294">0,07</text>
+        <text x="360" y="318" font-size="15" font-weight="bold">I² (A²)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="72" y="279">0</text>
+        <text x="72" y="230">5</text>
+        <text x="72" y="181">10</text>
+        <text x="72" y="132">15</text>
+        <text x="72" y="83">20</text>
+        <text x="72" y="34">25</text>
+      </g>
+      <text x="24" y="152" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 24 152)" text-anchor="middle">1/r̄² (m⁻²)</text>
+
+      <!-- Regression line: y = 350.37*x + 0.0005 -> x=0 (80, 275), x=0.065 (600, 51.8) -->
+      <line x1="80" y1="275" x2="600" y2="51.8" stroke="#0f766e" stroke-width="2.2" />
+      <!-- Points: (0.0100,4.32), (0.0225,7.30), (0.0400,13.16), (0.0625,22.53) -->
+      <g fill="#dc2626">
+        <circle cx="160" cy="232.7" r="4.8" />
+        <circle cx="260" cy="203.5" r="4.8" />
+        <circle cx="400" cy="146.0" r="4.8" />
+        <circle cx="580" cy="54.2" r="4.8" />
+      </g>
+      <g transform="translate(105, 45)" font-size="13.5">
+        <rect x="0" y="0" width="285" height="62" fill="#f0fdfa" stroke="#0f766e" rx="4" />
+        <text x="12" y="22" font-weight="bold" fill="#0f172a">y = 350,37·x + 0,0005  (R² = 0,9890)</text>
+        <text x="12" y="45" fill="#0f172a">k<tspan baseline-shift="sub" font-size="10">r</tspan> = 350,37 ± 26,17 m⁻²/A² ⇒ (e/m)₁ = 1,52×10¹¹ C/kg</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 4. Đường hồi quy tuyến tính xác định điện tích riêng bằng phương pháp từ trường đều.</div>
+  </div>
+
+  <!-- CHART 5: 1/U_A vs I_bar^2 -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 5: Sự phụ thuộc của <span class="frac"><span class="num">1</span><span class="den"><em>U</em><sub>A</sub></span></span> theo <em>Ī</em><sup>2</sup> trong bộ lọc vận tốc (<em>U</em><sub>p</sub> = 4,0 kV)</div>
+    <svg viewBox="0 0 700 330" width="660" height="310" aria-label="Đồ thị 5: 1/U_A theo I trung bình bình phương">
+      <rect x="0" y="0" width="700" height="330" fill="#ffffff" />
+      <!-- I2 in [0, 0.45] -> [85..640] (1233.33 px/A2), 1/UA in [0, 0.40] -> [275..30] (612.5 px/kV-1) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="208.3" y1="30" x2="208.3" y2="275" />
+        <line x1="331.7" y1="30" x2="331.7" y2="275" />
+        <line x1="455.0" y1="30" x2="455.0" y2="275" />
+        <line x1="578.3" y1="30" x2="578.3" y2="275" />
+        <line x1="85" y1="213.8" x2="640" y2="213.8" />
+        <line x1="85" y1="152.5" x2="640" y2="152.5" />
+        <line x1="85" y1="91.3" x2="640" y2="91.3" />
+        <line x1="85" y1="30" x2="640" y2="30" />
+      </g>
+      <line x1="85" y1="275" x2="650" y2="275" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="85" y1="275" x2="85" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="85" y="294">0,0</text>
+        <text x="208.3" y="294">0,1</text>
+        <text x="331.7" y="294">0,2</text>
+        <text x="455.0" y="294">0,3</text>
+        <text x="578.3" y="294">0,4</text>
+        <text x="360" y="318" font-size="15" font-weight="bold">Ī² (A²)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="77" y="279">0,00</text>
+        <text x="77" y="218">0,10</text>
+        <text x="77" y="157">0,20</text>
+        <text x="77" y="95">0,30</text>
+        <text x="77" y="34">0,40</text>
+      </g>
+      <text x="24" y="152" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 24 152)" text-anchor="middle">1/U<tspan baseline-shift="sub" font-size="11">A</tspan> (kV⁻¹)</text>
+
+      <!-- Regression line: y = 0.5766*x + 0.1140 -> x=0 (85, 205.2), x=0.42 (603, 56.8) -->
+      <line x1="85" y1="205.2" x2="603" y2="56.8" stroke="#1d4ed8" stroke-width="2.2" />
+      <!-- Points: (0.1600, 0.200), (0.2209, 0.250), (0.3844, 0.3333) -->
+      <g fill="#dc2626">
+        <circle cx="282.3" cy="152.5" r="4.8" />
+        <circle cx="357.4" cy="121.9" r="4.8" />
+        <circle cx="559.1" cy="70.8" r="4.8" />
+      </g>
+      <g transform="translate(110, 42)" font-size="13.5">
+        <rect x="0" y="0" width="295" height="62" fill="#eff6ff" stroke="#1d4ed8" rx="4" />
+        <text x="12" y="22" font-weight="bold" fill="#0f172a">y = 0,5766·x + 0,1140  (R² = 0,9869)</text>
+        <text x="12" y="45" fill="#0f172a">k<tspan baseline-shift="sub" font-size="10">v</tspan> = 0,5766 kV⁻¹/A² ⇒ (e/m)₂ = 4,65×10¹⁰ C/kg</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 5. Đồ thị hồi quy trong bộ lọc vận tốc (chú ý tung độ gốc 0,1140 kV⁻¹ gây sai lệch hệ thống lớn).</div>
+  </div>
+
+  <h3>3. Tổng hợp kết quả và đối chiếu công thức</h3>
+  <div class="result-highlight">
+    <p><strong>Phương pháp 1 (Từ trường đều, <em>U</em><sub>A</sub> = 4,0 kV):</strong> <em>k</em><sub>r</sub> = 350,37 ± 26,17 m<sup>−2</sup>/A<sup>2</sup></p>
+    <div class="formula-stack">
+      (<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>1</sub> = <span class="frac"><span class="num">2 · <em>U</em><sub>A</sub> · <em>k</em><sub>r</sub></span><span class="den"><em>C</em><sub>B</sub><sup>2</sup></span></span> = <span class="frac"><span class="num">2 × 4 000 × 350,37</span><span class="den">(4,2945 × 10<sup>−3</sup>)<sup>2</sup></span></span> ≈ 1,52 × 10<sup>11</sup> <span class="math-text">C/kg</span>
+      <br />
+      Δ(<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>1</sub> = (<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>1</sub> · <span class="frac"><span class="num">Δ<em>k</em><sub>r</sub></span><span class="den"><em>k</em><sub>r</sub></span></span> = 1,52 × 10<sup>11</sup> × <span class="frac"><span class="num">26,17</span><span class="den">350,37</span></span> ≈ 0,11 × 10<sup>11</sup> <span class="math-text">C/kg</span>
+    </div>
+    <p>⇒ <strong>(<em>e/m</em>)<sub>1</sub> = (1,52 ± 0,11) × 10<sup>11</sup> C/kg</strong> (sai lệch <strong>−13,59%</strong> so với giá trị chuẩn 1,7588 × 10<sup>11</sup> C/kg).</p>
+
+    <p><strong>Phương pháp 2 (Bộ lọc vận tốc, <em>U</em><sub>p</sub> = 4,0 kV):</strong> <em>k</em><sub>v</sub> = 0,5766 kV<sup>−1</sup>/A<sup>2</sup> = 5,766 × 10<sup>−4</sup> V<sup>−1</sup>/A<sup>2</sup>; dùng <em>E</em><sub>lt</sub> = 0,75 · <span class="frac"><span class="num">4 000</span><span class="den">0,055</span></span> ≈ 54 545,5 V/m:</p>
+    <div class="formula-stack">
+      (<span class="frac"><span class="num"><em>e</em></span><span class="den"><em>m</em></span></span>)<sub>2</sub> = <span class="frac"><span class="num"><em>k</em><sub>v</sub> · <em>E</em><sub>lt</sub><sup>2</sup></span><span class="den">2 · <em>C</em><sub>B</sub><sup>2</sup></span></span> = <span class="frac"><span class="num">5,766 × 10<sup>−4</sup> × (54 545,5)<sup>2</sup></span><span class="den">2 × (4,2945 × 10<sup>−3</sup>)<sup>2</sup></span></span> ≈ 4,65 × 10<sup>10</sup> <span class="math-text">C/kg</span>
+    </div>
+    <p>⇒ <strong>(<em>e/m</em>)<sub>2</sub> = 4,65 × 10<sup>10</sup> C/kg</strong> (lệch <strong>−73,56%</strong>). Nếu thay bằng <em>E</em><sub>đo</sub> = 77 467 V/m từ Bảng 5 tại <em>U</em><sub>p</sub> = 4,0 kV thì (<em>e/m</em>)<sub>2, đ/c</sub> = 9,38 × 10<sup>10</sup> C/kg (lệch −46,67%).</p>
+  </div>
+
+  <h2>V. NHẬN XÉT VÀ PHÂN TÍCH SAI SỐ</h2>
+  <ol>
+    <li><strong>Hiệu ứng rìa của bản tụ phẳng:</strong> <em>E</em><sub>đo</sub> trong Bảng 5 cao hơn <em>E</em><sub>lt</sub> = 0,75 · <span class="frac"><span class="num"><em>U</em><sub>p</sub></span><span class="den"><em>d</em></span></span> từ 30,8% đến 54,5% do điện trường giữa hai bản tụ hữu hạn phình ra hai đầu và mốc <em>x</em> = 1 cm có thể dịch nhẹ so với điểm thực sự bắt đầu chịu lực điện. Do (<em>e/m</em>)<sub>2</sub> tỉ lệ với <em>E</em><sup>2</sup>, sai lệch ở mô hình <em>E</em> làm phương pháp bộ lọc vận tốc giảm mạnh về 4,65 × 10<sup>10</sup> C/kg.</li>
+    <li><strong>Độ nhạy sai số ở vùng <em>x</em> nhỏ khi tính <em>r</em> = <span class="frac"><span class="num"><em>x</em><sup>2</sup> + <em>y</em><sup>2</sup></span><span class="den">2<em>y</em></span></span>:</strong> Tại <em>x</em> = 2 cm, <em>y</em> chỉ cỡ 0,02–0,05 cm; vệt sáng dày ~1–2 mm trên lưới huỳnh quang khiến sai số đọc Δ<em>y</em> ≈ ±0,01 cm kéo <em>r</em> vọt lên 100,01 cm (ở 0,10 A), làm <em>r̄</em> lớn hơn thực tế và kéo (<em>e/m</em>)<sub>1</sub> giảm −13,59% so với 1,7588 × 10<sup>11</sup> C/kg.</li>
+    <li><strong>Ảnh hưởng từ trường nền và độ phân giải thiết bị:</strong> Từ trường Trái Đất (~4–5 × 10<sup>−5</sup> T), sai số ampe kế (0,01 A) và sai số đọc cao áp <em>U</em><sub>A</sub>, <em>U</em><sub>p</sub> làm xuất hiện tung độ gốc dương 0,1140 kV<sup>−1</sup> trên Đồ thị 5.</li>
+    <li><strong>Kết luận:</strong> Phương pháp quỹ đạo tròn trong từ trường đều đạt độ tin cậy cao hơn rõ rệt (−13,59%) so với phương pháp bộ lọc vận tốc (−73,56%) do không phụ thuộc vào điện trường biên khó đồng nhất của hai bản tụ phẳng.</li>
+  </ol>
+</body>
+</html>

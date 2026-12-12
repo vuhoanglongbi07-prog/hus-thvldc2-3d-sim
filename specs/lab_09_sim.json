@@ -1,0 +1,179 @@
+{
+  "labId": "lab_09",
+  "labNumber": 9,
+  "title": "Bài 9: Đo trở kháng bằng dao động ký",
+  "shortTitle": "Đo trở kháng R, C, L, M",
+  "course": "Thực hành Vật lý Đại cương II — ĐHKHTN (HUS-VNU)",
+  "apparatus": [
+    "Máy phát hàm EZ FG-7002C Sweep Function Generator (1015 Hz / 100 Hz / 2000 Hz, sóng Sin)",
+    "Dao động ký tương tự 2 kênh EZ OS-5030 30MHz (chế độ X–Y, mặt sau có cổng Z — chốt 31)",
+    "Hộp điện trở thập phân mẫu Rx vỏ bakelite đen (4 núm vặn ×1000, ×100, ×10, ×1 Ω)",
+    "Bảng cắm ma trận trắng LEYBOLD STE gắn điện trở R và tụ điện C cần đo",
+    "Hộp cuộn hỗ cảm hình trụ tròn bakelite nâu (4 cọc cắm cho hai cuộn L1 và L2)"
+  ],
+  "physicsConstants": {
+    "R_meas_ohm": 1017.35,
+    "dR_ohm": 14.26,
+    "C_meas_uF": 0.3805,
+    "dC_uF": 0.0096,
+    "L1_mH": 19.68,
+    "dL1_mH": 0.54,
+    "L2_mH": 21.33,
+    "dL2_mH": 0.45,
+    "Lplus_mH": 21.65,
+    "dLplus_mH": 0.21,
+    "Lminus_mH": 60.38,
+    "dLminus_mH": 0.61,
+    "M_signed_mH": -9.68,
+    "M_abs_mH": 9.68,
+    "dM_mH": 0.16,
+    "k_coupling": 0.473,
+    "r_L_ohm": 18.0
+  },
+  "experiments": [
+    { "id": "measure_r", "label": "Đo R (1015 Hz)", "desc": "Mạch nối tiếp Rx–R, chế độ X–Y hiện đoạn thẳng nghiêng (φ = 0°)." },
+    { "id": "measure_c", "label": "Đo C (100 Hz)", "desc": "Mạch nối tiếp Rx–C, chế độ X–Y hiện hình elip đứng (φ = −90°)." },
+    { "id": "measure_l", "label": "Đo L₁ / L₂ (2000 Hz)", "desc": "Mạch nối tiếp Rx–L1 hoặc Rx–L2, màn X–Y hiện elip hơi nghiêng do r_L ≠ 0." },
+    { "id": "measure_m", "label": "Đo hỗ cảm M (L+/L−)", "desc": "Mắc nối tiếp thuận/nghịch L1–L2 trên hộp tròn, suy ra |M| = |L+ − L−|/4." }
+  ],
+  "datasets": {
+    "summary": [
+      { "table": "Bảng 2", "name": "Điện trở R", "f_Hz": 1015, "n": 20, "slope": "1017,35 ± 14,26 Ω", "r2": 0.99648, "result": "1017,35 ± 14,26 Ω" },
+      { "table": "Bảng 3", "name": "Tụ điện C", "f_Hz": 100, "n": 7, "slope": "(2,391 ± 0,060)×10⁻⁴ Ω⁻¹", "r2": 0.99681, "result": "0,380 ± 0,010 µF" },
+      { "table": "Bảng 4", "name": "Cuộn cảm L₁", "f_Hz": 2000, "n": 9, "slope": "247,24 ± 6,83 Ω", "r2": 0.99469, "result": "19,68 ± 0,54 mH" },
+      { "table": "Bảng 5", "name": "Cuộn cảm L₂", "f_Hz": 2000, "n": 9, "slope": "268,06 ± 5,61 Ω", "r2": 0.99694, "result": "21,33 ± 0,45 mH" },
+      { "table": "Bảng 6", "name": "Cách 1 (L₊ nghịch)", "f_Hz": 2000, "n": 9, "slope": "272,02 ± 2,69 Ω", "r2": 0.99931, "result": "21,65 ± 0,21 mH" },
+      { "table": "Bảng 7", "name": "Cách 2 (L₋ thuận)", "f_Hz": 2000, "n": 9, "slope": "758,81 ± 7,72 Ω", "r2": 0.99928, "result": "60,38 ± 0,61 mH" }
+    ],
+    "tableR": [
+      { "Rx": 100, "Ux": 0.617, "Uy": 5.600, "ratio": 0.1101 },
+      { "Rx": 200, "Ux": 1.100, "Uy": 5.200, "ratio": 0.2116 },
+      { "Rx": 300, "Ux": 1.500, "Uy": 4.800, "ratio": 0.3125 },
+      { "Rx": 400, "Ux": 1.900, "Uy": 4.500, "ratio": 0.4222 },
+      { "Rx": 500, "Ux": 2.200, "Uy": 4.200, "ratio": 0.5238 },
+      { "Rx": 600, "Ux": 2.400, "Uy": 4.000, "ratio": 0.6000 },
+      { "Rx": 700, "Ux": 2.700, "Uy": 3.800, "ratio": 0.7105 },
+      { "Rx": 800, "Ux": 3.000, "Uy": 3.600, "ratio": 0.8333 },
+      { "Rx": 900, "Ux": 3.100, "Uy": 3.500, "ratio": 0.8857 },
+      { "Rx": 1000, "Ux": 3.500, "Uy": 3.200, "ratio": 1.0938 },
+      { "Rx": 1100, "Ux": 3.433, "Uy": 3.100, "ratio": 1.1075 },
+      { "Rx": 1200, "Ux": 3.600, "Uy": 2.800, "ratio": 1.2857 },
+      { "Rx": 1300, "Ux": 3.700, "Uy": 2.790, "ratio": 1.3262 },
+      { "Rx": 1400, "Ux": 3.800, "Uy": 2.700, "ratio": 1.4074 },
+      { "Rx": 1500, "Ux": 4.000, "Uy": 2.690, "ratio": 1.4870 },
+      { "Rx": 1600, "Ux": 4.100, "Uy": 2.600, "ratio": 1.5769 },
+      { "Rx": 1700, "Ux": 4.200, "Uy": 2.500, "ratio": 1.6800 },
+      { "Rx": 1800, "Ux": 4.300, "Uy": 2.500, "ratio": 1.7200 },
+      { "Rx": 1900, "Ux": 4.380, "Uy": 2.300, "ratio": 1.9043 },
+      { "Rx": 2000, "Ux": 4.400, "Uy": 2.200, "ratio": 2.0000 }
+    ],
+    "tableC": [
+      { "Rx": 1000, "Ux": 1.500, "Uy": 6.200, "ratio": 0.2419 },
+      { "Rx": 2000, "Ux": 2.800, "Uy": 5.700, "ratio": 0.4912 },
+      { "Rx": 3000, "Ux": 3.700, "Uy": 5.200, "ratio": 0.7115 },
+      { "Rx": 4000, "Ux": 4.500, "Uy": 4.600, "ratio": 0.9783 },
+      { "Rx": 5000, "Ux": 4.800, "Uy": 4.233, "ratio": 1.1339 },
+      { "Rx": 6000, "Ux": 5.200, "Uy": 3.600, "ratio": 1.4444 },
+      { "Rx": 7000, "Ux": 5.600, "Uy": 3.300, "ratio": 1.6970 }
+    ],
+    "tableL": [
+      { "Rx": 100, "rL1": 0.4074, "rL2": 0.4231, "rLp": 0.4151, "rLm": 0.1429 },
+      { "Rx": 200, "rL1": 0.8000, "rL2": 0.8333, "rLp": 0.7826, "rLm": 0.2833 },
+      { "Rx": 300, "rL1": 1.1579, "rL2": 1.2222, "rLp": 1.1579, "rLm": 0.4367 },
+      { "Rx": 400, "rL1": 1.5938, "rL2": 1.6129, "rLp": 1.5625, "rLm": 0.5455 },
+      { "Rx": 500, "rL1": 1.9286, "rL2": 2.0000, "rLp": 1.8571, "rLm": 0.6863 },
+      { "Rx": 600, "rL1": 2.2400, "rL2": 2.3913, "rLp": 2.2500, "rLm": 0.8163 },
+      { "Rx": 700, "rL1": 2.8571, "rL2": 2.7619, "rLp": 2.6364, "rLm": 0.9556 },
+      { "Rx": 800, "rL1": 3.1000, "rL2": 3.1053, "rLp": 2.9500, "rLm": 1.0714 },
+      { "Rx": 900, "rL1": 3.7059, "rL2": 3.3333, "rLp": 3.3889, "rLm": 1.2000 }
+    ]
+  },
+  "faultModes": [
+    {
+      "id": "wrong_gnd_node",
+      "title": "Kẹp mát CH1/CH2 sai nút giữa",
+      "detail": "Nếu không nối chung dây mát CH1 và CH2 vào nút giữa Rx–Z thì một phần tử sẽ bị ngắn mạch qua vỏ BNC chung."
+    }
+  ],
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "lab09_report",
+        "label": "Báo cáo hoàn chỉnh Bài 9 (A4)",
+        "fileName": "lab_09_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_09_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "lab09_audit",
+        "label": "Kiểm định số liệu & 7 câu vấn đáp HUS",
+        "fileName": "lab_09_audit_va_vandap.pdf",
+        "href": "/exports/lab_09_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Dùng dao động ký tương tự 2 kênh EZ OS-5030 ở chế độ X–Y để khảo sát độ lệch pha giữa dòng điện và hiệu điện thế trên R, C, L; xác định điện trở R, điện dung C, độ tự cảm L1, L2 và hệ số hỗ cảm M thông qua hồi quy tuyến tính tỉ số biên độ Ux0/Uy0 theo điện trở mẫu Rx.",
+      "theory": "Trong mạch nối tiếp Rx–Z có chung điểm GND tại nút giữa: Ux0 = Rx·I0 và Uy0 = Z·I0. Với điện trở R: Rx = R·(Ux0/Uy0) (đoạn thẳng nghiêng, φ = 0°). Với tụ C: Ux0/Uy0 = (2πfC)·Rx (elip đứng, φ = −90°). Với cuộn L: Rx = (2πfL)·(Ux0/Uy0) (elip hơi nghiêng do r_L ≠ 0). Với hai cuộn nối tiếp: M = (L+ − L−)/4 và hệ số ghép từ k = |M|/√(L1·L2).",
+      "setupSteps": [
+        "Bố trí hộp điện trở thập phân mẫu Rx (đen, 4 núm) bên trái, hộp cuộn hỗ cảm tròn bakelite nâu phía sau, máy phát EZ FG-7002C ở giữa sau, bảng cắm STE trắng ở giữa trước và dao động ký EZ OS-5030 bên phải.",
+        "Lắp mạch nối tiếp giữa Rx và phần tử đo Z (R, C, L1, L2 hoặc cặp L1–L2 nối tiếp), nối điểm mát chung GND của CH1 (X) và CH2 (Y) vào đúng nút giữa Rx và Z.",
+        "Đặt OS-5030 sang chế độ X–Y, khóa VARIABLE về CAL, giữ cùng độ nhạy VOLTS/DIV trên cả hai kênh (0,5 V/div cho R, L và 1,0 V/div cho C) và rút dây khỏi cổng Z mặt sau (chốt 31) để đường hình liền nét."
+      ],
+      "measurementSteps": [
+        "Đo R (Bảng 2, f = 1015 Hz): thay đổi Rx từ 100 đến 2000 Ω (20 mốc), mỗi mốc đo 3 lần Ux0 và Uy0 trên đoạn thẳng nghiêng.",
+        "Đo C (Bảng 3, f = 100 Hz): thay đổi Rx từ 1000 đến 7000 Ω (7 mốc), đọc bề rộng ngang Ux0 và chiều cao đứng Uy0 của hình elip.",
+        "Đo L1, L2 (Bảng 4–5, f = 2000 Hz): nối lần lượt từng cuộn trên hộp tròn với Rx = 100–900 Ω (9 mốc).",
+        "Đo hỗ cảm M (Bảng 6–7, f = 2000 Hz): mắc nối tiếp hai cuộn theo Cách 1 (L+) và đảo đầu L2 theo Cách 2 (L−) trên dải 100–900 Ω."
+      ],
+      "practicalNotes": [
+        "Luôn đặt điểm nối đất chung GND của CH1 và CH2 đúng tại nút giữa Rx và phần tử đo Z.",
+        "Chọn tần số phù hợp bậc độ lớn trở kháng: f = 100 Hz cho tụ C để Z_C ~ 4,2 kΩ; f = 2000 Hz cho cuộn L để Z_L ~ 250 Ω.",
+        "Khi đo tụ C dừng ở 7000 Ω vì lớn hơn nữa elip dẹt mạnh gây sai số đọc lớn."
+      ],
+      "tableRecordingGuide": "Khóa nguyên 100% số liệu đo gốc từ Bang_So_Lieu_Bai_9 chuẩn.xlsx (kể cả ô 1,111 V tại 200 Ω, mốc 1100 Ω Bảng 2, 7 điểm gốc Bảng 3 và mốc 300 Ω Bảng 7).",
+      "dataProcessingGuide": "Hồi quy tuyến tính tìm hệ số góc k và sai số chuẩn Δk, suy ra R = 1017,35 ± 14,26 Ω, C = 0,380 ± 0,010 µF, L1 = 19,68 ± 0,54 mH, L2 = 21,33 ± 0,45 mH, L+ = 21,65 ± 0,21 mH, L− = 60,38 ± 0,61 mH, M = −9,68 ± 0,16 mH (|M| = 9,68 ± 0,16 mH, k = 0,473).",
+      "reportAuditNotes": "Đã kiểm định khớp 100% giữa Excel, PDF báo cáo và tính lại bằng Python; bổ sung đủ 4 sơ đồ mạch tách riêng (1 mạch = 1 hình) và biện luận rõ sự đảo cực tính chiều quấn dây giữa L+ và L−."
+    },
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Sơ đồ & Nối đất chung",
+        "question": "Vì sao phải nối dây mát chung (GND) của hai kênh CH1 và CH2 vào đúng nút giữa Rx và phần tử đo Z?",
+        "answer": "Vì vỏ BNC ngoài của CH1 và CH2 nối thông nhau bên trong OS-5030. Kẹp mát chung vào nút giữa Rx–Z giúp đo đồng thời u_Rx trên CH1 và u_Z trên CH2 mà không làm ngắn mạch phần tử nào.",
+        "followUp": "Nếu kẹp dây mát CH1 và CH2 vào hai điểm khác nhau trên mạch thì chuyện gì xảy ra?",
+        "trapNote": "Đoạn mạch nằm giữa hai kẹp mát sẽ bị nối tắt trực tiếp qua vỏ máy, làm sai lệch hoàn toàn phép đo."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Hình dạng tín hiệu X–Y",
+        "question": "Làm thế nào nhìn màn X–Y phân biệt ngay điện trở R, tụ điện C và cuộn cảm thực tế L?",
+        "answer": "Điện trở R cho đoạn thẳng nghiêng (φ = 0°); tụ điện C cho hình elip thẳng đứng (φ = −90°); cuộn cảm L thực tế cho hình elip hơi nghiêng trục do dây đồng có điện trở thuần r_L ≠ 0 làm φ < 90°.",
+        "followUp": "Khi nào hình elip của tụ C biến thành hình tròn đúng trên màn CRT?",
+        "trapNote": "Khi độ nhạy hai kênh bằng nhau và chỉnh hộp điện trở mẫu đúng bằng dung kháng: Rx = Z_C = 1/(2πfC)."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Chọn tần số đo",
+        "question": "Tại sao đo tụ C dùng f = 100 Hz còn đo cuộn cảm L dùng f = 2000 Hz?",
+        "answer": "Để trở kháng cần đo nằm cùng bậc độ lớn với dải hộp điện trở mẫu Rx: với C ≈ 0,38 µF ở 100 Hz có Z_C ≈ 4,2 kΩ (khớp dải 1–7 kΩ); với L ≈ 20 mH ở 2000 Hz có Z_L ≈ 251 Ω (khớp dải 100–900 Ω và giảm ảnh hưởng của r_L).",
+        "followUp": "Vì sao Bảng 3 chỉ đo đến Rx = 7000 Ω mà dừng lại?",
+        "trapNote": "Trên 7000 Ω, phần lớn áp rơi trên Rx làm Uy0 quá nhỏ và elip dẹt mạnh, khiến sai số đọc vạch chia tăng cao."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biện luận dấu âm của hỗ cảm M",
+        "question": "Tại sao M = (L+ − L−)/4 = −9,68 mH lại âm? Phép đo có bị sai không?",
+        "answer": "Không sai. Do chiều quấn dây thực tế ngược ký hiệu nhãn nên Cách mắc 2 (L− = 60,38 mH > L1 + L2 = 41,01 mH) là nối tiếp thuận, còn Cách mắc 1 (L+ = 21,65 mH < 41,01 mH) là nối tiếp nghịch. Trung bình (L+ + L−)/2 = 41,02 mH khớp gần như tuyệt đối với L1 + L2 = 41,01 mH.",
+        "followUp": "Hệ số ghép từ k = |M|/√(L1·L2) ≈ 0,473 nói lên điều gì?",
+        "trapNote": "Hai cuộn lõi không khí chỉ liên kết được khoảng 47,3% từ thông (phần còn lại rò ra không khí)."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Cổng Z mặt sau (Chốt 31)",
+        "question": "Cổng Z (EXT BLANKING INPUT, chốt 31) phía sau OS-5030 có tác dụng gì và khi đo Bài 9 phải để trạng thái nào?",
+        "answer": "Cổng Z dùng đưa xung ngoài vào lưới G để ngắt/điều chế độ sáng tia điện tử (tạo vết đứt đoạn trên hình tròn/elip). Khi đo trở kháng Bài 9 phải rút dây khỏi cổng Z mặt sau để đường thẳng/elip liền nét, dễ đọc chính xác biên độ Ux0 và Uy0.",
+        "followUp": "Nếu cắm dây xung vào cổng Z mặt sau khi đang hiện hình elip X–Y thì trên màn xuất hiện gì?",
+        "trapNote": "Đường elip sẽ bị ngắt thành các đoạn sáng – tối đứt quãng theo tần số xung điều chế (nguyên lý đếm vết ở Bài 6)."
+      }
+    ]
+  }
+}

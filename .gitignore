@@ -1,0 +1,8 @@
+node_modules/
+dist/
+raw_materials/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

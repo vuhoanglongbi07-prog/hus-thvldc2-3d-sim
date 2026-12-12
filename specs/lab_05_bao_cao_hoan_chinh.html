@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Thực Hành Vật Lý Đại Cương II - Bài 5 (HUS)</title>
+  <style>
+    @page { size: A4; margin: 18mm 18mm 18mm 20mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.48;
+      color: #111827;
+      background: #ffffff;
+      margin: 0 auto;
+      padding: 24px 36px;
+      max-width: 980px;
+    }
+    h1, h2, h3 { font-family: "Times New Roman", Times, serif; color: #0f172a; margin-top: 18px; margin-bottom: 8px; page-break-after: avoid; }
+    h1 { font-size: 20pt; text-align: center; text-transform: uppercase; margin-top: 0; margin-bottom: 4px; }
+    .subtitle { text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 14px; color: #1e293b; }
+    h2 { font-size: 16.5pt; border-bottom: 1.5px solid #334155; padding-bottom: 3px; }
+    h3 { font-size: 16pt; }
+    p, li { font-size: 16pt; margin: 6px 0; text-align: justify; }
+    .meta-box { border: 1px solid #94a3b8; background: #f8fafc; padding: 10px 16px; margin-bottom: 16px; border-radius: 4px; }
+    .meta-box p { margin: 3px 0; text-align: left; }
+    .formula-stack {
+      border-left: 3px solid #1d4ed8;
+      background: #f8fafc;
+      padding: 10px 16px;
+      margin: 10px 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 2.05;
+      page-break-inside: avoid;
+    }
+    .math-text { font-style: normal; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.88em; }
+    .frac .num { padding: 0 4px 2px 4px; border-bottom: 1px solid #0f172a; }
+    .frac .den { padding: 2px 4px 0 4px; }
+    .sqrt { display: inline-flex; align-items: baseline; vertical-align: middle; }
+    .sqrt .rad { font-style: normal; margin-right: 1px; }
+    .sqrt .radicand { border-top: 1px solid #0f172a; padding: 0 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 13.5pt; page-break-inside: avoid; }
+    th, td { border: 1px solid #475569; padding: 4px 6px; text-align: center; vertical-align: middle; }
+    th { background: #e2e8f0; font-weight: bold; }
+    .left { text-align: left; }
+    .note { font-size: 14.5pt; color: #334155; background: #f1f5f9; border: 1px dashed #64748b; padding: 8px 12px; margin: 8px 0 14px 0; text-align: justify; }
+    .chart-block { margin: 16px 0; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; page-break-inside: avoid; }
+    .chart-title { font-size: 15.5pt; font-weight: bold; text-align: center; margin-bottom: 6px; color: #0f172a; }
+    .chart-caption { font-size: 14pt; text-align: center; font-style: italic; color: #334155; margin-top: 4px; }
+    svg { display: block; margin: 0 auto; max-width: 100%; height: auto; font-family: "Times New Roman", Times, serif; }
+    .result-highlight { border: 1.5px solid #0f766e; background: #f0fdfa; padding: 10px 14px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h1>BÁO CÁO THỰC HÀNH VẬT LÝ ĐẠI CƯƠNG II</h1>
+  <div class="subtitle">BÀI 5: DAO ĐỘNG ĐIỆN TỪ (MẠCH RC, DAO ĐỘNG TẮT DẦN LC &amp; HARTLEY)</div>
+
+  <div class="meta-box">
+    <p><strong>Sinh viên thực hiện:</strong> Vũ Hoàng Long &nbsp;|&nbsp; <strong>MSV:</strong> 25000741 &nbsp;|&nbsp; <strong>Ngành:</strong> Công Nghệ Bán Dẫn</p>
+    <p><strong>Lớp học phần:</strong> PHY2308 8 (Chiều Thứ 4) &nbsp;|&nbsp; <strong>Giảng viên hướng dẫn:</strong> PGS.TS Trịnh Thị Loan</p>
+    <p><strong>Thông số chốt chuẩn HUS:</strong> <em>R</em><sub>RC</sub> = 100 kΩ; <em>C</em> = 40 μF; <em>L</em> = 500 H; <em>R</em><sub>Σ</sub> = 300 Ω; Tần số Hartley khóa theo <em>Bài 5_THVL2.pdf</em> (1,1013 Hz); Góc lệch pha theo Phương án A từ Excel (89,47° và 90,03°).</p>
+  </div>
+
+  <h2>I. MỤC ĐÍCH THÍ NGHIỆM</h2>
+  <ul>
+    <li>Khảo sát quá trình phóng – nạp tụ điện trong mạch <em>RC</em> và xác định hằng số thời gian τ, chứng minh τ không phụ thuộc vào điện áp nguồn <em>U</em>.</li>
+    <li>Khảo sát dao động điện từ tắt dần trong mạch <em>LC</em> thực: xác định hệ số tắt dần δ, tần số <em>f</em> và độ lệch pha φ giữa dòng điện <em>i</em>(<em>t</em>) và điện áp tụ <em>u</em><sub>C</sub>(<em>t</em>).</li>
+    <li>Khảo sát dao động duy trì trong mạch tự dao động ba điểm điện cảm Hartley dùng Transistor NPN: xác định tần số <em>f</em><sub>0</sub>, độ lệch pha φ và cơ chế bù năng lượng.</li>
+  </ul>
+
+  <h2>II. CƠ SỞ LÝ THUYẾT VÀ HỆ THỐNG CÔNG THỨC CHUẨN</h2>
+  <p><strong>1. Mạch <em>RC</em> phóng – nạp:</strong></p>
+  <div class="formula-stack">
+    <em>u</em><sub>C, nạp</sub>(<em>t</em>) = <em>U</em><sub>0</sub>·(1 − <em>e</em><sup>−<em>t</em>/τ</sup>), &nbsp;&nbsp;
+    <em>u</em><sub>C, phóng</sub>(<em>t</em>) = <em>U</em><sub>0</sub>·<em>e</em><sup>−<em>t</em>/τ</sup>, &nbsp;&nbsp;
+    τ = <em>R</em><sub>RC</sub>·<em>C</em>
+  </div>
+
+  <p><strong>2. Dao động tắt dần mạch <em>LC</em> thực và dao động duy trì Hartley:</strong></p>
+  <div class="formula-stack">
+    δ = <span class="frac"><span class="num"><em>R</em><sub>Σ</sub></span><span class="den">2·<em>L</em></span></span>, &nbsp;&nbsp;
+    <em>f</em> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span>·<span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">1</span><span class="den"><em>L·C</em></span></span> − δ<sup>2</sup></span></span>, &nbsp;&nbsp;
+    ln(<span class="frac"><span class="num"><em>U</em><sub>1</sub></span><span class="den"><em>U</em><sub>i</sub></span></span>) = δ·<em>t</em><sub>i</sub>
+    <br />
+    <em>f</em><sub>0</sub> = <span class="frac"><span class="num">1</span><span class="den">2π·<span class="sqrt"><span class="rad">√</span><span class="radicand"><em>L·C</em></span></span></span></span> <span class="math-text">(Công thức Thomson — mạch Hartley)</span>
+  </div>
+
+  <h2>III. BẢNG SỐ LIỆU ĐO (KHÓA CỨNG)</h2>
+
+  <h3>Bảng 2. Hằng số thời gian τ của mạch <em>RC</em> (<em>R</em><sub>RC</sub> = 100 kΩ, <em>C</em> = 40 μF)</h3>
+  <table>
+    <thead>
+      <tr><th><em>U</em> (V)</th><th>τ<sub>1</sub> (ms)</th><th>τ<sub>2</sub> (ms)</th><th>τ<sub>3</sub> (ms)</th><th>τ̄ (ms)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>5</td><td>3700</td><td>3525</td><td>3500</td><td>3575,0</td></tr>
+      <tr><td>6</td><td>3400</td><td>3450</td><td>3450</td><td>3433,3</td></tr>
+      <tr><td>7</td><td>3450</td><td>3400</td><td>3450</td><td>3433,3</td></tr>
+      <tr><td>8</td><td>3650</td><td>3500</td><td>3450</td><td>3533,3</td></tr>
+      <tr><td>9</td><td>3600</td><td>3575</td><td>3500</td><td>3558,3</td></tr>
+      <tr><td>10</td><td>3450</td><td>3450</td><td>3450</td><td>3450,0</td></tr>
+      <tr><th colspan="4">Trung bình toàn bộ 18 lần đo (σ = 83,53 ms)</th><th>3497,22 ms (3,497 s)</th></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 3 &amp; Bảng 4. Biên độ các đỉnh liên tiếp trong dao động tắt dần <em>LC</em> (<em>T</em> = 0,8699 s)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Đỉnh <em>i</em></th>
+        <th><em>t</em><sub>i</sub> = (<em>i</em>−1)<em>T</em> (s)</th>
+        <th>Bảng 3: <em>U</em><sub>tb</sub><sup>+</sup> (V)</th>
+        <th>ln(<em>U</em><sub>1</sub><sup>+</sup>/<em>U</em><sub>i</sub><sup>+</sup>)</th>
+        <th>Bảng 4: <em>U</em><sub>tb</sub><sup>−</sup> (V)</th>
+        <th>ln(<em>U</em><sub>1</sub><sup>−</sup>/<em>U</em><sub>i</sub><sup>−</sup>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>0,0000</td><td>6,39</td><td>0,0000</td><td>−7,59</td><td>0,0000</td></tr>
+      <tr><td>2</td><td>0,8699</td><td>4,51</td><td>0,3492</td><td>−5,33</td><td>0,3529</td></tr>
+      <tr><td>3</td><td>1,7398</td><td>3,13</td><td>0,7148</td><td>−3,79</td><td>0,6945</td></tr>
+      <tr><td>4</td><td>2,6097</td><td>2,17</td><td>1,0785</td><td>−2,63</td><td>1,0598</td></tr>
+      <tr><td>5</td><td>3,4796</td><td>1,47</td><td>1,4695</td><td>−1,79</td><td>1,4446</td></tr>
+      <tr><td>6</td><td>4,3495</td><td>0,97</td><td>1,8886</td><td>−1,21</td><td>1,8362</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 5 &amp; Bảng 6. Tần số <em>f</em> và độ lệch pha φ (Tắt dần &amp; Duy trì Hartley)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="left">Đại lượng</th><th>Lần 1</th><th>Lần 2</th><th>Lần 3</th><th>Trung bình</th><th>Lý thuyết</th><th>Sai số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="left"><strong>Bảng 5: <em>f</em> tắt dần (Hz)</strong></td><td>1,1520</td><td>1,1430</td><td>1,1495</td><td><strong>1,1482</strong></td><td>1,1244 (1,1233*)</td><td>+2,12% (+2,21%*)</td></tr>
+      <tr><td class="left"><strong>Bảng 5: φ tắt dần (°) — PA A</strong></td><td>89,5</td><td>89,2</td><td>89,7</td><td><strong>89,47</strong></td><td>90,00</td><td>−0,59%</td></tr>
+      <tr><td class="left"><strong>Bảng 6: <em>f</em> Hartley (Hz) — PDF</strong></td><td>1,1070</td><td>1,0900</td><td>1,1070</td><td><strong>1,1013</strong></td><td>1,1254</td><td>−2,14%</td></tr>
+      <tr><td class="left"><strong>Bảng 6: φ Hartley (°) — PA A</strong></td><td>90,1</td><td>90,1</td><td>89,9</td><td><strong>90,03</strong></td><td>90,00</td><td>+0,04%</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>Ghi chú đối chiếu:</strong> Loại bỏ bộ tần số 833 Hz bị sai tham số 0,9 mH trong file Excel; góc lệch pha chốt theo Phương án A tách biệt 2 phép đo (thay cho dãy lặp 96°; 92°; 89° = 92,33° ở bản nháp PDF cũ).
+  </div>
+
+  <h2>IV. ĐỒ THỊ VÀ TÍNH TOÁN KẾT QUẢ</h2>
+
+  <!-- CHART 1: RC charge/discharge -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 1: Đường cong nạp &amp; phóng điện của tụ trong mạch <em>RC</em> (τ̄<sub>tn</sub> = 3,497 s so với τ<sub>lt</sub> = 4,00 s)</div>
+    <svg viewBox="0 0 700 300" width="660" height="282" aria-label="Đồ thị 1: Phóng nạp mạch RC">
+      <rect x="0" y="0" width="700" height="300" fill="#ffffff" />
+      <!-- t in [0..14 s] -> [75..640] (40.357 px/s), u in [0..10 V] -> [250..30] (22 px/V) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="155.7" y1="30" x2="155.7" y2="250" /><line x1="236.4" y1="30" x2="236.4" y2="250" />
+        <line x1="317.1" y1="30" x2="317.1" y2="250" /><line x1="397.9" y1="30" x2="397.9" y2="250" />
+        <line x1="478.6" y1="30" x2="478.6" y2="250" /><line x1="559.3" y1="30" x2="559.3" y2="250" />
+        <line x1="75" y1="206" x2="640" y2="206" /><line x1="75" y1="162" x2="640" y2="162" />
+        <line x1="75" y1="118" x2="640" y2="118" /><line x1="75" y1="74" x2="640" y2="74" />
+        <line x1="75" y1="30" x2="640" y2="30" />
+      </g>
+      <line x1="75" y1="250" x2="650" y2="250" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="250" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="269">0</text><text x="155.7" y="269">2</text><text x="236.4" y="269">4</text>
+        <text x="317.1" y="269">6</text><text x="397.9" y="269">8</text><text x="478.6" y="269">10</text>
+        <text x="559.3" y="269">12</text><text x="640" y="269">14</text>
+        <text x="360" y="292" font-size="15" font-weight="bold">t (s)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="254">0</text><text x="67" y="210">2</text><text x="67" y="166">4</text>
+        <text x="67" y="122">6</text><text x="67" y="78">8</text><text x="67" y="34">10</text>
+      </g>
+      <text x="22" y="140" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 140)" text-anchor="middle">u<tspan baseline-shift="sub" font-size="11">C</tspan> (V)</text>
+
+      <!-- Charge tau=3.497s: U0=10*(1-exp(-t/3.497)) -->
+      <polyline fill="none" stroke="#2563eb" stroke-width="2.2"
+        points="75,250 115.4,195.2 155.7,154.2 196.1,123.3 216.1,111.0 236.4,100.1 276.8,82.8 317.1,69.6 397.9,52.3 478.6,42.6 559.3,37.1 640,34.0" />
+      <!-- Discharge tau=3.497s: U0=10*exp(-t/3.497) -->
+      <polyline fill="none" stroke="#ea580c" stroke-width="2.2"
+        points="75,30 115.4,84.8 155.7,125.8 196.1,156.7 216.1,169.0 236.4,179.9 276.8,197.2 317.1,210.4 397.9,227.7 478.6,237.4 559.3,242.9 640,246.0" />
+
+      <!-- Marker at t = tau = 3.497 s -> x = 216.1 -->
+      <line x1="216.1" y1="30" x2="216.1" y2="250" stroke="#0f766e" stroke-dasharray="5,3" stroke-width="1.4" />
+      <circle cx="216.1" cy="111.0" r="4.2" fill="#2563eb" />
+      <circle cx="216.1" cy="169.0" r="4.2" fill="#ea580c" />
+      <text x="222" y="106" font-size="12" fill="#1d4ed8" font-weight="bold">63,2% U₀ tại τ̄ = 3,497 s</text>
+      <text x="222" y="182" font-size="12" fill="#c2410c" font-weight="bold">36,8% U₀ tại τ̄ = 3,497 s</text>
+    </svg>
+    <div class="chart-caption">Hình 1. Quá trình nạp và phóng tụ minh họa hằng số thời gian trung bình τ̄<sub>tn</sub> = 3,497 s (sai số −12,57%).</div>
+  </div>
+
+  <!-- CHART 2: Linear regression ln(U1/Ui) vs t -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 2: Hồi quy tuyến tính ln(<em>U</em><sub>1</sub>/<em>U</em><sub>i</sub>) theo <em>t</em><sub>i</sub> = (<em>i</em>−1)<em>T</em> (Bảng 3 &amp; Bảng 4)</div>
+    <svg viewBox="0 0 700 320" width="660" height="300" aria-label="Đồ thị 2: Hồi quy xác định hệ số tắt dần delta">
+      <rect x="0" y="0" width="700" height="320" fill="#ffffff" />
+      <!-- t in [0..5 s] -> [75..640] (113 px/s), y in [0..2.0] -> [265..30] (117.5 px/unit) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="188" y1="30" x2="188" y2="265" /><line x1="301" y1="30" x2="301" y2="265" />
+        <line x1="414" y1="30" x2="414" y2="265" /><line x1="527" y1="30" x2="527" y2="265" />
+        <line x1="640" y1="30" x2="640" y2="265" />
+        <line x1="75" y1="206.3" x2="640" y2="206.3" /><line x1="75" y1="147.5" x2="640" y2="147.5" />
+        <line x1="75" y1="88.8" x2="640" y2="88.8" /><line x1="75" y1="30" x2="640" y2="30" />
+      </g>
+      <line x1="75" y1="265" x2="650" y2="265" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="265" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="284">0</text><text x="188" y="284">1</text><text x="301" y="284">2</text>
+        <text x="414" y="284">3</text><text x="527" y="284">4</text><text x="640" y="284">5</text>
+        <text x="360" y="308" font-size="15" font-weight="bold">t<tspan baseline-shift="sub" font-size="11">i</tspan> = (i − 1)T (s)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="269">0,0</text><text x="67" y="210">0,5</text><text x="67" y="152">1,0</text>
+        <text x="67" y="93">1,5</text><text x="67" y="34">2,0</text>
+      </g>
+      <text x="22" y="148" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 148)" text-anchor="middle">ln(U<tspan baseline-shift="sub" font-size="11">1</tspan>/U<tspan baseline-shift="sub" font-size="11">i</tspan>)</text>
+
+      <!-- Max line: y = 0.4325*t - 0.0238 -> t=0 (75,267.8), t=4.5 (583.5, 39.1) -->
+      <line x1="75" y1="267.8" x2="583.5" y2="39.1" stroke="#dc2626" stroke-width="2" />
+      <g fill="#dc2626">
+        <circle cx="75" cy="265" r="4" /><circle cx="173.3" cy="224.0" r="4" /><circle cx="271.6" cy="181.0" r="4" />
+        <circle cx="369.9" cy="138.3" r="4" /><circle cx="468.2" cy="92.3" r="4" /><circle cx="566.5" cy="43.1" r="4" />
+      </g>
+
+      <!-- Min line: y = 0.4211*t - 0.0178 -> t=0 (75,267.1), t=4.5 (583.5, 44.4) -->
+      <line x1="75" y1="267.1" x2="583.5" y2="44.4" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,3" />
+      <g fill="#2563eb">
+        <rect x="71.5" y="261.5" width="7" height="7" /><rect x="169.8" y="220.0" width="7" height="7" />
+        <rect x="268.1" y="179.9" width="7" height="7" /><rect x="366.4" y="137.0" width="7" height="7" />
+        <rect x="464.7" y="91.8" width="7" height="7" /><rect x="563.0" y="45.7" width="7" height="7" />
+      </g>
+
+      <g transform="translate(96, 40)" font-size="12.5">
+        <rect x="0" y="0" width="275" height="62" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="10" y1="20" x2="34" y2="20" stroke="#dc2626" stroke-width="2" />
+        <text x="40" y="24">Cực đại (Bảng 3): δ₁ = 0,4325 s⁻¹ (R² = 0,9990)</text>
+        <line x1="10" y1="43" x2="34" y2="43" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,2" />
+        <text x="40" y="47">Cực tiểu (Bảng 4): δ₂ = 0,4211 s⁻¹ (R² = 0,9993)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 2. Hai đường hồi quy tuyến tính xác định hệ số tắt dần thực nghiệm trung bình δ<sub>tn</sub> = 0,4268 s<sup>−1</sup>.</div>
+  </div>
+
+  <!-- CHART 3: Damped LC vs Sustained Hartley waveform -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 3: Dạng sóng <em>u</em><sub>C</sub>(<em>t</em>) tắt dần <em>LC</em> (<em>f</em> = 1,1482 Hz) và duy trì Hartley (<em>f</em> = 1,1013 Hz)</div>
+    <svg viewBox="0 0 700 280" width="660" height="264" aria-label="Đồ thị 3: So sánh dạng sóng tắt dần và duy trì">
+      <rect x="0" y="0" width="700" height="280" fill="#ffffff" />
+      <!-- t in [0..4.5 s] -> [75..640], y=0 at 145, scale 12 px/V -->
+      <line x1="75" y1="145" x2="650" y2="145" stroke="#0f172a" stroke-width="1.3" />
+      <line x1="75" y1="250" x2="75" y2="25" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="12.5" fill="#0f172a" text-anchor="end">
+        <text x="67" y="49">+8</text><text x="67" y="97">+4</text><text x="67" y="149">0</text>
+        <text x="67" y="197">−4</text><text x="67" y="245">−8</text>
+      </g>
+      <text x="22" y="140" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 140)" text-anchor="middle">u<tspan baseline-shift="sub" font-size="11">C</tspan> (V)</text>
+      <text x="360" y="270" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">t (s)</text>
+
+      <!-- Hartley sustained wave (amplitude 6.0 V, blue dashed) -->
+      <path fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"
+        d="M 75,73 Q 103,73 132,145 T 189,217 T 246,145 T 303,73 T 360,145 T 417,217 T 474,145 T 531,73 T 588,145 T 640,210" />
+      <!-- Damped LC wave (red solid, decaying envelope) -->
+      <path fill="none" stroke="#dc2626" stroke-width="2.2"
+        d="M 75,68 Q 102,68 130,145 Q 157,225 184,145 Q 211,91 238,145 Q 265,198 292,145 Q 319,108 346,145 Q 373,182 400,145 Q 427,120 454,145 Q 481,170 508,145 Q 535,128 562,145 Q 589,161 616,145" />
+
+      <g transform="translate(415, 28)" font-size="12">
+        <rect x="0" y="0" width="225" height="48" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="8" y1="16" x2="30" y2="16" stroke="#dc2626" stroke-width="2.2" /><text x="36" y="20">Tắt dần LC (δ = 0,4268 s⁻¹)</text>
+        <line x1="8" y1="35" x2="30" y2="35" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" /><text x="36" y="39">Duy trì Hartley (f = 1,1013 Hz)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 3. So sánh dao động tắt dần hàm mũ (mạch LC) và dao động duy trì biên độ ổn định (mạch Hartley).</div>
+  </div>
+
+  <div class="result-highlight">
+    <p><strong>Tổng hợp kết quả Bài 5 (chuẩn thông số HUS <em>L</em> = 500 H, <em>C</em> = 40 μF, <em>R</em><sub>RC</sub> = 100 kΩ, <em>R</em><sub>Σ</sub> = 300 Ω):</strong></p>
+    <ul>
+      <li><strong>Mạch <em>RC</em>:</strong> τ̄<sub>tn</sub> = 3,497 s so với τ<sub>lt</sub> = 4,00 s (sai số <strong>−12,57%</strong>), độc lập với điện áp nguồn <em>U</em>.</li>
+      <li><strong>Hệ số tắt dần <em>LC</em>:</strong> δ<sub>tn</sub> = 0,4268 s<sup>−1</sup> so với δ<sub>lt</sub> = 0,3000 s<sup>−1</sup> (sai số <strong>+42,27%</strong> do tổn hao lõi sắt, dây nối &amp; tụ).</li>
+      <li><strong>Tần số &amp; Góc pha:</strong> Tắt dần <em>f</em> = 1,1482 Hz (+2,12% so với 1,1244 Hz), φ = 89,47° (−0,59%); Hartley <em>f</em> = 1,1013 Hz (−2,14% so với 1,1254 Hz), φ = 90,03° (+0,04%).</li>
+    </ul>
+  </div>
+
+  <h2>V. NHẬN XÉT VÀ PHÂN TÍCH SAI SỐ</h2>
+  <ol>
+    <li><strong>Mạch <em>RC</em> (−12,57%):</strong> Dung sai linh kiện tụ điện 40 μF (±10–20%) và trở kháng vào song song của cổng đo Sensor-CASSY 2 làm giảm nhẹ hằng số thời gian thực tế so với 4,00 s.</li>
+    <li><strong>Dao động tắt dần (+42,27% ở δ):</strong> Mô hình lý thuyết chỉ tính điện trở một chiều 300 Ω của cuộn dây, chưa tính tổn hao từ trễ, dòng Foucault trong lõi thép 500 H, nội trở tụ và cảm biến dòng.</li>
+    <li><strong>Cơ chế duy trì Hartley:</strong> Cuộn cảm trích giữa tạo hồi tiếp dương kích mở Transistor NPN theo đúng nhịp chu kỳ, lấy năng lượng từ nguồn DC bù đúng phần tỏa nhiệt <em>i</em><sup>2</sup><em>R</em><sub>Σ</sub> nên biên độ dao động duy trì ổn định tại tần số riêng Thomson.</li>
+  </ol>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Báo cáo thực hành Bài 9: Đo trở kháng bằng dao động ký</title>
+  <style>
+    @page { size: A4; margin: 2cm 2cm 2cm 3cm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.48;
+      color: #111111;
+      background: #ffffff;
+      margin: 0 auto;
+    }
+    .header-box { text-align: center; border-bottom: 2px solid #1e293b; padding-bottom: 8pt; margin-bottom: 12pt; }
+    .header-sub { font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4pt; color: #334155; }
+    h1 { font-size: 17.5pt; text-transform: uppercase; margin: 6pt 0 4pt; }
+    h2 { font-size: 16pt; margin: 14pt 0 6pt; padding-bottom: 2pt; border-bottom: 1px solid #cbd5e1; break-after: avoid; }
+    h3 { font-size: 15.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+    p, li { margin: 4pt 0; text-align: justify; }
+    ul, ol { margin: 4pt 0 8pt 20pt; padding: 0; }
+    .formula-box {
+      border: 1px solid #475569;
+      background: #f8fafc;
+      padding: 7pt 12pt;
+      margin: 7pt 0;
+      text-align: center;
+      line-height: 1.75;
+      break-inside: avoid;
+    }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2pt; line-height: 1.08; font-size: 0.9em; }
+    .frac .num { padding: 0 3pt 1pt; border-bottom: 1px solid #111111; }
+    .frac .den { padding: 1pt 3pt 0; }
+    .sqrt { display: inline-flex; align-items: baseline; vertical-align: middle; }
+    .sqrt .radicand { border-top: 1px solid #111111; padding: 0 2pt; }
+    table { width: 100%; border-collapse: collapse; margin: 7pt 0 10pt; font-size: 13.5pt; }
+    th, td { border: 1px solid #334155; padding: 3.5pt 4.5pt; text-align: center; }
+    th { background: #f1f5f9; font-weight: bold; }
+    .figure-box {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 8pt;
+      margin: 9pt 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .figure-cap { font-size: 14pt; margin-top: 5pt; text-align: justify; }
+    .note-box { background: #f8fafc; border-left: 3pt solid #0284c7; padding: 6pt 10pt; margin: 6pt 0; font-size: 14.5pt; }
+  </style>
+</head>
+<body>
+  <div class="header-box">
+    <div class="header-sub">Đại học Quốc gia Hà Nội — Trường Đại học Khoa học Tự nhiên (HUS)</div>
+    <h1>Báo cáo thực hành Bài 9: Đo trở kháng bằng dao động ký</h1>
+    <div style="font-size:13.5pt; color:#475569;">
+      Chuẩn Times New Roman 16pt • Số liệu gốc khóa cứng theo <strong>Bang_So_Lieu_Bai_9 chuẩn.xlsx</strong>
+    </div>
+  </div>
+
+  <h2>1. Mục đích, dụng cụ &amp; Công thức xử lý</h2>
+  <p>
+    Sử dụng máy phát hàm <strong>EZ FG-7002C</strong>, hộp điện trở thập phân mẫu <em>R</em><sub>x</sub> (4 núm thập phân), bảng cắm trắng <strong>LEYBOLD STE</strong>, hộp cuộn hỗ cảm tròn bakelite nâu (<em>L</em><sub>1</sub>, <em>L</em><sub>2</sub>) và dao động ký tương tự 2 kênh <strong>EZ OS-5030 30MHz</strong> (chế độ <strong>X–Y</strong>) để xác định giá trị <em>R</em>, <em>C</em>, <em>L</em><sub>1</sub>, <em>L</em><sub>2</sub> và hệ số hỗ cảm <em>M</em>.
+  </p>
+  <div class="formula-box">
+    <em>R</em><sub>x</sub> = <em>R</em> · <span class="frac"><span class="num"><em>U</em><sub>x0</sub></span><span class="den"><em>U</em><sub>y0</sub></span></span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <span class="frac"><span class="num"><em>U</em><sub>x0</sub></span><span class="den"><em>U</em><sub>y0</sub></span></span> = (2π<em>fC</em>) · <em>R</em><sub>x</sub> ⇒ <em>C</em> = <span class="frac"><span class="num"><em>k</em><sub>C</sub></span><span class="den">2π<em>f</em></span></span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <em>L</em> = <span class="frac"><span class="num"><em>k</em><sub>L</sub></span><span class="den">2π<em>f</em></span></span><br />
+    <em>M</em> = <span class="frac"><span class="num"><em>L</em><sub>+</sub> − <em>L</em><sub>−</sub></span><span class="den">4</span></span>, &nbsp;&nbsp;
+    Δ<em>M</em> = <span class="frac"><span class="num"><span class="sqrt">√<span class="radicand">Δ<em>L</em><sub>+</sub><sup>2</sup> + Δ<em>L</em><sub>−</sub><sup>2</sup></span></span></span><span class="den">4</span></span>, &nbsp;&nbsp;
+    <em>k</em> = <span class="frac"><span class="num">|<em>M</em>|</span><span class="den"><span class="sqrt">√<span class="radicand"><em>L</em><sub>1</sub><em>L</em><sub>2</sub></span></span></span></span>
+  </div>
+
+  <h2>2. Bốn sơ đồ mạch điện học thuộc đi thi (1 mạch = 1 hình vẽ riêng)</h2>
+
+  <!-- HÌNH 1: MẠCH ĐO ĐIỆN TRỞ THUẦN R -->
+  <div class="figure-box">
+    <svg viewBox="0 0 540 190" width="90%" style="max-width:500px;">
+      <g stroke="#0f172a" stroke-width="2" fill="none">
+        <circle cx="52" cy="95" r="20" fill="#f8fafc" stroke="#0284c7" />
+        <path d="M 41 95 Q 46.5 85 52 95 T 63 95" stroke="#0284c7" />
+        <polyline points="52,75 52,36 132,36" />
+        <rect x="132" y="23" width="68" height="26" fill="#fef3c7" stroke="#b45309" />
+        <line x1="200" y1="36" x2="296" y2="36" />
+        <rect x="296" y="23" width="68" height="26" fill="#e0f2fe" stroke="#0369a1" />
+        <polyline points="364,36 420,36 420,154 52,154 52,115" />
+        <!-- Nút chung GND giữa Rx và R -->
+        <circle cx="248" cy="36" r="4" fill="#0f172a" />
+        <line x1="248" y1="36" x2="248" y2="112" />
+        <line x1="234" y1="112" x2="262" y2="112" stroke-width="2.2" />
+        <line x1="239" y1="118" x2="257" y2="118" />
+        <line x1="244" y1="124" x2="252" y2="124" />
+        <!-- CH1 (X) đo Rx -->
+        <polyline points="104,36 104,92 162,92" stroke="#dc2626" />
+        <rect x="162" y="76" width="58" height="30" rx="4" stroke="#dc2626" fill="#fef2f2" />
+        <line x1="220" y1="92" x2="248" y2="92" stroke="#1e293b" stroke-dasharray="4,2" />
+        <!-- CH2 (Y) đo R -->
+        <polyline points="392,36 392,92 336,92" stroke="#15803d" />
+        <rect x="278" y="76" width="58" height="30" rx="4" stroke="#15803d" fill="#f0fdf4" />
+        <line x1="248" y1="92" x2="278" y2="92" stroke="#1e293b" stroke-dasharray="4,2" />
+        <!-- Màn hình minh họa đoạn thẳng nghiêng -->
+        <rect x="444" y="42" width="84" height="84" rx="5" fill="#064e3b" stroke="#10b981" />
+        <line x1="458" y1="112" x2="514" y2="56" stroke="#4ade80" stroke-width="2.5" />
+      </g>
+      <g font-family="Times New Roman, serif" font-size="13" font-weight="bold" fill="#0f172a">
+        <text x="20" y="136" fill="#0284c7">FG-7002C</text>
+        <text x="155" y="41" fill="#b45309">R<tspan dy="3" font-size="10">x</tspan></text>
+        <text x="325" y="41" fill="#0369a1">R</text>
+        <text x="168" y="95" font-size="11.5" fill="#dc2626">CH1 (X)</text>
+        <text x="284" y="95" font-size="11.5" fill="#15803d">CH2 (Y)</text>
+        <text x="233" y="138" font-size="11">GND</text>
+        <text x="454" y="144" font-size="11.5" fill="#047857">φ = 0° (Thẳng)</text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 1. Sơ đồ mạch đo điện trở thuần <em>R</em> (f = 1015 Hz).</strong> Nút nối giữa <em>R</em><sub>x</sub> và <em>R</em> nối mát chung <strong>GND</strong> của hai kênh CH1 (X) và CH2 (Y) để tránh ngắn mạch nguồn qua vỏ BNC. Do <em>u</em><sub>Rx</sub> và <em>u</em><sub>R</sub> cùng pha nên màn X–Y hiện đoạn thẳng nghiêng.
+    </div>
+  </div>
+
+  <!-- HÌNH 2: MẠCH ĐO TỤ ĐIỆN C -->
+  <div class="figure-box">
+    <svg viewBox="0 0 540 190" width="90%" style="max-width:500px;">
+      <g stroke="#0f172a" stroke-width="2" fill="none">
+        <circle cx="52" cy="95" r="20" fill="#f8fafc" stroke="#0284c7" />
+        <path d="M 41 95 Q 46.5 85 52 95 T 63 95" stroke="#0284c7" />
+        <polyline points="52,75 52,36 132,36" />
+        <rect x="132" y="23" width="68" height="26" fill="#fef3c7" stroke="#b45309" />
+        <line x1="200" y1="36" x2="322" y2="36" />
+        <!-- Tụ điện C -->
+        <line x1="322" y1="18" x2="322" y2="54" stroke="#0284c7" stroke-width="3" />
+        <line x1="334" y1="18" x2="334" y2="54" stroke="#0284c7" stroke-width="3" />
+        <polyline points="334,36 420,36 420,154 52,154 52,115" />
+        <!-- GND -->
+        <circle cx="248" cy="36" r="4" fill="#0f172a" />
+        <line x1="248" y1="36" x2="248" y2="112" />
+        <line x1="234" y1="112" x2="262" y2="112" stroke-width="2.2" />
+        <line x1="239" y1="118" x2="257" y2="118" />
+        <line x1="244" y1="124" x2="252" y2="124" />
+        <polyline points="104,36 104,92 162,92" stroke="#dc2626" />
+        <rect x="162" y="76" width="58" height="30" rx="4" stroke="#dc2626" fill="#fef2f2" />
+        <line x1="220" y1="92" x2="248" y2="92" stroke="#1e293b" stroke-dasharray="4,2" />
+        <polyline points="392,36 392,92 336,92" stroke="#15803d" />
+        <rect x="278" y="76" width="58" height="30" rx="4" stroke="#15803d" fill="#f0fdf4" />
+        <line x1="248" y1="92" x2="278" y2="92" stroke="#1e293b" stroke-dasharray="4,2" />
+        <!-- Elip đứng -->
+        <rect x="444" y="42" width="84" height="84" rx="5" fill="#064e3b" stroke="#10b981" />
+        <ellipse cx="486" cy="84" rx="22" ry="32" stroke="#4ade80" stroke-width="2.4" />
+      </g>
+      <g font-family="Times New Roman, serif" font-size="13" font-weight="bold" fill="#0f172a">
+        <text x="20" y="136" fill="#0284c7">FG-7002C</text>
+        <text x="155" y="41" fill="#b45309">R<tspan dy="3" font-size="10">x</tspan></text>
+        <text x="322" y="14" fill="#0284c7">C</text>
+        <text x="168" y="95" font-size="11.5" fill="#dc2626">CH1 (X)</text>
+        <text x="284" y="95" font-size="11.5" fill="#15803d">CH2 (Y)</text>
+        <text x="233" y="138" font-size="11">GND</text>
+        <text x="450" y="144" font-size="11.5" fill="#047857">φ = −90° (Elip)</text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 2. Sơ đồ mạch đo điện dung tụ điện <em>C</em> (f = 100 Hz).</strong> Thay <em>R</em> bằng tụ <em>C</em>, giữ nút chung <strong>GND</strong> giữa <em>R</em><sub>x</sub> và <em>C</em>. Vì <em>u</em><sub>C</sub> vuông pha với <em>u</em><sub>Rx</sub>, màn X–Y hiển thị hình elip thẳng đứng (đọc <em>U</em><sub>x0</sub> theo bề rộng ngang và <em>U</em><sub>y0</sub> theo chiều cao đứng).
+    </div>
+  </div>
+
+  <!-- HÌNH 3: MẠCH ĐO ĐỘ TỰ CẢM L1 / L2 -->
+  <div class="figure-box">
+    <svg viewBox="0 0 540 190" width="90%" style="max-width:500px;">
+      <g stroke="#0f172a" stroke-width="2" fill="none">
+        <circle cx="52" cy="95" r="20" fill="#f8fafc" stroke="#0284c7" />
+        <path d="M 41 95 Q 46.5 85 52 95 T 63 95" stroke="#0284c7" />
+        <polyline points="52,75 52,36 132,36" />
+        <rect x="132" y="23" width="68" height="26" fill="#fef3c7" stroke="#b45309" />
+        <line x1="200" y1="36" x2="292" y2="36" />
+        <!-- Cuộn cảm L1 / L2 -->
+        <path d="M 292,36 C 296,19 306,19 310,36 C 314,19 324,19 328,36 C 332,19 342,19 346,36 C 350,19 360,19 364,36" stroke="#c2410c" stroke-width="2.4" />
+        <polyline points="364,36 420,36 420,154 52,154 52,115" />
+        <!-- GND -->
+        <circle cx="248" cy="36" r="4" fill="#0f172a" />
+        <line x1="248" y1="36" x2="248" y2="112" />
+        <line x1="234" y1="112" x2="262" y2="112" stroke-width="2.2" />
+        <line x1="239" y1="118" x2="257" y2="118" />
+        <line x1="244" y1="124" x2="252" y2="124" />
+        <polyline points="104,36 104,92 162,92" stroke="#dc2626" />
+        <rect x="162" y="76" width="58" height="30" rx="4" stroke="#dc2626" fill="#fef2f2" />
+        <line x1="220" y1="92" x2="248" y2="92" stroke="#1e293b" stroke-dasharray="4,2" />
+        <polyline points="392,36 392,92 336,92" stroke="#15803d" />
+        <rect x="278" y="76" width="58" height="30" rx="4" stroke="#15803d" fill="#f0fdf4" />
+        <line x1="248" y1="92" x2="278" y2="92" stroke="#1e293b" stroke-dasharray="4,2" />
+        <!-- Elip hơi nghiêng do r_L -->
+        <rect x="444" y="42" width="84" height="84" rx="5" fill="#064e3b" stroke="#10b981" />
+        <ellipse cx="486" cy="84" rx="28" ry="20" transform="rotate(-14 486 84)" stroke="#4ade80" stroke-width="2.4" />
+      </g>
+      <g font-family="Times New Roman, serif" font-size="13" font-weight="bold" fill="#0f172a">
+        <text x="20" y="136" fill="#0284c7">FG-7002C</text>
+        <text x="155" y="41" fill="#b45309">R<tspan dy="3" font-size="10">x</tspan></text>
+        <text x="314" y="16" fill="#c2410c">L<tspan dy="3" font-size="10">1</tspan><tspan dy="-3"> / L</tspan><tspan dy="3" font-size="10">2</tspan></text>
+        <text x="168" y="95" font-size="11.5" fill="#dc2626">CH1 (X)</text>
+        <text x="284" y="95" font-size="11.5" fill="#15803d">CH2 (Y)</text>
+        <text x="233" y="138" font-size="11">GND</text>
+        <text x="448" y="144" font-size="11.5" fill="#047857">φ ≈ 90° (r<tspan dy="2" font-size="9">L</tspan><tspan dy="-2">≠0)</tspan></text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 3. Sơ đồ mạch đo độ tự cảm riêng <em>L</em><sub>1</sub> hoặc <em>L</em><sub>2</sub> (f = 2000 Hz).</strong> Mắc nối tiếp <em>R</em><sub>x</sub> với hai cọc của một cuộn dây trên hộp cuộn tròn. Do dây đồng có điện trở thuần <em>r</em><sub>L</sub> ≠ 0, góc lệch pha nhỏ hơn 90° đôi chút khiến elip hơi nghiêng nhẹ.
+    </div>
+  </div>
+
+  <!-- HÌNH 4: MẠCH ĐO HỖ CẢM M (NỐI TIẾP THUẬN & NGHỊCH) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 540 200" width="90%" style="max-width:500px;">
+      <g stroke="#0f172a" stroke-width="2" fill="none">
+        <circle cx="48" cy="100" r="20" fill="#f8fafc" stroke="#0284c7" />
+        <path d="M 37 100 Q 42.5 90 48 100 T 59 100" stroke="#0284c7" />
+        <polyline points="48,80 48,40 112,40" />
+        <rect x="112" y="27" width="64" height="26" fill="#fef3c7" stroke="#b45309" />
+        <line x1="176" y1="40" x2="256" y2="40" />
+        <!-- Khung hộp cuộn hỗ cảm (L1 nối tiếp L2) -->
+        <rect x="248" y="14" width="164" height="50" rx="6" stroke="#78350f" stroke-dasharray="5,3" fill="#fffbeb" />
+        <path d="M 256,40 C 260,24 269,24 273,40 C 277,24 286,24 290,40 C 294,24 303,24 307,40" stroke="#c2410c" stroke-width="2.3" />
+        <line x1="307" y1="40" x2="346" y2="40" stroke="#78350f" stroke-width="2.4" />
+        <path d="M 346,40 C 350,24 359,24 363,40 C 367,24 376,24 380,40 C 384,24 393,24 397,40" stroke="#9a3412" stroke-width="2.3" />
+        <circle cx="256" cy="24" r="3" fill="#dc2626" />
+        <circle cx="346" cy="24" r="3" fill="#dc2626" />
+        <polyline points="397,40 436,40 436,164 48,164 48,120" />
+        <!-- GND -->
+        <circle cx="218" cy="40" r="4" fill="#0f172a" />
+        <line x1="218" y1="40" x2="218" y2="122" />
+        <line x1="204" y1="122" x2="232" y2="122" stroke-width="2.2" />
+        <line x1="209" y1="128" x2="227" y2="128" />
+        <line x1="214" y1="134" x2="222" y2="134" />
+        <polyline points="92,40 92,102 138,102" stroke="#dc2626" />
+        <rect x="138" y="86" width="56" height="30" rx="4" stroke="#dc2626" fill="#fef2f2" />
+        <line x1="194" y1="102" x2="218" y2="102" stroke="#1e293b" stroke-dasharray="4,2" />
+        <polyline points="420,40 420,102 318,102" stroke="#15803d" />
+        <rect x="260" y="86" width="58" height="30" rx="4" stroke="#15803d" fill="#f0fdf4" />
+        <line x1="218" y1="102" x2="260" y2="102" stroke="#1e293b" stroke-dasharray="4,2" />
+      </g>
+      <g font-family="Times New Roman, serif" font-size="13" font-weight="bold" fill="#0f172a">
+        <text x="134" y="45" fill="#b45309">R<tspan dy="3" font-size="10">x</tspan></text>
+        <text x="275" y="58" fill="#c2410c">L<tspan dy="2" font-size="10">1</tspan></text>
+        <text x="366" y="58" fill="#9a3412">L<tspan dy="2" font-size="10">2</tspan></text>
+        <text x="319" y="30" font-size="12" fill="#dc2626">M</text>
+        <text x="143" y="105" font-size="11" fill="#dc2626">CH1 (X)</text>
+        <text x="266" y="105" font-size="11" fill="#15803d">CH2 (Y)</text>
+        <text x="204" y="149" font-size="11">GND</text>
+        <text x="448" y="82" font-size="11.5" fill="#0f172a">Thuận:</text>
+        <text x="444" y="98" font-size="11" fill="#15803d">L₁+L₂+2M</text>
+        <text x="448" y="122" font-size="11.5" fill="#0f172a">Nghịch:</text>
+        <text x="444" y="138" font-size="11" fill="#b91c1c">L₁+L₂−2M</text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 4. Sơ đồ mạch đo hệ số hỗ cảm <em>M</em> (f = 2000 Hz).</strong> Mắc nối tiếp <em>L</em><sub>1</sub> và <em>L</em><sub>2</sub> bằng dây cầu nối giữa 2 cọc trên hộp tròn, rồi nối tiếp với <em>R</em><sub>x</sub> (nút giữa nối <strong>GND</strong>). Đảo chiều hai đầu <em>L</em><sub>2</sub> để đo cả hai trạng thái nối tiếp thuận và nối tiếp nghịch, suy ra |<em>M</em>| = |<em>L</em><sub>+</sub> − <em>L</em><sub>−</sub>| / 4.
+    </div>
+  </div>
+
+  <h2>3. Kết quả đo gốc &amp; Tổng hợp hồi quy tuyến tính (Bảng 2 – Bảng 7)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Bảng</th>
+        <th>Đại lượng đo</th>
+        <th><em>f</em> (Hz)</th>
+        <th>Số điểm (<em>n</em>)</th>
+        <th>Hệ số góc <em>k</em> ± Δ<em>k</em></th>
+        <th><em>R</em><sup>2</sup></th>
+        <th>Kết quả <em>X</em> ± Δ<em>X</em></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Bảng 2</td><td>Điện trở <em>R</em></td><td>1015</td><td>20 (100–2000 Ω)</td><td>1017,35 ± 14,26 Ω</td><td>0,99648</td><td><strong>1017,35 ± 14,26 Ω</strong></td></tr>
+      <tr><td>Bảng 3</td><td>Tụ điện <em>C</em></td><td>100</td><td>7 (1000–7000 Ω)</td><td>(2,391 ± 0,060)×10<sup>−4</sup> Ω<sup>−1</sup></td><td>0,99681</td><td><strong>0,380 ± 0,010 µF</strong></td></tr>
+      <tr><td>Bảng 4</td><td>Cuộn cảm <em>L</em><sub>1</sub></td><td>2000</td><td>9 (100–900 Ω)</td><td>247,24 ± 6,83 Ω</td><td>0,99469</td><td><strong>19,68 ± 0,54 mH</strong></td></tr>
+      <tr><td>Bảng 5</td><td>Cuộn cảm <em>L</em><sub>2</sub></td><td>2000</td><td>9 (100–900 Ω)</td><td>268,06 ± 5,61 Ω</td><td>0,99694</td><td><strong>21,33 ± 0,45 mH</strong></td></tr>
+      <tr><td>Bảng 6</td><td>Cách mắc 1 (<em>L</em><sub>+</sub>)</td><td>2000</td><td>9 (100–900 Ω)</td><td>272,02 ± 2,69 Ω</td><td>0,99931</td><td><strong>21,65 ± 0,21 mH</strong></td></tr>
+      <tr><td>Bảng 7</td><td>Cách mắc 2 (<em>L</em><sub>−</sub>)</td><td>2000</td><td>9 (100–900 Ω)</td><td>758,81 ± 7,72 Ω</td><td>0,99928</td><td><strong>60,38 ± 0,61 mH</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Kiểm chứng hỗ cảm &amp; Biện luận số liệu:</strong><br />
+    • <em>L</em><sub>1</sub> + <em>L</em><sub>2</sub> = 19,68 + 21,33 = <strong>41,01 mH</strong>; trung bình (<em>L</em><sub>+</sub> + <em>L</em><sub>−</sub>)/2 = (21,65 + 60,38)/2 = <strong>41,02 mH</strong> (khớp gần như tuyệt đối).<br />
+    • <em>M</em> = (21,65 − 60,38)/4 = <strong>−9,68 ± 0,16 mH</strong> ⇒ độ lớn |<em>M</em>| = <strong>9,68 ± 0,16 mH</strong>, hệ số ghép từ <em>k</em> = <strong>0,473</strong>.<br />
+    • Cách mắc 2 (nhãn <em>L</em><sub>−</sub> = 60,38 mH &gt; <em>L</em><sub>1</sub> + <em>L</em><sub>2</sub>) thực tế là ghép <strong>nối tiếp thuận</strong>; Cách mắc 1 (nhãn <em>L</em><sub>+</sub> = 21,65 mH &lt; <em>L</em><sub>1</sub> + <em>L</em><sub>2</sub>) là ghép <strong>nối tiếp nghịch</strong> do chiều quấn dây thực tế ngược với ký hiệu nhãn.<br />
+    • Giữ nguyên 100% số liệu gốc Excel (kể cả ô 1,111 V tại 200 Ω, mốc 1100 Ω Bảng 2 và mốc 300 Ω Bảng 7); Bảng 3 giữ nguyên 7 điểm gốc (1000–7000 Ω) vì trên 7000 Ω elip dẹt mạnh gây sai số đọc lớn.
+  </div>
+
+  <!-- ĐỒ THỊ TỔNG HỢP SVG (HÌNH 5: ĐƯỜNG HỒI QUY L1, L2, L+, L-) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 560 230" width="94%" style="max-width:540px;">
+      <g stroke="#cbd5e1" stroke-width="1">
+        <line x1="58" y1="22" x2="58" y2="188" stroke="#0f172a" stroke-width="1.6" />
+        <line x1="58" y1="188" x2="528" y2="188" stroke="#0f172a" stroke-width="1.6" />
+        <line x1="58" y1="146" x2="528" y2="146" stroke-dasharray="3,3" />
+        <line x1="58" y1="105" x2="528" y2="105" stroke-dasharray="3,3" />
+        <line x1="58" y1="63" x2="528" y2="63" stroke-dasharray="3,3" />
+      </g>
+      <!-- Đường hồi quy R_x theo U_x0/U_y0 (x in [0..4] -> [58..528], y in [0..1000] -> [188..22]) -->
+      <!-- L- (k=758.8): x=1.20 -> y=900 -->
+      <line x1="58" y1="188" x2="199" y2="39" stroke="#dc2626" stroke-width="2.6" />
+      <!-- L+ (k=272.0): x=3.39 -> y=900 -->
+      <line x1="58" y1="188" x2="456" y2="39" stroke="#0284c7" stroke-width="2.4" />
+      <!-- L2 (k=268.1): x=3.33 -> y=900 -->
+      <line x1="58" y1="188" x2="449" y2="39" stroke="#15803d" stroke-width="2" stroke-dasharray="5,3" />
+      <!-- L1 (k=247.2): x=3.71 -> y=900 -->
+      <line x1="58" y1="188" x2="494" y2="39" stroke="#d97706" stroke-width="2" stroke-dasharray="3,3" />
+      <g font-family="Times New Roman, serif" font-size="12" fill="#0f172a">
+        <text x="12" y="28" font-weight="bold">R<tspan dy="2" font-size="9">x</tspan><tspan dy="-2"> (Ω)</tspan></text>
+        <text x="24" y="192">0</text>
+        <text x="18" y="150">250</text>
+        <text x="18" y="109">500</text>
+        <text x="18" y="67">750</text>
+        <text x="455" y="212" font-weight="bold">U<tspan dy="2" font-size="9">x0</tspan><tspan dy="-2"> / U</tspan><tspan dy="2" font-size="9">y0</tspan></text>
+        <text x="170" y="206">1,0</text>
+        <text x="288" y="206">2,0</text>
+        <text x="405" y="206">3,0</text>
+        <text x="515" y="206">4,0</text>
+        <!-- Chú giải -->
+        <text x="210" y="42" fill="#dc2626" font-weight="bold">L₋ = 60,38 mH (Thuận)</text>
+        <text x="355" y="88" fill="#0284c7" font-weight="bold">L₊ = 21,65 mH (Nghịch)</text>
+        <text x="365" y="114" fill="#15803d">L₂ = 21,33 mH</text>
+        <text x="395" y="138" fill="#d97706">L₁ = 19,68 mH</text>
+      </g>
+    </svg>
+    <div class="figure-cap">
+      <strong>Hình 5. Đồ thị hồi quy tuyến tính <em>R</em><sub>x</sub> theo tỉ số <em>U</em><sub>x0</sub>/<em>U</em><sub>y0</sub> cho 4 đường <em>L</em><sub>1</sub>, <em>L</em><sub>2</sub>, <em>L</em><sub>+</sub> và <em>L</em><sub>−</sub> (f = 2000 Hz).</strong> Độ dốc đường <em>L</em><sub>−</sub> (758,81 Ω) lớn gấp ~2,79 lần đường <em>L</em><sub>+</sub> (272,02 Ω), thể hiện rõ tác dụng tăng cường và triệt tiêu từ thông hỗ cảm 2|<em>M</em>|.
+    </div>
+  </div>
+</body>
+</html>

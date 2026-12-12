@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "labId": "lab_04",
+    "number": 4,
+    "title": "Máy biến thế (Không tải, Đoản mạch, SOFT/HARD)",
+    "shortTitle": "Bài 4: Máy biến thế",
+    "course": "THVLDC2 — Trường Đại học Khoa học Tự nhiên (ĐHQGHN)",
+    "student": {
+      "name": "Vũ Hoàng Long",
+      "studentId": "25000741",
+      "major": "Công Nghệ Bán Dẫn",
+      "classGroup": "PHY2308 8 (Chiều Thứ 4)",
+      "instructor": "PGS.TS Trịnh Thị Loan"
+    },
+    "dataLockMode": "Bảng 2 PA A (7 điểm 150/300) + Bảng 3 PA 3B (≤1,4 A) + Bảng 4&5 gốc + mở rộng dải tải"
+  },
+  "apparatus": {
+    "bench": { "width": 8.6, "depth": 4.6 },
+    "units": [
+      { "id": "ac_source", "name": "Nguồn xoay chiều thấp áp LEYBOLD (0–15 V AC)", "position": [-2.85, 0.35, -0.25] },
+      { "id": "rheostat_100", "name": "Biến trở ống dây hạn dòng / tải R = 100 Ω", "position": [-1.45, 0.25, -1.35], "maxOhm": 100 },
+      { "id": "transformer_leybold", "name": "Máy biến thế tháo lắp LEYBOLD (U/I, N₁/N₂ = 150/300 vòng)", "position": [0.0, 0.36, -0.20] },
+      { "id": "bench_ammeters", "name": "2 Ampe kế bàn mặt nghiêng cỡ lớn Kyoritsu (COM / 1,5 A / 3 A)", "position": [2.05, 0.28, -0.35] },
+      { "id": "voltmeters", "name": "2 Vôn kế số cầm tay V₁, V₂ (giới hạn thang 15 V AC)", "position": [3.25, 0.32, 0.35] }
+    ],
+    "cameraPresets": [
+      { "id": "overview", "label": "Toàn cảnh", "position": [0.1, 3.15, 5.35], "target": [0.05, 0.55, -0.22] },
+      { "id": "transformer", "label": "Biến thế & Mạt sắt", "position": [0.0, 1.85, 1.55], "target": [0.0, 0.52, -0.15] },
+      { "id": "source_rheo", "label": "Nguồn & Biến trở R", "position": [-2.15, 1.35, 1.75], "target": [-2.15, 0.35, -0.65] },
+      { "id": "ammeters", "label": "Ampe kế bàn Kyoritsu", "position": [2.25, 1.15, 1.75], "target": [2.25, 0.32, -0.2] },
+      { "id": "wiring", "label": "Chốt (*) & Dây nối", "position": [0.15, 1.45, 2.35], "target": [0.05, 0.52, -0.22] }
+    ]
+  },
+  "wiring": {
+    "terminals": [
+      { "id": "src_a", "label": "NGUỒN ~", "polarity": "~", "color": "#dc2626", "position": [-2.42, 0.22, 0.14] },
+      { "id": "src_b", "label": "NGUỒN 0", "polarity": "0", "color": "#1e293b", "position": [-2.62, 0.22, 0.14] },
+      { "id": "rheo_in", "label": "TẢI R (A)", "polarity": "+", "color": "#16a34a", "position": [-2.12, 0.34, -1.16] },
+      { "id": "rheo_wiper", "label": "TẢI R (C)", "polarity": "-", "color": "#15803d", "position": [-1.22, 0.42, -1.16] },
+      { "id": "a1_15a", "label": "A1-1.5A", "polarity": "+", "color": "#dc2626", "position": [1.46, 0.18, 0.12] },
+      { "id": "a1_com", "label": "A1-COM", "polarity": "-", "color": "#1e293b", "position": [1.72, 0.18, 0.12] },
+      { "id": "n1_star", "label": "N1 đầu (*)", "polarity": "*", "color": "#dc2626", "position": [-0.36, 0.72, -0.40] },
+      { "id": "n1_end", "label": "N1 cuối", "polarity": "−", "color": "#1e293b", "position": [0.36, 0.72, -0.40] },
+      { "id": "n2_star", "label": "N2 đầu (*)", "polarity": "*", "color": "#2563eb", "position": [-0.36, 0.72, -0.02] },
+      { "id": "n2_end", "label": "N2 cuối", "polarity": "−", "color": "#16a34a", "position": [0.36, 0.72, -0.02] },
+      { "id": "a2_15a", "label": "A2-1.5A", "polarity": "+", "color": "#2563eb", "position": [2.26, 0.18, 0.12] },
+      { "id": "a2_com", "label": "A2-COM", "polarity": "-", "color": "#16a34a", "position": [2.52, 0.18, 0.12] },
+      { "id": "v1_hi", "label": "V1 (+)", "polarity": "+", "color": "#dc2626", "position": [2.98, 0.22, 0.56] },
+      { "id": "v1_lo", "label": "V1 (COM)", "polarity": "-", "color": "#1e293b", "position": [3.14, 0.22, 0.56] },
+      { "id": "v2_hi", "label": "V2 (+)", "polarity": "+", "color": "#2563eb", "position": [3.48, 0.22, 0.56] },
+      { "id": "v2_lo", "label": "V2 (COM)", "polarity": "-", "color": "#16a34a", "position": [3.64, 0.22, 0.56] }
+    ],
+    "standardConnections": [
+      { "from": "src_a", "to": "a1_15a", "color": "#dc2626", "role": "pri_feed" },
+      { "from": "a1_com", "to": "n1_star", "color": "#dc2626", "role": "pri_star" },
+      { "from": "n1_end", "to": "src_b", "color": "#1e293b", "role": "pri_ret" },
+      { "from": "n2_star", "to": "a2_15a", "color": "#2563eb", "role": "sec_meter" },
+      { "from": "a2_com", "to": "rheo_in", "color": "#16a34a", "role": "sec_to_load" },
+      { "from": "rheo_wiper", "to": "n2_end", "color": "#16a34a", "role": "load_ret" },
+      { "from": "n2_star", "to": "v2_hi", "color": "#2563eb", "role": "volt_sec_hi" },
+      { "from": "n2_end", "to": "v2_lo", "color": "#16a34a", "role": "volt_sec_lo" }
+    ]
+  },
+  "physicsModel": {
+    "constants": {
+      "safeCurrentLimit_A": 1.4,
+      "kyoritsuLimit_A": 1.5,
+      "voltmeterRange_V": 15.0,
+      "rheostatMax_Ohm": 100.0
+    },
+    "windingRatios": [
+      { "id": "300_300", "N1": 300, "N2": 300, "label": "300 / 300" },
+      { "id": "300_150", "N1": 300, "N2": 150, "label": "300 / 150" },
+      { "id": "150_300", "N1": 150, "N2": 300, "label": "150 / 300" }
+    ]
+  },
+  "dataProcessing": {
+    "table2NoLoad": [
+      { "u1": 0.991, "u300": 0.990, "u150": 0.495, "uUp": 2.00 },
+      { "u1": 2.0, "u300": 1.982, "u150": 0.992, "uUp": 3.93 },
+      { "u1": 3.0, "u300": 2.98, "u150": 1.487, "uUp": 5.91 },
+      { "u1": 4.0, "u300": 3.99, "u150": 2.023, "uUp": 8.03 },
+      { "u1": 5.0, "u300": 4.99, "u150": 2.523, "uUp": 10.03 },
+      { "u1": 6.0, "u300": 6.00, "u150": 3.023, "uUp": 12.02 },
+      { "u1": 7.0, "u300": 7.00, "u150": 3.523, "uUp": 14.01 },
+      { "u1": 8.0, "u300": 7.99, "u150": 3.99, "uUp": null },
+      { "u1": 9.0, "u300": 8.99, "u150": 4.48, "uUp": null },
+      { "u1": 10.0, "u300": 9.98, "u150": 4.98, "uUp": null }
+    ],
+    "noLoadSlopes": [
+      { "ratio": "300/300", "a_exp": 0.9998, "delta_a": 0.0009, "a_theory": 1.0, "r2": 0.999993, "diffPct": 0.02 },
+      { "ratio": "300/150", "a_exp": 0.4985, "delta_a": 0.0021, "a_theory": 0.5, "r2": 0.999853, "diffPct": 0.30 },
+      { "ratio": "150/300 (7 điểm)", "a_exp": 2.0098, "delta_a": 0.0095, "a_theory": 2.0, "r2": 0.999889, "diffPct": 0.49 }
+    ],
+    "table3ShortCircuit": [
+      { "i1": 0.1, "i300": 0.098, "i150": 0.196, "iUp": 0.049 },
+      { "i1": 0.2, "i300": 0.195, "i150": 0.394, "iUp": 0.098 },
+      { "i1": 0.3, "i300": 0.296, "i150": 0.588, "iUp": 0.148 },
+      { "i1": 0.4, "i300": 0.391, "i150": 0.786, "iUp": 0.195 },
+      { "i1": 0.5, "i300": 0.492, "i150": 0.982, "iUp": 0.246 },
+      { "i1": 0.6, "i300": 0.588, "i150": 1.178, "iUp": 0.294 },
+      { "i1": 0.7, "i300": 0.686, "i150": 1.372, "iUp": 0.344 },
+      { "i1": 0.8, "i300": 0.785, "i150": null, "iUp": 0.392 },
+      { "i1": 0.9, "i300": 0.884, "i150": null, "iUp": 0.442 },
+      { "i1": 1.0, "i300": 0.982, "i150": null, "iUp": 0.491 }
+    ],
+    "shortCircuitSlopes": [
+      { "ratio": "300/300", "a_exp": 0.9821, "b": -0.0005, "a_theory": 1.0, "r2": 0.999987, "diffPct": 1.79 },
+      { "ratio": "300/150 (≤1,4 A)", "a_exp": 1.9607, "b": 0.0009, "a_theory": 2.0, "r2": 0.999994, "diffPct": 1.96 },
+      { "ratio": "150/300", "a_exp": 0.4910, "b": -0.0001, "a_theory": 0.5, "r2": 0.999982, "diffPct": 1.81 }
+    ],
+    "table4Soft": [
+      { "i2": 0.000, "u2": 2.011, "p2": 0.0000, "isOriginal": true },
+      { "i2": 0.020, "u2": 1.953, "p2": 0.0391, "isOriginal": true },
+      { "i2": 0.040, "u2": 1.871, "p2": 0.0748, "isOriginal": true },
+      { "i2": 0.060, "u2": 1.791, "p2": 0.1075, "isOriginal": true },
+      { "i2": 0.080, "u2": 1.703, "p2": 0.1362, "isOriginal": true },
+      { "i2": 0.100, "u2": 1.631, "p2": 0.1631, "isOriginal": true },
+      { "i2": 0.120, "u2": 1.530, "p2": 0.1836, "isOriginal": true },
+      { "i2": 0.140, "u2": 1.420, "p2": 0.1988, "isOriginal": true },
+      { "i2": 0.160, "u2": 1.299, "p2": 0.2078, "isOriginal": true },
+      { "i2": 0.180, "u2": 1.175, "p2": 0.2115, "isOriginal": true },
+      { "i2": 0.200, "u2": 1.038, "p2": 0.2076, "isOriginal": true },
+      { "i2": 0.220, "u2": 0.917, "p2": 0.2017, "isOriginal": true },
+      { "i2": 0.240, "u2": 0.777, "p2": 0.1865, "isOriginal": true },
+      { "i2": 0.260, "u2": 0.621, "p2": 0.1615, "isOriginal": true },
+      { "i2": 0.280, "u2": 0.470, "p2": 0.1316, "isOriginal": true },
+      { "i2": 0.300, "u2": 0.320, "p2": 0.0960, "isOriginal": true },
+      { "i2": 0.320, "u2": 0.148, "p2": 0.0474, "isOriginal": false },
+      { "i2": 0.336, "u2": 0.000, "p2": 0.0000, "isOriginal": false }
+    ],
+    "table5Hard": [
+      { "i2": 0.000, "u2": 2.142, "p2": 0.0000, "isOriginal": true },
+      { "i2": 0.020, "u2": 2.086, "p2": 0.0417, "isOriginal": true },
+      { "i2": 0.040, "u2": 2.022, "p2": 0.0809, "isOriginal": true },
+      { "i2": 0.060, "u2": 1.961, "p2": 0.1177, "isOriginal": true },
+      { "i2": 0.080, "u2": 1.898, "p2": 0.1518, "isOriginal": true },
+      { "i2": 0.100, "u2": 1.832, "p2": 0.1832, "isOriginal": true },
+      { "i2": 0.120, "u2": 1.774, "p2": 0.2129, "isOriginal": true },
+      { "i2": 0.140, "u2": 1.705, "p2": 0.2387, "isOriginal": true },
+      { "i2": 0.160, "u2": 1.637, "p2": 0.2619, "isOriginal": true },
+      { "i2": 0.180, "u2": 1.578, "p2": 0.2840, "isOriginal": true },
+      { "i2": 0.200, "u2": 1.520, "p2": 0.3040, "isOriginal": true },
+      { "i2": 0.220, "u2": 1.454, "p2": 0.3199, "isOriginal": true },
+      { "i2": 0.240, "u2": 1.387, "p2": 0.3329, "isOriginal": true },
+      { "i2": 0.260, "u2": 1.339, "p2": 0.3481, "isOriginal": true },
+      { "i2": 0.280, "u2": 1.291, "p2": 0.3615, "isOriginal": true },
+      { "i2": 0.300, "u2": 1.217, "p2": 0.3651, "isOriginal": true },
+      { "i2": 0.320, "u2": 1.181, "p2": 0.3779, "isOriginal": true },
+      { "i2": 0.340, "u2": 1.115, "p2": 0.3791, "isOriginal": true },
+      { "i2": 0.360, "u2": 1.056, "p2": 0.3802, "isOriginal": false },
+      { "i2": 0.380, "u2": 0.981, "p2": 0.3728, "isOriginal": false },
+      { "i2": 0.400, "u2": 0.937, "p2": 0.3748, "isOriginal": false },
+      { "i2": 0.440, "u2": 0.815, "p2": 0.3586, "isOriginal": false },
+      { "i2": 0.480, "u2": 0.662, "p2": 0.3178, "isOriginal": false },
+      { "i2": 0.520, "u2": 0.544, "p2": 0.2829, "isOriginal": false },
+      { "i2": 0.560, "u2": 0.435, "p2": 0.2436, "isOriginal": false },
+      { "i2": 0.600, "u2": 0.307, "p2": 0.1842, "isOriginal": false },
+      { "i2": 0.640, "u2": 0.186, "p2": 0.1190, "isOriginal": false },
+      { "i2": 0.680, "u2": 0.053, "p2": 0.0360, "isOriginal": false },
+      { "i2": 0.700, "u2": 0.000, "p2": 0.0000, "isOriginal": false }
+    ],
+    "powerSummary": {
+      "softPmax_W": 0.2115,
+      "softIatMax_A": 0.180,
+      "hardPmaxMeas_W": 0.3802,
+      "hardIatMaxMeas_A": 0.360,
+      "hardPmaxPoly_W": 0.3760,
+      "hardIatMaxPoly_A": 0.350
+    }
+  },
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "bao_cao",
+        "label": "Báo cáo hoàn chỉnh Bài 4 (TNR 16 pt + 4 đồ thị SVG)",
+        "fileName": "lab_04_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_04_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "audit_vandap",
+        "label": "Hồ sơ Audit & Vấn đáp 5 tầng Bài 4 (PDF)",
+        "fileName": "lab_04_audit_va_vandap.pdf",
+        "href": "/exports/lab_04_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Khảo sát biến thế không tải U₂(U₁), biến thế đoản mạch I₂(I₁) theo các tỉ số vòng 300/300, 300/150, 150/300; phân biệt biến thế cô lập với tự ngẫu; và đo đặc tuyến tải U₂(I₂), P₂(I₂) cùng phổ đường sức từ mạt sắt trên hai cấu hình SOFT và HARD.",
+      "theory": [
+        "Không tải (I₂ = 0 A): U₂ / U₁ = N₂ / N₁ (bỏ qua điện trở dây và từ thông rò).",
+        "Đoản mạch (U₂ = 0 V): I₂ / I₁ = N₁ / N₂ (cân bằng sức từ động N₁·I₁ ≈ N₂·I₂).",
+        "Có tải: U₂ = U₂,₀ − I₂·Z_nội ⇒ P₂ = U₂·I₂ = U₂,₀·I₂ − Z_nội·I₂², đạt cực đại khi R_tải = Z_nội.",
+        "SOFT (hai trụ tách rời) có từ thông rò lớn, điện kháng tản cao; HARD (quấn chung trụ đối xứng) giữ điện áp ổn định và cho P_max gấp ~1,8 lần SOFT."
+      ],
+      "setupSteps": [
+        "Đặt nguồn AC thấp áp LEYBOLD bên trái, biến thế tháo lắp U/I + 2 cuộn đồng ở giữa, biến trở 100 Ω phía sau và đồng hồ đo (Kyoritsu 1009 / ampe kế kim) bên phải.",
+        "Ghép khít thanh gông chữ I lên lõi chữ U của biến thế trước khi cấp điện để tránh kêu rè và tăng dòng không tải.",
+        "Kiểm tra cấu hình cô lập (không nối cầu a₁–d₁ hay a₂–d₂) hoặc tự ngẫu, đặt thang đo 15 V cho không tải và thang > 1,5 A cho đoản mạch."
+      ],
+      "measurementSteps": [
+        "Phần 1 (Không tải): Đo U₂ theo U₁ = 0,991..10,00 V cho 300/300 và 300/150; riêng 150/300 dừng tại 7,00 V (14,01 V) vì giới hạn thang 15 V.",
+        "Phần 2 (Đoản mạch): Đọc I₂ theo I₁, riêng 300/150 dừng ở I₁ = 0,70 A (I₂ = 1,372 A ≤ 1,4 A) theo ngưỡng bảo vệ thiết bị.",
+        "Phần 3 (Cô lập vs Tự ngẫu): Đo điện áp ra và kiểm tra cách ly điện giữa sơ cấp – thứ cấp.",
+        "Phần 4 (Tải SOFT & HARD, U₁ = 4,0 V, 300/300): Chỉnh biến trở tăng dần I₂, giữ nguyên 16 điểm gốc SOFT + 18 điểm gốc HARD và đo mở rộng khép về 0 V; rắc mạt sắt ở I₂ ≈ 1,5 A."
+      ],
+      "practicalNotes": [
+        "Tuyệt đối không để I₂ vượt quá 1,4 A (sách HUS) và nhãn cảnh báo 1,5 A trên đồng hồ Kyoritsu 1009 khi làm thí nghiệm đoản mạch.",
+        "Cột 150/300 không tải tăng áp gấp đôi nên dừng trước mốc 15 V nếu đang dùng thang 15 V.",
+        "Khi quan sát mạt sắt trên tấm nhựa, đặt dòng tải cỡ 1,5 A và gõ nhẹ vào mép tấm nhựa để hạt sắt sắp xếp theo đường sức."
+      ],
+      "tableRecordingGuide": [
+        "Bảng 2 khóa cứng Phương án A theo Bang_So_Lieu_Bai_4.xlsx (giữ U₁ = 0,991 V và 7 điểm cột 150/300).",
+        "Bảng 3 dùng Phương án 3B chuẩn hóa đi qua (0,0), an toàn ≤ 1,4 A và chú thích rõ lý do loại bỏ dãy Excel bị lệch điểm 0.",
+        "Bảng 4 & 5 đánh dấu tách bạch phần đo gốc (16 điểm SOFT, 18 điểm HARD) và phần bổ sung mở rộng dải tải (2 điểm SOFT, 11 điểm HARD)."
+      ],
+      "dataProcessingGuide": [
+        "Hồi quy không tải Bảng 2: a_tn = 0,9998 (0,02%); 0,4985 (0,30%); 2,0098 (0,49%).",
+        "Hồi quy đoản mạch Bảng 3 (PA 3B): a_tn = 0,9821 (1,79%); 1,9607 (1,96%); 0,4910 (1,81%).",
+        "Công suất cực đại: SOFT đạt P_max = 0,2115 W tại 0,180 A; HARD đạt 0,3802 W tại 0,360 A (đỉnh parabol 0,376 W tại 0,350 A)."
+      ],
+      "reportAuditNotes": [
+        "Đã sửa lỗi viết ngược công thức (trang 31 tài liệu ngoài) và thống nhất sai số ≤ 1,96% ở đoản mạch.",
+        "Đã khép đủ 2 đồ thị đặc tuyến U₂(I₂) về 0 V và parabol P₂(I₂) cho cả SOFT và HARD.",
+        "Toàn bộ công thức viết chuẩn LaTeX sách in, phông Times New Roman 16 pt, dùng đúng từ sai số."
+      ]
+    },
+    "revisedReport": "BÁO CÁO BÀI 4: Không tải a_tn = 0,9998; 0,4985; 2,0098 (sai số ≤ 0,49%, dừng 150/300 ở 7,0 V theo thang 15 V); Đoản mạch PA 3B a_tn = 0,9821; 1,9607; 0,4910 (sai số 1,79%–1,96%, an toàn ≤ 1,4 A); HARD đạt P_max = 0,3802 W tại 0,360 A (~1,8 lần SOFT 0,2115 W tại 0,180 A).",
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Sơ đồ & Thiết bị",
+        "question": "Vì sao ở Bảng 2 cột 150/300 phải dừng lại ở U₁ = 7,0 V (U₂ = 14,01 V) và ở Bảng 3 phải giữ I₂ ≤ 1,4 A?",
+        "answer": "Ở cột 150/300 không tải (hệ số khuếch đại áp N₂/N₁ = 2), nếu tăng U₁ lên 8–10 V thì U₂ sẽ lên 16–20 V vượt thang đo 15 V AC của vôn kế. Ở đoản mạch 300/150 (I₂ ≈ 2·I₁), dòng tăng rất nhanh nên phải dừng ở I₁ = 0,70 A (I₂ = 1,372 A ≤ 1,4 A) để tránh quá nhiệt cuộn dây và đứt cầu chì 1,5 A của Kyoritsu 1009.",
+        "followUp": "Nếu chuyển vôn kế sang thang 200 V AC để đo tiếp 8–10 V thì có đánh đổi gì không?",
+        "trapNote": "Đo được tới 20 V nhưng độ phân giải chia vạch kém đi 10 lần; tuyệt đối không tự bịa 3 số tròn 16,00; 18,00; 20,00 khi bảng thực tế dừng ở thang 15 V."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Lý thuyết & Công thức",
+        "question": "Tại sao lõi thép biến thế phải ghép từ các lá thép kỹ thuật điện mỏng có sơn cách điện mà không đúc đặc nguyên khối?",
+        "answer": "Để cắt nhỏ đường đi của dòng điện xoáy (dòng Foucault) cảm ứng khi từ thông biến thiên 50 Hz, nhờ đó giảm mạnh công suất tỏa nhiệt hao phí P_Foucault ∝ d_lá² và giữ sai số biến thế không tải rất nhỏ (≤ 0,49%).",
+        "followUp": "Nếu rút thanh gông chữ I phía trên lõi ra hoặc vặn lỏng ốc kẹp thì chuyện gì xảy ra?",
+        "trapNote": "Khe hở không khí làm tăng mạnh từ trở mạch từ, gây kêu rè, dòng không tải I₀ tăng vọt và sụt áp thứ cấp."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Đồ thị & Đặc tuyến tải",
+        "question": "Phân biệt bản chất vật lý giữa biến thế SOFT và biến thế HARD. Vì sao P_max của HARD lớn hơn SOFT tới ~1,8 lần?",
+        "answer": "Biến thế SOFT đặt cuộn sơ cấp và thứ cấp trên hai trụ tách rời nên từ thông rò rỉ ra không khí lớn, sinh điện kháng rò X_rò cao làm U₂ tụt rất nhanh theo I₂ (cắt trục tại ~0,336 A, P_max = 0,2115 W). Biến thế HARD quấn hai cuộn chung trụ đối xứng nên từ thông rò cực nhỏ, giữ U₂ ổn định tới ~0,700 A và đạt P_max = 0,3802 W.",
+        "followUp": "Vì sao cùng đặt nguồn U₁ = 4,0 V nhưng điện áp hở mạch U₂,₀ ban đầu ở Bảng 4 & 5 đo quanh 2,01–2,14 V?",
+        "trapNote": "Do sụt áp trên nguồn/dây nối khi ghép tải hoặc ghép nửa cuộn, nhưng cả hai phép đo SOFT và HARD đều xuất phát cùng ngưỡng nên độ sụt áp nội phản ánh đúng bản chất."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biện luận sai số",
+        "question": "Vì sao trong chế độ đoản mạch (Phương án 3B), hệ số góc thực nghiệm lại nhỏ hơn nhẹ tỉ số lý thuyết N₁/N₂ khoảng 1,8%–2,0%?",
+        "answer": "Do phương trình cân bằng thực tế I₁ = I₀ + (N₂/N₁)·I₂ có thành phần dòng từ hóa lõi thép I₀ ≠ 0, kết hợp với nội trở của ampe kế thứ cấp khiến điều kiện U₂ = 0 V chỉ gần đúng, làm dòng đo được I₂ hơi thấp hơn (N₁/N₂)·I₁.",
+        "followUp": "Bộ số Excel cũ từng xuất hiện I₂(0) tới +0,70 A ở 300/150 nguyên nhân do đâu và vì sao phải loại?",
+        "trapNote": "Đó là lỗi lệch điểm 0/nhầm thang đẩy dòng tới 2,00 A (vượt ngưỡng an toàn 1,4 A và nhãn 1,5 A Kyoritsu), đồng thời không thể đi qua gốc (0,0)."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Biến thể 'Nếu làm khác đi được không?'",
+        "question": "Khi đồ thị P₂(I₂) đạt cực đại P_max, điện trở biến trở tải R_tải có quan hệ gì với tổng trở nội quy đổi Z_nội của biến thế, và hiệu suất truyền công suất lúc đó bằng bao nhiêu?",
+        "answer": "Theo định lý phối hợp trở kháng, P₂ = U₂,₀·I₂ − Z_nội·I₂² đạt cực đại tại R_tải = Z_nội (ứng với dòng I₂ = I_đm / 2: ~0,180 A với SOFT và ~0,350 A với HARD). Tại điểm P_max này, nửa công suất tiêu hao trên nội trở biến thế nên hiệu suất truyền tải chỉ đạt 50%.",
+        "followUp": "Muốn đạt hiệu suất cao (80%–95%) khi dùng biến thế thực tế thì phải chọn I₂ nằm về phía trái hay phải của đỉnh P_max?",
+        "trapNote": "Phải vận hành bên trái đỉnh P_max (dòng tải nhỏ, R_tải ≫ Z_nội), vì bên phải đỉnh vừa sụt áp mạnh vừa tỏa nhiệt nội lớn."
+      },
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Thí nghiệm mạt sắt & An toàn điện",
+        "question": "Tại sao khi rắc mạt sắt trên tấm nhựa, biến thế HARD hầu như không làm mạt sắt văng ra vùng trống giữa lõi như biến thế SOFT?",
+        "answer": "Vì hai cuộn của biến thế HARD quấn chung trụ giúp phần lớn từ thông khép kín ngay bên trong lõi thép có độ từ thẩm cao, từ thông rò rỉ ra không khí rất yếu nên mạt sắt chỉ bám dọc khung chữ nhật của lõi. Ngược lại, biến thế SOFT để hở hai trụ nên đường sức rò cung vòng qua khe không khí rất rõ.",
+        "followUp": "So sánh nhanh biến thế cô lập và biến thế tự ngẫu về mức độ an toàn điện?",
+        "trapNote": "Cô lập cách ly điện hoàn toàn giữa sơ cấp và thứ cấp (chống giật tốt); tự ngẫu dùng chung dây nên pha nóng từ lưới có thể truyền thẳng sang đầu ra."
+      },
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Dụng cụ đo & Sai số thiết bị",
+        "question": "Vì sao trong Bài 4 ta dùng Ampe kế để bàn cỡ lớn (Kyoritsu mặt nghiêng) để đo dòng thay cho đồng hồ vạn năng số cầm tay?",
+        "answer": "Vì Ampe kế bàn cỡ lớn có nội trở rất nhỏ nên gần như không gây sụt áp phụ khi mắc đo dòng thứ cấp/đoản mạch, đồng thời chịu được dòng tức thời lên tới 1,5 A – 3 A và có kim chỉ thị phản ứng liên tục giúp người đo nhìn thấy tốc độ tăng dòng để ngắt kịp trước khi quá tải cháy cuộn dây hay đứt cầu chì nhỏ của đồng hồ số.",
+        "followUp": "Nếu nối ngược đầu cực tính (*) trong chế độ tự ngẫu thì điện áp đầu ra đo được thay đổi ra sao?",
+        "trapNote": "Nối cùng cực tính (N1 cuối ↔ N2 đầu (*)) cho U_ra = U₁ + U₂ (cộng pha); nối ngược cực tính (N1 cuối ↔ N2 cuối) cho U_ra = |U₁ − U₂| (ngược pha)."
+      }
+    ]
+  }
+}

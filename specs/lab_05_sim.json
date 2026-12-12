@@ -1,0 +1,293 @@
+{
+  "labId": "lab_05",
+  "labNumber": 5,
+  "title": "Dao động điện từ (Mạch RC, Dao động tắt dần LC & Dao động duy trì Hartley)",
+  "shortTitle": "Bài 5: Dao động điện từ",
+  "course": "Thực hành Vật lý Đại cương 2 (HUS)",
+  "apparatus": {
+    "system": "Bộ thí nghiệm LEYBOLD HUS: Sensor-CASSY 2 + PC CASSY Lab 2 + Nguồn DC 0–30 V + Bảng mạch RC/LC/Hartley",
+    "parameters": {
+      "R_RC_ohm": 100000,
+      "R_RC_display": "100 kΩ",
+      "C_uF": 40,
+      "C_F": 0.00004,
+      "L_H": 500,
+      "L_half_H": 250,
+      "R_half_ohm": 150,
+      "R_total_ohm": 300,
+      "tau_theory_s": 4.0,
+      "tau_theory_ms": 4000,
+      "delta_theory_s_inv": 0.3,
+      "f0_theory_Hz": 1.1254,
+      "f_damped_theory_Hz": 1.1244,
+      "f_damped_using_delta_exp_Hz": 1.1233,
+      "phi_theory_deg": 90.0
+    },
+    "components": [
+      {
+        "id": "cassy_pc",
+        "name": "Máy tính cài phần mềm CASSY Lab 2",
+        "role": "Hiển thị đồ thị thời gian thực u_C(t) và i(t), đo đỉnh cực trị, fit hàm mũ xác định τ, đo chu kỳ T và độ lệch pha φ"
+      },
+      {
+        "id": "sensor_cassy_2",
+        "name": "Giao diện đo Sensor-CASSY 2",
+        "role": "Thu thập đồng thời dòng điện i(t) qua cổng INPUT A và điện áp u_C(t) qua cổng INPUT B"
+      },
+      {
+        "id": "dc_supply",
+        "name": "Nguồn điện một chiều DC (0–30 V)",
+        "role": "Cấp áp nạp tụ U = 5–10 V (mạch RC/LC) và cấp nguồn nuôi Transistor 9–15 V (mạch Hartley)"
+      },
+      {
+        "id": "circuit_board",
+        "name": "Bảng mạch RC / LC / Hartley (LEYBOLD)",
+        "role": "Tích hợp điện trở R = 100 kΩ, tụ C = 40 µF, cuộn cảm lõi sắt ghép U–I có điểm giữa L = 500 H (R_Σ = 300 Ω), Transistor NPN, khóa nạp/phóng K và khóa hồi tiếp K1"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "id": "rc",
+      "code": "TN1",
+      "name": "Mạch RC — Nạp & Phóng tụ",
+      "summary": "Khảo sát quá trình nạp/phóng tụ C = 40 µF qua điện trở R = 100 kΩ ở U = 5–10 V, xác định hằng số thời gian τ = RC.",
+      "wiringGuide": [
+        "Nguồn DC (+) -> Chốt giữa khóa K (Nạp) -> Đầu tụ C (+)",
+        "Nhánh Phóng khóa K -> Điện trở R = 100 kΩ -> Mass chung (-)",
+        "Cổng INPUT B (CASSY 2) mắc song song hai đầu tụ C để đo u_C(t)",
+        "Khóa hồi tiếp K1 để MỞ, không nối cuộn cảm L"
+      ]
+    },
+    {
+      "id": "lc_damped",
+      "code": "TN2",
+      "name": "Mạch LC — Dao động tắt dần",
+      "summary": "Nạp tụ C = 40 µF rồi phóng qua cuộn cảm L = 500 H (R_Σ = 300 Ω); đo 6 cực đại/cực tiểu xác định δ, f và φ.",
+      "wiringGuide": [
+        "Nguồn DC (+) -> Nhánh Nạp khóa K -> Đầu tụ C (+)",
+        "Nhánh Phóng khóa K -> Cổng INPUT A (đo i) -> Cuộn cảm L = 500 H -> Mass (-)",
+        "Cổng INPUT B (CASSY 2) mắc song song hai đầu tụ C đo u_C(t)",
+        "Khóa hồi tiếp K1 để MỞ (chưa cấp hồi tiếp Transistor)"
+      ]
+    },
+    {
+      "id": "hartley",
+      "code": "TN3",
+      "name": "Mạch Hartley — Dao động duy trì",
+      "summary": "Đóng khóa hồi tiếp K1, cấp nguồn DC cho Transistor NPN lấy tín hiệu hồi tiếp dương từ điểm giữa cuộn dây L = 500 H để duy trì dao động điều hòa.",
+      "wiringGuide": [
+        "Giữ khung dao động LC nối với INPUT A (i) và INPUT B (u_C)",
+        "Nối nguồn DC 12 V vào cực Collector (C) và Emitter (E) của Transistor NPN",
+        "Đóng khóa hồi tiếp K1 nối điểm giữa (tap giữa) cuộn L về cực Base (B)",
+        "Đảm bảo đúng pha hồi tiếp dương để mạch tự kích dao động ổn định"
+      ]
+    }
+  ],
+  "datasets": {
+    "table2_rc": {
+      "title": "Bảng 2 — Hằng số thời gian τ của mạch RC (R = 100 kΩ, C = 40 µF)",
+      "tauTheoryMs": 4000,
+      "tauMeanMs": 3497.22,
+      "tauMeanS": 3.497,
+      "stdDevMs": 83.53,
+      "stdMeanMs": 19.69,
+      "relDiffPct": -12.57,
+      "rows": [
+        { "U_V": 5, "tau1_ms": 3700, "tau2_ms": 3525, "tau3_ms": 3500, "tauMean_ms": 3575.0 },
+        { "U_V": 6, "tau1_ms": 3400, "tau2_ms": 3450, "tau3_ms": 3450, "tauMean_ms": 3433.3 },
+        { "U_V": 7, "tau1_ms": 3450, "tau2_ms": 3400, "tau3_ms": 3450, "tauMean_ms": 3433.3 },
+        { "U_V": 8, "tau1_ms": 3650, "tau2_ms": 3500, "tau3_ms": 3450, "tauMean_ms": 3533.3 },
+        { "U_V": 9, "tau1_ms": 3600, "tau2_ms": 3575, "tau3_ms": 3500, "tauMean_ms": 3558.3 },
+        { "U_V": 10, "tau1_ms": 3450, "tau2_ms": 3450, "tau3_ms": 3450, "tauMean_ms": 3450.0 }
+      ]
+    },
+    "table3_lc_maxima": {
+      "title": "Bảng 3 — Các cực đại điện áp u_C(t) của dao động tắt dần LC",
+      "periodT_s": 0.8699,
+      "delta1_s_inv": 0.4325,
+      "delta1_unc_s_inv": 0.007,
+      "intercept_b1": -0.0238,
+      "r2": 0.999,
+      "rows": [
+        { "i": 1, "t_s": 0.0, "U_mean_V": 6.39, "ln_ratio": 0.0 },
+        { "i": 2, "t_s": 0.8699, "U_mean_V": 4.51, "ln_ratio": 0.3492 },
+        { "i": 3, "t_s": 1.7398, "U_mean_V": 3.13, "ln_ratio": 0.7148 },
+        { "i": 4, "t_s": 2.6097, "U_mean_V": 2.17, "ln_ratio": 1.0785 },
+        { "i": 5, "t_s": 3.4796, "U_mean_V": 1.47, "ln_ratio": 1.4695 },
+        { "i": 6, "t_s": 4.3495, "U_mean_V": 0.97, "ln_ratio": 1.8886 }
+      ]
+    },
+    "table4_lc_minima": {
+      "title": "Bảng 4 — Các cực tiểu điện áp u_C(t) của dao động tắt dần LC",
+      "periodT_s": 0.8699,
+      "delta2_s_inv": 0.4211,
+      "delta2_unc_s_inv": 0.0057,
+      "intercept_b2": -0.0178,
+      "r2": 0.9993,
+      "deltaAvg_s_inv": 0.4268,
+      "deltaTheory_s_inv": 0.3,
+      "relDiffPct": 42.27,
+      "rows": [
+        { "i": 1, "t_s": 0.0, "U_mean_V": -7.59, "ln_ratio": 0.0 },
+        { "i": 2, "t_s": 0.8699, "U_mean_V": -5.33, "ln_ratio": 0.3529 },
+        { "i": 3, "t_s": 1.7398, "U_mean_V": -3.79, "ln_ratio": 0.6945 },
+        { "i": 4, "t_s": 2.6097, "U_mean_V": -2.63, "ln_ratio": 1.0598 },
+        { "i": 5, "t_s": 3.4796, "U_mean_V": -1.79, "ln_ratio": 1.4446 },
+        { "i": 6, "t_s": 4.3495, "U_mean_V": -1.21, "ln_ratio": 1.8362 }
+      ]
+    },
+    "table5_lc_freq_phase": {
+      "title": "Bảng 5 — Tần số f và độ lệch pha φ của mạch dao động tắt dần LC",
+      "fTheory_Hz": 1.1244,
+      "fTheoryUsingDeltaExp_Hz": 1.1233,
+      "fMean_Hz": 1.1482,
+      "fRelDiffPct": 2.12,
+      "fRelDiffAltPct": 2.21,
+      "phiTheory_deg": 90.0,
+      "phiMean_deg": 89.47,
+      "phiRelDiffPct": -0.59,
+      "trials": [
+        { "trial": 1, "f_Hz": 1.152, "phi_deg": 89.5 },
+        { "trial": 2, "f_Hz": 1.143, "phi_deg": 89.2 },
+        { "trial": 3, "f_Hz": 1.1495, "phi_deg": 89.7 }
+      ]
+    },
+    "table6_hartley_freq_phase": {
+      "title": "Bảng 6 — Tần số f và độ lệch pha φ của mạch dao động duy trì Hartley",
+      "f0Theory_Hz": 1.1254,
+      "fMean_Hz": 1.1013,
+      "fRelDiffPct": -2.14,
+      "phiTheory_deg": 90.0,
+      "phiMean_deg": 90.03,
+      "phiRelDiffPct": 0.04,
+      "trials": [
+        { "trial": 1, "f_Hz": 1.107, "phi_deg": 90.1 },
+        { "trial": 2, "f_Hz": 1.09, "phi_deg": 90.1 },
+        { "trial": 3, "f_Hz": 1.107, "phi_deg": 89.9 }
+      ]
+    }
+  },
+  "faultModes": [
+    {
+      "id": "normal",
+      "label": "Bình thường (Chuẩn HUS)",
+      "description": "Thiết bị hoạt động đúng chuẩn: R = 100 kΩ, C = 40 µF, L = 500 H, hồi tiếp dương Hartley đúng pha."
+    },
+    {
+      "id": "open_feedback",
+      "label": "Hở khóa hồi tiếp K1",
+      "description": "Mạch Hartley bị ngắt hồi tiếp về cực Base Transistor, dao động không duy trì mà tắt dần như mạch LC."
+    },
+    {
+      "id": "high_damping",
+      "label": "Tăng tổn hao R (Tắt dần mạnh)",
+      "description": "Tiếp xúc kém hoặc tổn hao lõi sắt tăng mạnh làm δ tăng gần gấp đôi, dao động tắt rất nhanh sau 2–3 chu kỳ."
+    },
+    {
+      "id": "reverse_phase",
+      "label": "Đấu ngược pha hồi tiếp",
+      "description": "Đấu ngược hai đầu một nửa cuộn dây L biến hồi tiếp dương thành hồi tiếp âm, dập tắt nhanh dao động."
+    }
+  ],
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "report",
+        "label": "Báo cáo hoàn chỉnh Bài 5 (PDF — Times New Roman 16pt)",
+        "fileName": "lab_05_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_05_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "audit",
+        "label": "Tài liệu ôn tập & Luyện vấn đáp Bài 5 (PDF)",
+        "fileName": "lab_05_audit_va_vandap.pdf",
+        "href": "/exports/lab_05_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Khảo sát quá trình nạp–phóng tụ trong mạch RC (xác định τ = RC và kiểm chứng tính độc lập với U), khảo sát dao động điện từ tắt dần trong mạch RLC (xác định δ bằng hồi quy tuyến tính, tần số f và độ lệch pha φ giữa u_C và i) và khảo sát mạch dao động điều hòa duy trì Hartley dùng Transistor NPN.",
+      "theory": "Mạch RC phóng điện theo quy luật u_C(t) = U_0·exp(-t/τ) với τ_lt = R_RC·C = 100 kΩ × 40 µF = 4,00 s. Mạch LC tắt dần theo u_C(t) = U_0·exp(-δt)·cos(ωt + φ_0), trong đó δ_lt = R_Σ/(2L) = 300/(2×500) = 0,3000 s⁻¹, f_0 = 1/(2π√LC) = 1,1254 Hz và f_lt,tắt dần = 1,1244 Hz. Phương pháp tuyến tính hóa ln(U_1/U_i) = δ·t_i cho phép tìm δ chính xác qua hệ số góc. Mạch Hartley dùng Transistor NPN lấy năng lượng từ nguồn DC và hồi tiếp dương qua điểm giữa cuộn dây L để bù tổn hao, duy trì dao động điều hòa gần f_0 với độ lệch pha lý thuyết φ = 90°.",
+      "setupSteps": [
+        "Kết nối Sensor-CASSY 2 với PC chạy CASSY Lab 2; kiểm tra kênh INPUT A (dòng i) và INPUT B (điện áp u_C).",
+        "Kiểm tra đúng thông số bảng mạch HUS: R_RC = 100 kΩ, C = 40 µF, cuộn cảm lõi sắt ghép U–I có điểm giữa L = 500 H (R_Σ = 300 Ω), Transistor NPN, khóa K và K1.",
+        "TN1 (RC): nối nguồn DC 5–10 V qua khóa K nạp/phóng tụ C qua R = 100 kΩ; mắc INPUT B song song tụ C.",
+        "TN2 (LC tắt dần): chuyển nhánh phóng qua cuộn cảm L = 500 H nối tiếp INPUT A; giữ khóa hồi tiếp K1 mở.",
+        "TN3 (Hartley): cấp nguồn DC 9–15 V nuôi Transistor NPN, đóng khóa hồi tiếp K1 nối điểm giữa cuộn L về cực B (đúng chiều hồi tiếp dương)."
+      ],
+      "measurementSteps": [
+        "TN1 (Bảng 2): thay đổi U từ 5 V đến 10 V; ở mỗi mức nạp bão hòa rồi gạt K sang Phóng 3 lần, đọc τ bằng công cụ fit hàm mũ trên CASSY Lab 2.",
+        "TN2 (Bảng 3 & 4): nạp tụ ở ~10 V rồi gạt K phóng qua L; dùng con trỏ Peak đọc 6 cực đại dương và 6 cực tiểu âm liên tiếp trong 3 lần đo.",
+        "TN2 (Bảng 5): đo chu kỳ T ≈ 0,8699 s để tính f = 1/T và đo độ lệch thời gian Δt giữa đỉnh u_C với đỉnh i để tính φ = (Δt/T)·360°.",
+        "TN3 (Bảng 6): đóng K1 để mạch Hartley tự kích dao động biên độ không đổi; đo 3 lần tần số f và góc lệch pha φ giữa u_C và i."
+      ],
+      "practicalNotes": [
+        "Sai số τ (-12,57%) chủ yếu do dung sai tụ điện 40 µF và nội trở vào cổng INPUT B mắc song song tụ.",
+        "Sai số δ (+42,27%) là sai số hệ thống mang bản chất vật lý: tổn hao dòng Foucault và từ trễ trong lõi sắt từ ghép U–I cộng với điện trở shunt INPUT A làm điện trở hiệu dụng tăng từ 300 Ω lên ~427 Ω.",
+        "Nếu mạch Hartley không tự kích được khi đóng K1, nguyên nhân phổ biến nhất là đấu ngược pha một nửa cuộn cảm (biến hồi tiếp dương thành hồi tiếp âm).",
+        "Không đặt điện áp nguồn nuôi Transistor quá cao vì sẽ làm xén đỉnh sóng hình sin (clipping)."
+      ],
+      "tableRecordingGuide": "Bảng 2 ghi đủ 18 giá trị τ (ms) cho 6 mức điện áp (5–10 V × 3 lần), thu được τ_tb = 3497,22 ms (3,497 s). Bảng 3 và Bảng 4 ghi 6 cực đại dương và 6 cực tiểu âm kèm t_i = (i-1)·0,8699 s và ln(U_1/U_i). Bảng 5 và Bảng 6 tách riêng rành mạch 3 lần đo f (Hz) và φ (độ) cho hai chế độ tắt dần và duy trì.",
+      "dataProcessingGuide": "Dùng hồi quy tuyến tính OLS cho ln(U_1/U_i) theo t_i: Bảng 3 cho δ_1 = 0,4325 ± 0,0070 s⁻¹ (R² = 0,9990), Bảng 4 cho δ_2 = 0,4211 ± 0,0057 s⁻¹ (R² = 0,9993) => δ_tn = 0,4268 s⁻¹ (+42,27% so với 0,3000 s⁻¹). Bảng 5 cho f_tb = 1,1482 Hz (+2,12% so với 1,1244 Hz; +2,21% so với 1,1233 Hz khi dùng δ_tn) và φ_tb = 89,47° (-0,59%). Bảng 6 cho f_tb = 1,1013 Hz (-2,14% so với f_0 = 1,1254 Hz) và φ_tb = 90,03° (+0,04%).",
+      "reportAuditNotes": "Đã khóa cứng toàn bộ số liệu đo gốc hợp lệ; đính chính lỗi ghi nhầm 500 mH -> 500 H và R_Σ = 300 Ω; khóa tần số Bảng 6 theo bản đo đúng 1,1013 Hz (loại bộ 833 Hz bị sai 0,9 mH trong Excel); chốt độ lệch pha theo Phương án A (89,47° cho Bảng 5 và 90,03° cho Bảng 6)."
+    },
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Bản chất vật lý",
+        "question": "Ý nghĩa vật lý của hằng số thời gian τ = RC là gì? Vì sao thay đổi điện áp nguồn từ 5 V lên 10 V nhưng τ vẫn không đổi?",
+        "answer": "τ = RC là thời gian để điện áp trên tụ đạt 63,2% U_0 khi nạp hoặc giảm còn 36,8% U_0 khi phóng. Vì phương trình mạch RC tuyến tính, τ chỉ phụ thuộc vào R và C mà không phụ thuộc vào điện áp nguồn U_0 (Bảng 2 cho τ_tb = 3497,22 ms, σ = 83,53 ms trên toàn dải 5–10 V).",
+        "followUp": "Nếu tăng điện dung C lên gấp đôi thì đường cong phóng điện sẽ thay đổi như thế nào?",
+        "trapNote": "Không được nói tụ nạp đầy 100% sau 1τ; phải sau khoảng 5τ tụ mới đạt >99,3%."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Phân tích sai số",
+        "question": "Tại sao hệ số tắt dần thực nghiệm δ_tn = 0,4268 s⁻¹ lớn hơn lý thuyết δ_lt = 0,3000 s⁻¹ tới +42,27%?",
+        "answer": "δ_lt = R_Σ/(2L) chỉ tính điện trở thuần một chiều 300 Ω của dây đồng. Thực tế cuộn cảm 500 H có lõi sắt từ nên xuất hiện thêm tổn hao dòng điện Foucault, tổn hao từ trễ và nội trở shunt của INPUT A, làm điện trở hiệu dụng tăng lên khoảng 427 Ω.",
+        "followUp": "Nếu tháo thanh sắt chữ I phía trên lõi từ thì δ và f thay đổi ra sao?",
+        "trapNote": "Đây là sai số hệ thống có nguyên nhân vật lý rõ ràng (R² = 0,9990 và 0,9993), không phải sai số ngẫu nhiên do đọc nhầm."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Xử lý số liệu",
+        "question": "Vì sao phải đo cả 6 cực đại (Bảng 3) và 6 cực tiểu (Bảng 4) rồi hồi quy tuyến tính thay vì chỉ lấy tỷ số 2 đỉnh đầu?",
+        "answer": "Hồi quy qua 6 đỉnh giúp giảm nhiễu đọc con trỏ và kiểm chứng quy luật hàm mũ exp(-δt). Lấy trung bình nhánh cực đại (0,4325 s⁻¹) và nhánh cực tiểu (0,4211 s⁻¹) còn giúp triệt tiêu độ lệch điểm không (offset DC) của cảm biến.",
+        "followUp": "Vì sao ở Bảng 4 các giá trị U_i âm nhưng cột ln(U_1/U_i) vẫn dương?",
+        "trapNote": "Tỷ số hai số âm U_1/U_i luôn lớn hơn 1 nên logarit tự nhiên vẫn dương và tăng đều theo t_i."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Nguyên lý mạch Hartley",
+        "question": "Transistor trong mạch Hartley có vai trò gì? Nêu hai điều kiện để mạch tự kích dao động điều hòa.",
+        "answer": "Transistor NPN đóng vai trò van khuếch đại lấy năng lượng từ nguồn DC bù tổn hao cho khung LC (không quyết định tần số). Hai điều kiện tự kích: (1) hệ số khuếch đại vòng đủ bù tổn hao (K·β ≥ 1); (2) tín hiệu hồi tiếp từ điểm giữa cuộn L về cực B phải là hồi tiếp dương cùng pha.",
+        "followUp": "Nếu đảo ngược hai đầu một nửa cuộn dây hồi tiếp thì hiện tượng gì xảy ra?",
+        "trapNote": "Không được nói Transistor tạo ra tần số f_0; tần số vẫn do L và C quyết định."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Quan hệ pha",
+        "question": "Tại sao u_C(t) và i(t) lệch pha nhau 90°? Trên đồ thị CASSY Lab 2 làm sao phân biệt đường nào là i, đường nào là u_C?",
+        "answer": "Vì i(t) = C·du_C/dt, khi u_C biến thiên cos(ωt) thì i biến thiên cos(ωt + 90°), tức dòng điện luôn sớm pha hơn điện áp trên tụ khoảng 90° (Bảng 6 đo 90,03°, Bảng 5 đo 89,47°). Trên đồ thị, đường nào đạt đỉnh cực đại trước khoảng T/4 thì đó là dòng điện i(t).",
+        "followUp": "Trong dao động tắt dần, góc lệch pha lý thuyết có lệch khỏi 90° không?",
+        "trapNote": "Do có số hạng suy giảm exp(-δt), góc lệch pha lý thuyết tăng nhẹ thành 90° + arctan(δ/ω) ≈ 93,4°, nhưng với tắt dần yếu thì rất gần 90°."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Xử lý sự cố thực nghiệm",
+        "question": "Khi đóng khóa K1 chuyển sang mạch Hartley nhưng dao động vẫn tắt dần hoặc không lên sóng, em kiểm tra gì trước tiên?",
+        "answer": "Kiểm tra theo 4 bước: (1) điện áp nguồn DC nuôi Transistor (9–15 V); (2) tiếp xúc khóa K1 và điểm giữa cuộn L; (3) đảo chiều hai đầu một nửa cuộn dây hồi tiếp để chuyển từ hồi tiếp âm sang hồi tiếp dương; (4) kiểm tra độ khép kín của lõi sắt chữ U–I để đảm bảo độ hỗ cảm đủ lớn.",
+        "followUp": "Nếu vặn nguồn DC nuôi Transistor quá cao thì dạng sóng sẽ bị biến dạng thế nào?",
+        "trapNote": "Nguồn DC quá cao làm Transistor bão hòa, gây xén đỉnh sóng (clipping) và sinh họa âm."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Phản biện kết quả",
+        "question": "Lý thuyết cho f_tắt dần < f_0 nhưng thực nghiệm lại đo được f_5 = 1,1482 Hz > f_6 = 1,1013 Hz. Giải thích sự khác biệt này?",
+        "answer": "Độ chênh lý thuyết giữa 1,1244 Hz và 1,1254 Hz chỉ là 0,09%, nhỏ hơn nhiều sai số ~2% của linh kiện. Ở mạch tắt dần biên độ giảm nhanh làm lõi sắt làm việc ở vùng từ thẩm thấp hơn (L giảm nhẹ -> f_5 tăng +2,12%). Ở mạch Hartley, điện dung ký sinh của Transistor mắc song song khung LC cộng với từ thẩm lõi sắt lớn hơn ở biên độ duy trì kéo f_6 giảm xuống 1,1013 Hz (-2,14%).",
+        "followUp": "Vì sao biết ngay con số 833 Hz trong bảng Excel cũ là bị sai?",
+        "trapNote": "Với L = 500 H và C = 40 µF thì f_0 ≈ 1,125 Hz; giá trị 833 Hz lệch 740 lần do nhập nhầm L = 0,9 mH."
+      }
+    ]
+  }
+}

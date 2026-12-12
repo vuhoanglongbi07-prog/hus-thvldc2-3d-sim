@@ -1,0 +1,217 @@
+{
+  "labId": "lab_08",
+  "labNumber": 8,
+  "title": "Bài 8: Cộng hưởng điện trong các mạch điện xoay chiều",
+  "shortTitle": "Cộng hưởng điện RLC",
+  "course": "Thực hành Vật lý Đại cương II — ĐHKHTN (HUS-VNU)",
+  "apparatus": [
+    "Máy phát hàm EZ FG-7002C Sweep Function Generator (50 Ω, 0,2 Hz – 2 MHz, màn LED xanh)",
+    "Dao động ký tương tự 2 kênh EZ OS-5030 30MHz (màn lưới 8×10, chế độ Y–t & X–Y)",
+    "Bảng cắm ma trận trắng LEYBOLD STE với 2 cuộn cảm lõi không khí (N = 500 vòng, L = 4,41 mH; N = 1000 vòng, L = 17,64 mH)",
+    "Các tụ điện mẫu C = 1,0 µF (±5%) và C = 4,7 µF (±5%), điện trở lấy mẫu R = 100 Ω và R = 10 Ω",
+    "Hệ dây đo đồng trục BNC và dây nối giắc chuối 4 mm"
+  ],
+  "physicsConstants": {
+    "U_E": 6.0,
+    "R_out": 50.0,
+    "L_500_mH": 4.41,
+    "L_1000_mH": 17.64,
+    "C_1_uF": 1.0,
+    "C_47_uF": 4.7,
+    "R_100_ohm": 100.0,
+    "R_10_ohm": 10.0,
+    "r_L_500_ohm": 8.5,
+    "r_L_1000_ohm": 32.0
+  },
+  "experiments": [
+    {
+      "id": "series_rlc",
+      "label": "RLC nối tiếp (Y–t)",
+      "desc": "Đo U_R cực đại tại cộng hưởng nối tiếp và khảo sát đặc tuyến tổng trở Z_s(f)."
+    },
+    {
+      "id": "parallel_lc",
+      "label": "(L ∥ C) nối tiếp R",
+      "desc": "Đo U_R cực tiểu tại cộng hưởng song song và khảo sát đặc tuyến tổng trở Z_p(f)."
+    },
+    {
+      "id": "xy_phase",
+      "label": "Đo pha X–Y (Lissajous)",
+      "desc": "CH1 (X) đo u_E, CH2 (Y) đo u_R; hình elip khép thành đoạn thẳng nghiêng tại f_R."
+    }
+  ],
+  "datasets": {
+    "resonanceSummary": [
+      {
+        "combo": "N = 500 vòng; C = 1,0 µF",
+        "N": 500,
+        "L_mH": 4.41,
+        "C_uF": 1.0,
+        "f_lt_Hz": 2396.63,
+        "f_nt_Hz": 2355.80,
+        "U_max_V": 3.70,
+        "saiSo_nt_pct": -1.70,
+        "f_ss_Hz": 2318.00,
+        "U_min_V": 0.45,
+        "saiSo_ss_pct": -3.28
+      },
+      {
+        "combo": "N = 500 vòng; C = 4,7 µF",
+        "N": 500,
+        "L_mH": 4.41,
+        "C_uF": 4.7,
+        "f_lt_Hz": 1105.48,
+        "f_nt_Hz": 1110.90,
+        "U_max_V": 4.30,
+        "saiSo_nt_pct": 0.49,
+        "f_ss_Hz": 1073.60,
+        "U_min_V": 2.80,
+        "saiSo_ss_pct": -2.88
+      },
+      {
+        "combo": "N = 1000 vòng; C = 1,0 µF",
+        "N": 1000,
+        "L_mH": 17.64,
+        "C_uF": 1.0,
+        "f_lt_Hz": 1198.31,
+        "f_nt_Hz": 1178.00,
+        "U_max_V": 3.80,
+        "saiSo_nt_pct": -1.70,
+        "f_ss_Hz": 1147.00,
+        "U_min_V": 0.50,
+        "saiSo_ss_pct": -4.28
+      },
+      {
+        "combo": "N = 1000 vòng; C = 4,7 µF",
+        "N": 1000,
+        "L_mH": 17.64,
+        "C_uF": 4.7,
+        "f_lt_Hz": 552.74,
+        "f_nt_Hz": 556.95,
+        "U_max_V": 3.90,
+        "saiSo_nt_pct": 0.76,
+        "f_ss_Hz": 508.00,
+        "U_min_V": 3.00,
+        "saiSo_ss_pct": -8.09
+      }
+    ],
+    "seriesImpedance": [
+      { "f_Hz": 50, "UR_100": 0.30, "UR_10": 0.05, "Zs_100": 1900.0, "Zs_10": 1190.0, "Zs_lt": 3177.6 },
+      { "f_Hz": 200, "UR_100": 1.10, "UR_10": 0.15, "Zs_100": 445.5, "Zs_10": 390.0, "Zs_lt": 773.6 },
+      { "f_Hz": 500, "UR_100": 2.80, "UR_10": 0.32, "Zs_100": 114.3, "Zs_10": 177.5, "Zs_lt": 262.9 },
+      { "f_Hz": 1000, "UR_100": 4.35, "UR_10": 0.75, "Zs_100": 37.9, "Zs_10": 70.0, "Zs_lt": 48.3 },
+      { "f_Hz": 1220, "UR_100": 4.50, "UR_10": 0.80, "Zs_100": 33.3, "Zs_10": 65.0, "Zs_lt": 4.8 },
+      { "f_Hz": 1500, "UR_100": 4.30, "UR_10": 0.70, "Zs_100": 39.5, "Zs_10": 75.7, "Zs_lt": 60.1 },
+      { "f_Hz": 2000, "UR_100": 3.60, "UR_10": 0.50, "Zs_100": 66.7, "Zs_10": 110.0, "Zs_lt": 142.1 },
+      { "f_Hz": 5000, "UR_100": 1.50, "UR_10": 0.20, "Zs_100": 300.0, "Zs_10": 290.0, "Zs_lt": 522.3 },
+      { "f_Hz": 10000, "UR_100": 0.80, "UR_10": 0.10, "Zs_100": 650.0, "Zs_10": 590.0, "Zs_lt": 1092.4 },
+      { "f_Hz": 20000, "UR_100": 0.40, "UR_10": 0.05, "Zs_100": 1400.0, "Zs_10": 1190.0, "Zs_lt": 2208.8 }
+    ],
+    "parallelImpedance": [
+      { "f_Hz": 50, "UR_100": 2.10, "UR_10": 0.50, "Zp_100": 185.7, "Zp_10": 110.0, "Zp_lt": 5.6 },
+      { "f_Hz": 200, "UR_100": 2.10, "UR_10": 0.50, "Zp_100": 185.7, "Zp_10": 110.0, "Zp_lt": 22.8 },
+      { "f_Hz": 500, "UR_100": 1.90, "UR_10": 0.32, "Zp_100": 215.8, "Zp_10": 177.5, "Zp_lt": 67.1 },
+      { "f_Hz": 1000, "UR_100": 0.75, "UR_10": 0.35, "Zp_100": 700.0, "Zp_10": 161.4, "Zp_lt": 365.1 },
+      { "f_Hz": 1220, "UR_100": 0.50, "UR_10": 0.10, "Zp_100": 1100.0, "Zp_10": 590.0, "Zp_lt": 3702.5 },
+      { "f_Hz": 1500, "UR_100": 1.30, "UR_10": 0.20, "Zp_100": 361.5, "Zp_10": 290.0, "Zp_lt": 293.3 },
+      { "f_Hz": 2000, "UR_100": 1.90, "UR_10": 0.30, "Zp_100": 215.8, "Zp_10": 190.0, "Zp_lt": 124.1 },
+      { "f_Hz": 5000, "UR_100": 2.40, "UR_10": 0.50, "Zp_100": 150.0, "Zp_10": 110.0, "Zp_lt": 33.8 },
+      { "f_Hz": 10000, "UR_100": 2.50, "UR_10": 0.55, "Zp_100": 140.0, "Zp_10": 99.1, "Zp_lt": 16.1 },
+      { "f_Hz": 20000, "UR_100": 2.55, "UR_10": 0.60, "Zp_100": 135.3, "Zp_10": 90.0, "Zp_lt": 8.0 }
+    ]
+  },
+  "faultModes": [
+    {
+      "id": "wrong_gnd",
+      "title": "Đặt R trên nhánh nóng (lệch mát GND)",
+      "detail": "Kẹp dây đen CH1 vào đầu dưới R không chạm GND sẽ làm nối tắt nhánh L hoặc C qua vỏ BNC chung."
+    },
+    {
+      "id": "uncalibrated_var",
+      "title": "Quên khóa núm VARIABLE về CAL",
+      "detail": "Đọc biên độ U_R trên lưới CRT bị sai hệ số thang VOLTS/DIV, làm lệch toàn bộ đường cong Z(f)."
+    }
+  ],
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "lab08_report",
+        "label": "Báo cáo hoàn chỉnh Bài 8 (A4)",
+        "fileName": "lab_08_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_08_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "lab08_audit",
+        "label": "Kiểm định số liệu & 7 câu vấn đáp HUS",
+        "fileName": "lab_08_audit_va_vandap.pdf",
+        "href": "/exports/lab_08_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Khảo sát hiện tượng cộng hưởng điện trong mạch R–L–C nối tiếp và mạch (L ∥ C) nối tiếp R; xác định thực nghiệm tần số cộng hưởng f_R của 4 tổ hợp (N, C), vẽ đặc tuyến tổng trở Z_s(f), Z_p(f) theo tần số và quan sát độ lệch pha φ trên chế độ X–Y của dao động ký.",
+      "theory": "Theo công thức Thomson, f_R,lt = 1 / (2π√(LC)) với L_500 = 4,41 mH và L_1000 = 17,64 mH. Tại cộng hưởng nối tiếp, cảm kháng triệt tiêu dung kháng (Z_L = Z_C) nên tổng trở Z_s đạt cực tiểu và điện áp trên điện trở mẫu U_R đạt cực đại. Tại cộng hưởng song song, dòng qua nhánh L và nhánh C ngược pha triệt tiêu nhau ở mạch ngoài nên Z_p đạt cực đại và U_R giảm về cực tiểu. Tổng trở thực nghiệm tính theo công thức giáo trình HUS: Z = ((U_E − U_R) / U_R) · R.",
+      "setupSteps": [
+        "Đặt máy phát hàm EZ FG-7002C bên trái, bảng cắm ma trận trắng LEYBOLD STE ở giữa, dao động ký EZ OS-5030 30MHz bên phải.",
+        "Lắp mạch theo đúng 1 trong 3 sơ đồ tách riêng: Hình 1 (RLC nối tiếp), Hình 2 ((L ∥ C) nối tiếp R), hoặc Hình 3 (đo pha X–Y).",
+        "Luôn đặt điện trở lấy mẫu R (100 Ω hoặc 10 Ω) ở phía sát dây nối đất (GND) để kẹp mát BNC của CH1/CH2 trùng mát máy phát.",
+        "Chỉnh máy phát phát sóng sin U_E = 6,0 V, khóa các núm VARIABLE trên OS-5030 về đúng vị trí CAL."
+      ],
+      "measurementSteps": [
+        "Thí nghiệm 1 (Bảng 2 & 3): Lần lượt thay 4 cặp (500/1000 vòng; 1,0/4,7 µF), dò tần số trên EZ FG-7002C để U_R cực đại (mạch nối tiếp) hoặc U_R cực tiểu (mạch song song), ghi f_R và U_max / U_min.",
+        "Thí nghiệm 2 (Bảng 4 & 7): Với N = 1000 vòng, C = 1,0 µF, mạch nối tiếp, đo U_R tại 10 mốc tần số từ 50 Hz đến 20 kHz cho cả R = 100 Ω và R = 10 Ω rồi tính Z_s(f).",
+        "Thí nghiệm 3 (Bảng 5 & 8): Đổi sang mạch (L ∥ C) nối tiếp R, lặp lại 10 mốc tần số để tính Z_p(f) và đối chiếu đồ thị lý thuyết.",
+        "Kiểm tra pha X–Y: Nối CH1 (X) đo u_E, CH2 (Y) đo u_R, chuyển TIME/DIV sang X–Y và kiểm chứng elip khép thành đường thẳng tại f = f_R."
+      ],
+      "practicalNotes": [
+        "Không đặt điện trở R lên nhánh trên khi đo bằng dao động ký vì vỏ BNC nối đất chung sẽ làm ngắn mạch nhánh LC.",
+        "Nội trở ra 50 Ω của EZ FG-7002C gây sụt áp rõ khi dùng R = 10 Ω hoặc tại cộng hưởng nối tiếp, nên kết quả với R = 100 Ω luôn ổn định hơn.",
+        "Khi đo tín hiệu nhỏ dưới 0,5 V ở Bảng 5 (R = 10 Ω), giảm thang VOLTS/DIV xuống 0,2 V/div hoặc 0,1 V/div để hạn chế sai số đọc vạch chia."
+      ],
+      "tableRecordingGuide": "Giữ nguyên 100% số liệu đọc gốc theo bảng chuẩn Excel (Bang_So_Lieu_Bai_8- bản chuẩn.xlsx), tách rõ cột R = 100 Ω và R = 10 Ω tránh đảo cột như bản nháp PDF cũ; ghi chú rõ điểm đo nhỏ 0,32 → 0,35 V ở 500–1000 Hz của Bảng 5.",
+      "dataProcessingGuide": "Tính f_R,lt theo công thức Thomson, tính sai số tỉ đối (%) của f_R,NT và f_R,SS. Tính Z_s và Z_p theo công thức giáo trình HUS, đồng thời biện luận sự khác biệt giữa phép gần đúng vô hướng và phép trừ véctơ R√((U_E/U_R)² − 1) cùng ảnh hưởng của r_L và R_0 = 50 Ω.",
+      "reportAuditNotes": "Đã khóa sạch 100% số liệu gốc theo Excel chuẩn, sửa xong lỗi đảo cột 4 mốc (50, 200, 5000, 20000 Hz) ở Bảng 8 của PDF cũ, bổ sung đủ 3 sơ đồ mạch tách riêng (1 mạch = 1 hình) và 2 đồ thị đặc tuyến Z_s(f), Z_p(f)."
+    },
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Sơ đồ mạch & Nối đất",
+        "question": "Vì sao trong cả mạch nối tiếp và song song đều phải đặt điện trở lấy mẫu R ở sát dây nối đất (GND)?",
+        "answer": "Vì vỏ BNC ngoài của cổng OUTPUT trên EZ FG-7002C và hai kênh CH1, CH2 trên OS-5030 đều nối chung đất bảo vệ (GND). Đặt R sát GND giúp kẹp mát của đầu đo trùng mát nguồn, tránh nối tắt (chập mạch) cuộn cảm L hoặc tụ điện C qua vỏ máy.",
+        "followUp": "Nếu mắc nhầm R lên phía trên nguồn rồi kẹp CH1 vào hai đầu R thì hiện tượng gì xảy ra?",
+        "trapNote": "Nhánh L, C nằm phía dưới sẽ bị ngắn mạch trực tiếp về GND, làm dòng tăng mạnh gây sụt áp nguồn và mất hoàn toàn hiện tượng cộng hưởng."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Hiện tượng & Sai số f_R,SS",
+        "question": "Tại sao tần số cộng hưởng song song f_R,SS luôn nhỏ hơn f_R,lt (lệch tới −8,09% ở tổ hợp 1000 vòng – 4,7 µF)?",
+        "answer": "Do cuộn dây đồng có điện trở thuần r_L ≠ 0 nên công thức chính xác là f_R,SS = f_R,lt · √(1 − r_L²C/L). Ở tổ hợp 1000 vòng (r_L lớn) và tụ lớn 4,7 µF, thừa số r_L²C/L lớn nhất khiến f_R,SS tụt xuống 508,00 Hz so với lý thuyết 552,74 Hz.",
+        "followUp": "Vì sao ở cùng tổ hợp đó, tần số cộng hưởng nối tiếp f_R,NT = 556,95 Hz lại chỉ lệch +0,76%?",
+        "trapNote": "Vì điều kiện cộng hưởng nối tiếp Z_L = Z_C không phụ thuộc vào điện trở thuần r_L của cuộn dây."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Tổng trở thực tại cộng hưởng",
+        "question": "Lý thuyết cho Z_s(f_R) = 0 nhưng tại sao tại 1220 Hz ta vẫn đo được Z_s,100 = 33,3 Ω và Z_s,10 = 65,0 Ω?",
+        "answer": "Vì mạch thực tế vẫn còn điện trở dây quấn r_L của cuộn 1000 vòng nối tiếp với nội trở ra R_0 = 50 Ω của máy phát EZ FG-7002C. Khi R = 10 Ω nhỏ hơn R_0, sụt áp trên R_0 rất lớn nên giá trị đo bị cộng gộp thành r_L + R_0 ≈ 65 Ω.",
+        "followUp": "Làm thế nào đo chính xác hơn mà không bị ảnh hưởng bởi nội trở nguồn 50 Ω?",
+        "trapNote": "Đo trực tiếp U_E ngay tại hai cọc đầu vào mạch bằng kênh thứ hai ở từng tần số thay vì giữ cố định giá trị hở mạch 6,0 V."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biện luận công thức vô hướng vs véctơ",
+        "question": "Sai số phương pháp trong công thức Z = ((U_E − U_R)/U_R)·R phát sinh từ đâu và lớn nhất ở vùng nào?",
+        "answer": "Do điện áp nhánh LC gần vuông pha với U_R ngoài vùng cộng hưởng, phép trừ đúng phải là hiệu véctơ √(U_E² − U_R²). Lấy hiệu vô hướng U_E − U_R luôn nhỏ hơn hiệu véctơ nên làm giảm giá trị Z tính được ở hai cánh tần số thấp và cao.",
+        "followUp": "Tại tần số nào thì công thức vô hướng trùng khớp hoàn toàn với công thức véctơ?",
+        "trapNote": "Ngay tại tần số cộng hưởng nối tiếp f = f_R, vì lúc đó mạch thuần trở và U_LC cùng pha với U_R."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Thao tác dao động ký X–Y",
+        "question": "Làm sao xác định điểm cộng hưởng nhạy và chính xác hơn bằng chế độ X–Y trên OS-5030?",
+        "answer": "Đưa điện áp nguồn u_E vào CH1 (X) và điện áp trên điện trở u_R vào CH2 (Y), xoay TIME/DIV về nấc X–Y. Khi quét tần số qua f_R, hình elip Lissajous khép hẳn thành một đoạn thẳng nghiêng (độ lệch pha φ = 0).",
+        "followUp": "Vì sao phương pháp X–Y nhạy hơn cách tìm biên độ cực đại ở chế độ Y–t?",
+        "trapNote": "Quanh đỉnh cộng hưởng, đường cong biên độ U_R(f) khá tù nên khó chốt chính xác đỉnh, còn góc mở của elip thay đổi rất rõ dù pha mới lệch vài độ."
+      }
+    ]
+  }
+}

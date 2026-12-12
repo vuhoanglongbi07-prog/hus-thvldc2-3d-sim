@@ -1,0 +1,1367 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { Html } from '@react-three/drei';
+import * as THREE from 'three';
+import {
+  Activity,
+  AlertOctagon,
+  BookOpenCheck,
+  Cable,
+  Camera,
+  ChevronDown,
+  ChevronUp,
+  FileText,
+  MessageSquareQuote,
+  Power,
+  RotateCcw,
+  Sliders,
+  Tag,
+} from 'lucide-react';
+import lab03SimFallback from '../../specs/lab_03_sim.json';
+import LabBench from '../components/shared3d/LabBench.jsx';
+import TerminalNode from '../components/shared3d/TerminalNode.jsx';
+import Wire3D from '../components/shared3d/Wire3D.jsx';
+import RotaryKnob3D from '../components/shared3d/RotaryKnob3D.jsx';
+import AnalogMeterHUD from '../components/hud/AnalogMeterHUD.jsx';
+import DigitalMeterHUD from '../components/hud/DigitalMeterHUD.jsx';
+import DataTable from '../components/hud/DataTable.jsx';
+import ExperimentChart from '../components/hud/ExperimentChart.jsx';
+
+const E_OVER_M_REF = 1.7588e11;
+const C_B_HELMHOLTZ = 4.2945e-3; // T/A (N = 320, R = 0.067 m)
+const PLATE_GAP_M = 0.055; // d = 5,5 cm
+
+// 12 chốt cắm bám sát ảnh bàn thí nghiệm Bài 3: 2 nguồn cao áp trái, ống Thomson + cặp Helmholtz giữa, nguồn DC phải
+const LAB03_TERMINALS = [
+  { terminalId: 'ua_pos', deviceId: 'hv_ua', label: 'U_A (+)', polarity: '+', color: '#dc2626', position: [-2.42, 0.14, 0.02] },
+  { terminalId: 'ua_neg', deviceId: 'hv_ua', label: 'U_A (−)', polarity: '-', color: '#2563eb', position: [-2.65, 0.14, 0.02] },
+  { terminalId: 'up_pos', deviceId: 'hv_up', label: 'U_p (+)', polarity: '+', color: '#dc2626', position: [-2.42, 0.70, 0.02] },
+  { terminalId: 'up_neg', deviceId: 'hv_up', label: 'U_p (−)', polarity: '-', color: '#1e293b', position: [-2.65, 0.70, 0.02] },
+  { terminalId: 'tube_anode', deviceId: 'thomson', label: 'Anốt (+)', polarity: '+', color: '#dc2626', position: [0.95, 0.74, 0.02] },
+  { terminalId: 'tube_cathode', deviceId: 'thomson', label: 'Catốt (−)', polarity: '-', color: '#2563eb', position: [1.08, 0.70, 0.02] },
+  { terminalId: 'plate_top', deviceId: 'thomson', label: 'Bản tụ trên', polarity: '+', color: '#dc2626', position: [-0.08, 1.24, -0.18] },
+  { terminalId: 'plate_bot', deviceId: 'thomson', label: 'Bản tụ dưới', polarity: '-', color: '#1e293b', position: [-0.32, 0.24, 0.06] },
+  { terminalId: 'coil_in', deviceId: 'helmholtz', label: 'Cuộn H (+)', polarity: '+', color: '#2563eb', position: [-0.14, 0.15, 0.16] },
+  { terminalId: 'coil_out', deviceId: 'helmholtz', label: 'Cuộn H (−)', polarity: '-', color: '#1e293b', position: [0.16, 0.15, 0.16] },
+  { terminalId: 'dc_pos', deviceId: 'dc_supply', label: 'DC (+)', polarity: '+', color: '#dc2626', position: [3.08, 0.19, 0.05] },
+  { terminalId: 'dc_neg', deviceId: 'dc_supply', label: 'DC (−)', polarity: '-', color: '#2563eb', position: [3.26, 0.19, 0.05] },
+];
+
+const LAB03_AVOID_ZONES = [
+  { min: [-3.28, 0, -0.85], max: [-2.12, 1.18, 0.04] }, // Tháp 2 nguồn cao áp trái
+  { min: [-1.15, 0, -0.78], max: [1.18, 1.28, 0.28] }, // Cụm ống Thomson + cặp Helmholtz
+  { min: [2.15, 0, -0.82], max: [3.42, 0.82, 0.08] }, // Nguồn DC hạ áp phải
+];
+
+const STANDARD_WIRES = [
+  { id: 'w_ua_pos', from: 'ua_pos', to: 'tube_anode', color: '#dc2626', role: 'anode_hv' },
+  { id: 'w_ua_neg', from: 'ua_neg', to: 'tube_cathode', color: '#1e293b', role: 'cathode_return' },
+  { id: 'w_up_pos', from: 'up_pos', to: 'plate_top', color: '#dc2626', role: 'plate_hv' },
+  { id: 'w_up_neg', from: 'up_neg', to: 'plate_bot', color: '#1e293b', role: 'plate_gnd' },
+  { id: 'w_dc_pos', from: 'dc_pos', to: 'coil_in', color: '#dc2626', role: 'helmholtz_pos' },
+  { id: 'w_dc_neg', from: 'dc_neg', to: 'coil_out', color: '#2563eb', role: 'helmholtz_neg' },
+];
+
+function hasWireBetween(wires, a, b) {
+  return wires.some((w) => (w.from === a && w.to === b) || (w.from === b && w.to === a));
+}
+
+function formatComma(val, decimals = 2) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+  return Number(val).toFixed(decimals).replace('.', ',');
+}
+
+function computeTrajectory({ uA_kV, uP_kV, iCoil_A, coilSign, hasAnode, hasPlate, noiseOffsetCm = 0 }) {
+  if (!hasAnode || uA_kV < 0.3) {
+    return { pointsCm: [], yAtX: {}, clippedAtX: 0, beamVisible: false };
+  }
+
+  const uA_V = Math.max(400, uA_kV * 1000);
+  // Hệ số thực nghiệm 1,05 * U_p / d phản ánh hiệu ứng rìa đo được ở Bảng 5 (~76 kV/m tại U_p = 4 kV)
+  const E_eff = hasPlate ? (1.05 * uP_kV * 1000) / PLATE_GAP_M : 0;
+  const B_eff = coilSign * C_B_HELMHOLTZ * iCoil_A;
+
+  const v0 = Math.sqrt(2 * E_OVER_M_REF * uA_V);
+  let x = 0; // m (gốc 0 tại mép vào màn lưới x = 0 cm, chiều dài 9 cm)
+  let y = 0; // m (+ lên trên)
+  let vx = v0;
+  let vy = 0;
+
+  const dt = 1.2e-11; // s
+  const pointsCm = [{ x: 0, y: 0 }];
+  const yAtX = {};
+  let nextMarkCm = 1;
+  let clippedAtX = 9.2;
+
+  for (let step = 0; step < 320; step += 1) {
+    const ax = E_OVER_M_REF * (vy * B_eff);
+    const ay = E_OVER_M_REF * (E_eff - vx * B_eff);
+
+    vx += ax * dt;
+    vy += ay * dt;
+    x += vx * dt;
+    y += vy * dt;
+
+    const xCm = x * 100;
+    const yCm = y * 100 + (xCm >= 1 ? noiseOffsetCm * (xCm / 9) : 0);
+
+    if (Math.abs(yCm) > 2.85) {
+      clippedAtX = Math.min(9.2, xCm);
+      pointsCm.push({ x: Number(clippedAtX.toFixed(3)), y: Math.sign(yCm) * 2.85 });
+      break;
+    }
+
+    while (nextMarkCm <= 9 && xCm >= nextMarkCm) {
+      yAtX[nextMarkCm] = Number(yCm.toFixed(2));
+      nextMarkCm += 1;
+    }
+
+    if (step % 4 === 0 || xCm >= 9.0) {
+      pointsCm.push({ x: Number(Math.min(9.0, xCm).toFixed(3)), y: Number(yCm.toFixed(4)) });
+    }
+    if (xCm >= 9.0) break;
+  }
+
+  return { pointsCm, yAtX, clippedAtX, beamVisible: true };
+}
+
+function HvSupplyUnit3D({
+  position,
+  title,
+  readoutLabel,
+  valueKv,
+  maxKv,
+  knobValue,
+  onKnobChange,
+  onDragStateChange,
+  isPowerOn,
+  terminalIds,
+  selectedTerminal,
+  connectedSet,
+  onSelectTerminal,
+  onHoverTerminal,
+  showLabels,
+  knobColor = '#1e293b',
+}) {
+  return (
+    <group position={position}>
+      {/* Thân máy LEYBOLD 10 kV màu xám sáng */}
+      <mesh position={[0, 0.25, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.05, 0.50, 0.72]} />
+        <meshStandardMaterial color="#d8dde4" roughness={0.45} metalness={0.12} />
+      </mesh>
+      {/* Viền mặt trước xám đậm */}
+      <mesh position={[0, 0.25, 0.362]}>
+        <boxGeometry args={[1.01, 0.46, 0.015]} />
+        <meshStandardMaterial color="#eef1f5" roughness={0.4} metalness={0.08} />
+      </mesh>
+      {/* Khung màn hình LED đen góc trên trái */}
+      <mesh position={[-0.18, 0.36, 0.372]}>
+        <boxGeometry args={[0.50, 0.16, 0.012]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.25} />
+      </mesh>
+      {/* Công tắc nguồn màu cam góc trên trái */}
+      <mesh position={[-0.44, 0.38, 0.375]}>
+        <boxGeometry args={[0.045, 0.075, 0.025]} />
+        <meshStandardMaterial
+          color={isPowerOn ? '#f97316' : '#9a3412'}
+          emissive={isPowerOn ? '#ea580c' : '#000000'}
+          emissiveIntensity={isPowerOn ? 0.35 : 0}
+        />
+      </mesh>
+
+      {/* Núm xoay chỉnh áp góc trên phải */}
+      <RotaryKnob3D
+        position={[0.31, 0.36, 0.385]}
+        rotation={[Math.PI / 2, 0, 0]}
+        radius={0.078}
+        min={0}
+        max={maxKv}
+        step={0.5}
+        value={knobValue}
+        unit="kV"
+        label={readoutLabel}
+        color={knobColor}
+        accentColor="#ef4444"
+        onChange={onKnobChange}
+        onDragStateChange={onDragStateChange}
+      />
+
+      {/* Dải nhãn LED đỏ trực quan */}
+      <Html position={[-0.18, 0.36, 0.388]} center transform distanceFactor={3.4} zIndexRange={[20, 0]}>
+        <div className="pointer-events-none select-none rounded border border-red-900/70 bg-slate-950 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-red-500 shadow">
+          {isPowerOn ? `${formatComma(valueKv, 1)} kV` : 'OFF'}
+        </div>
+      </Html>
+
+      {showLabels && (
+        <Html position={[0, 0.56, 0.15]} center zIndexRange={[20, 0]}>
+          <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-semibold text-amber-200 shadow">
+            {title}
+          </div>
+        </Html>
+      )}
+
+      {/* Chốt cắm an toàn phía dưới mặt máy */}
+      {terminalIds.map((t) => (
+        <TerminalNode
+          key={t.terminalId}
+          terminalId={t.terminalId}
+          label={t.label}
+          polarity={t.polarity}
+          color={t.color}
+          position={[t.position[0] - position[0], t.position[1] - position[1], t.position[2] - position[2]]}
+          showLabel={showLabels}
+          isSelected={selectedTerminal === t.terminalId}
+          isConnected={connectedSet.has(t.terminalId)}
+          isHighlighted={selectedTerminal && selectedTerminal !== t.terminalId}
+          onSelect={onSelectTerminal}
+          onHover={onHoverTerminal}
+        />
+      ))}
+    </group>
+  );
+}
+
+function ThomsonHelmholtzRig3D({
+  trajectory,
+  uA_kV,
+  hasPlate,
+  isPowerOn,
+  selectedTerminal,
+  connectedSet,
+  onSelectTerminal,
+  onHoverTerminal,
+  showLabels,
+  centerTerminals,
+}) {
+  // Chuyển quỹ đạo 2D (0..9 cm, -2.85..+2.85 cm) sang tọa độ 3D trong bóng thủy tinh:
+  // Catốt bên phải (+x) bắn electron sang trái (-x) hay từ trái sang phải? Trong ảnh thật, lưới nằm giữa cuộn Helmholtz, catốt bên phải!
+  const beamGeometry = useMemo(() => {
+    if (!isPowerOn || !trajectory.beamVisible || trajectory.pointsCm.length < 2) return null;
+    // Ánh xạ xCm (0..9) -> worldX (+0.38 -> -0.52), yCm -> worldY (0.76 + yCm * 0.115)
+    const pts = trajectory.pointsCm.map(
+      (p) => new THREE.Vector3(0.38 - p.x * 0.10, 0.76 + p.y * 0.105, -0.20)
+    );
+    const curve = new THREE.CatmullRomCurve3(pts);
+    return new THREE.TubeGeometry(curve, 44, 0.011, 8, false);
+  }, [isPowerOn, trajectory]);
+
+  useEffect(() => () => beamGeometry?.dispose(), [beamGeometry]);
+
+  return (
+    <group>
+      {/* Đế nhựa trắng LEYBOLD trung tâm */}
+      <mesh position={[0.02, 0.06, -0.20]} castShadow receiveShadow>
+        <boxGeometry args={[2.18, 0.12, 1.05]} />
+        <meshStandardMaterial color="#f1f5f9" roughness={0.35} />
+      </mesh>
+      {/* Chân đế cao su đen 4 góc */}
+      {[-0.95, 0.98].map((xPos) =>
+        [-0.64, 0.24].map((zPos) => (
+          <mesh key={`${xPos}_${zPos}`} position={[xPos, 0.01, zPos]}>
+            <cylinderGeometry args={[0.045, 0.05, 0.02, 12]} />
+            <meshStandardMaterial color="#1e293b" roughness={0.7} />
+          </mesh>
+        ))
+      )}
+
+      {/* Giá đỡ trắng cổ ống bên phải (sát ảnh thật) */}
+      <mesh position={[0.88, 0.39, -0.20]} castShadow>
+        <boxGeometry args={[0.09, 0.56, 0.14]} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.35} />
+      </mesh>
+      {/* Vòng kẹp xám ôm cổ ống */}
+      <mesh position={[0.88, 0.72, -0.20]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.14, 0.14, 0.12, 24]} />
+        <meshStandardMaterial color="#94a3b8" roughness={0.4} metalness={0.25} />
+      </mesh>
+
+      {/* Cặp cuộn dây Helmholtz đối xứng (đế đen + vành nhựa đỏ + lõi đồng) */}
+      {[-0.63, 0.23].map((zCoil, idx) => (
+        <group key={idx} position={[-0.08, 0.72, zCoil]}>
+          {/* Chân đỡ cuộn dây màu đen */}
+          <mesh position={[0, -0.54, 0]} castShadow>
+            <boxGeometry args={[0.36, 0.14, 0.16]} />
+            <meshStandardMaterial color="#18181b" roughness={0.55} />
+          </mesh>
+          {/* Vỏ nhựa đỏ cuộn dây Helmholtz (320 vòng, 2 A) */}
+          <mesh>
+            <torusGeometry args={[0.56, 0.052, 18, 48]} />
+            <meshStandardMaterial color="#b91c1c" roughness={0.35} metalness={0.1} />
+          </mesh>
+          {/* Lõi dây đồng cuộn trong */}
+          <mesh>
+            <torusGeometry args={[0.515, 0.036, 14, 48]} />
+            <meshStandardMaterial color="#b45309" roughness={0.3} metalness={0.65} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Bóng thủy tinh Thomson phình tròn ở giữa + cổ ống sang phải */}
+      <mesh position={[-0.08, 0.76, -0.20]}>
+        <sphereGeometry args={[0.46, 32, 24]} />
+        <meshPhysicalMaterial
+          color="#e0f2fe"
+          transparent
+          opacity={0.22}
+          roughness={0.08}
+          metalness={0.05}
+          transmission={0.65}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh position={[0.64, 0.72, -0.20]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.115, 0.12, 0.72, 24]} />
+        <meshPhysicalMaterial color="#e0f2fe" transparent opacity={0.28} roughness={0.1} depthWrite={false} />
+      </mesh>
+
+      {/* Màn lưới huỳnh quang đặt nghiêng nhẹ trong bầu thủy tinh */}
+      <mesh position={[-0.08, 0.76, -0.20]}>
+        <boxGeometry args={[0.92, 0.62, 0.008]} />
+        <meshStandardMaterial color="#0f2922" transparent opacity={0.55} roughness={0.6} />
+      </mesh>
+
+      {/* Hai bản tụ phẳng song song (trên và dưới màn lưới) */}
+      <mesh position={[-0.08, 1.07, -0.20]}>
+        <boxGeometry args={[0.78, 0.025, 0.22]} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.65} roughness={0.28} />
+      </mesh>
+      <mesh position={[-0.08, 0.45, -0.20]}>
+        <boxGeometry args={[0.78, 0.025, 0.22]} />
+        <meshStandardMaterial color="#cbd5e1" metalness={0.65} roughness={0.28} />
+      </mesh>
+      {/* Chụp giắc đỏ trên đỉnh bản tụ trên (nhận thấy rất rõ trên ảnh thật) */}
+      <mesh position={[-0.08, 1.24, -0.18]}>
+        <cylinderGeometry args={[0.032, 0.036, 0.08, 16]} />
+        <meshStandardMaterial color="#dc2626" roughness={0.35} />
+      </mesh>
+
+      {/* Dây đốt nóng catốt ánh cam phía cổ ống */}
+      <mesh position={[0.48, 0.76, -0.20]}>
+        <sphereGeometry args={[0.032, 12, 12]} />
+        <meshStandardMaterial
+          color="#fb923c"
+          emissive={isPowerOn ? '#f97316' : '#000000'}
+          emissiveIntensity={isPowerOn ? 1.4 : 0}
+        />
+      </mesh>
+
+      {/* Chùm tia điện tử xanh huỳnh quang động */}
+      {beamGeometry && (
+        <mesh geometry={beamGeometry}>
+          <meshStandardMaterial
+            color={hasPlate || true ? '#4ade80' : '#22c55e'}
+            emissive="#22c55e"
+            emissiveIntensity={uA_kV >= 2.5 ? 2.2 : 1.0}
+            roughness={0.2}
+          />
+        </mesh>
+      )}
+
+      {/* Thước nhựa trong đặt trước mặt bàn trái (đồng bộ ảnh thật) */}
+      <mesh position={[-1.45, 0.014, 1.02]} rotation={[0, -0.16, 0]}>
+        <boxGeometry args={[0.92, 0.012, 0.16]} />
+        <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.35} roughness={0.15} />
+      </mesh>
+
+      {showLabels && (
+        <Html position={[-0.08, 1.38, -0.20]} center zIndexRange={[20, 0]}>
+          <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 shadow">
+            Ống Thomson &amp; Cặp Helmholtz (320 vòng, R = 6,7 cm)
+          </div>
+        </Html>
+      )}
+
+      {centerTerminals.map((t) => (
+        <TerminalNode
+          key={t.terminalId}
+          terminalId={t.terminalId}
+          label={t.label}
+          polarity={t.polarity}
+          color={t.color}
+          position={t.position}
+          showLabel={showLabels}
+          isSelected={selectedTerminal === t.terminalId}
+          isConnected={connectedSet.has(t.terminalId)}
+          isHighlighted={selectedTerminal && selectedTerminal !== t.terminalId}
+          onSelect={onSelectTerminal}
+          onHover={onHoverTerminal}
+        />
+      ))}
+    </group>
+  );
+}
+
+function DcPowerSupply3D({
+  position,
+  iCoil_A,
+  onCurrentChange,
+  onDragStateChange,
+  isPowerOn,
+  terminalIds,
+  selectedTerminal,
+  connectedSet,
+  onSelectTerminal,
+  onHoverTerminal,
+  showLabels,
+}) {
+  const displayVolt = Math.min(18, iCoil_A * 13.0 + 0.1);
+  return (
+    <group position={position}>
+      {/* Thân máy nguồn DC hạ áp LEYBOLD */}
+      <mesh position={[0, 0.30, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.18, 0.60, 0.78]} />
+        <meshStandardMaterial color="#d1d5db" roughness={0.42} metalness={0.14} />
+      </mesh>
+      {/* Tay xách kim loại phía trên (như ảnh thật) */}
+      <mesh position={[0, 0.66, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.02, 0.02, 0.74, 12]} />
+        <meshStandardMaterial color="#64748b" metalness={0.7} roughness={0.25} />
+      </mesh>
+      {/* Màn LED xanh dương kép ở dải trên mặt máy */}
+      <mesh position={[-0.12, 0.45, 0.395]}>
+        <boxGeometry args={[0.74, 0.16, 0.015]} />
+        <meshStandardMaterial color="#090d16" roughness={0.2} />
+      </mesh>
+
+      <Html position={[-0.12, 0.45, 0.408]} center transform distanceFactor={3.4} zIndexRange={[20, 0]}>
+        <div className="pointer-events-none flex select-none items-center gap-3 rounded border border-sky-900/70 bg-slate-950 px-2.5 py-0.5 font-mono text-xs font-bold text-sky-400 shadow">
+          <span>{isPowerOn ? `${formatComma(displayVolt, 1)} V` : '00,0 V'}</span>
+          <span className="text-cyan-300">{isPowerOn ? `${formatComma(iCoil_A, 2)} A` : '0,00 A'}</span>
+        </div>
+      </Html>
+
+      {/* 3 núm tĩnh trang trí + 1 RotaryKnob3D chỉnh dòng Helmholtz */}
+      {[
+        [-0.32, 0.20],
+        [-0.12, 0.20],
+        [0.08, 0.20],
+      ].map(([kx, ky], idx) => (
+        <mesh key={idx} position={[kx, ky, 0.40]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.045, 0.048, 0.04, 18]} />
+          <meshStandardMaterial color="#334155" roughness={0.45} />
+        </mesh>
+      ))}
+
+      <RotaryKnob3D
+        position={[0.32, 0.22, 0.405]}
+        rotation={[Math.PI / 2, 0, 0]}
+        radius={0.072}
+        min={0}
+        max={0.8}
+        step={0.01}
+        value={iCoil_A}
+        unit="A"
+        label="I Helmholtz"
+        color="#1e293b"
+        accentColor="#38bdf8"
+        onChange={onCurrentChange}
+        onDragStateChange={onDragStateChange}
+      />
+
+      {showLabels && (
+        <Html position={[0, 0.76, 0.1]} center zIndexRange={[20, 0]}>
+          <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-semibold text-sky-300 shadow">
+            Nguồn DC Helmholtz (0–0,80 A)
+          </div>
+        </Html>
+      )}
+
+      {terminalIds.map((t) => (
+        <TerminalNode
+          key={t.terminalId}
+          terminalId={t.terminalId}
+          label={t.label}
+          polarity={t.polarity}
+          color={t.color}
+          position={[t.position[0] - position[0], t.position[1] - position[1], t.position[2] - position[2]]}
+          showLabel={showLabels}
+          isSelected={selectedTerminal === t.terminalId}
+          isConnected={connectedSet.has(t.terminalId)}
+          isHighlighted={selectedTerminal && selectedTerminal !== t.terminalId}
+          onSelect={onSelectTerminal}
+          onHover={onHoverTerminal}
+        />
+      ))}
+    </group>
+  );
+}
+
+function FluorescentScreen2D({ trajectory, uA_kV, uP_kV, iCoil_A, faultMode }) {
+  // SVG 360x185 mapping x: [0..9 cm] -> [32..342], y: [-3..+3 cm] -> [158..22]
+  const mapX = (xCm) => 32 + (xCm / 9) * 310;
+  const mapY = (yCm) => 90 - (yCm / 3) * 66;
+
+  const polylinePoints = useMemo(() => {
+    if (!trajectory.beamVisible || trajectory.pointsCm.length === 0) return '';
+    return trajectory.pointsCm.map((p) => `${mapX(p.x).toFixed(1)},${mapY(p.y).toFixed(1)}`).join(' ');
+  }, [trajectory]);
+
+  const yAt6 = trajectory.yAtX[6];
+  const isBalanced = Math.abs(trajectory.yAtX[7] ?? 9) <= 0.12 && uP_kV > 0.5 && iCoil_A > 0.1;
+
+  return (
+    <div className="rounded-xl border border-slate-700 bg-slate-950 p-3">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <span className="text-xs font-bold uppercase tracking-wide text-emerald-300">
+          Màn huỳnh quang 2D (0–9 cm × ±3 cm)
+        </span>
+        <span
+          className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
+            isBalanced
+              ? 'bg-emerald-500/20 text-emerald-300'
+              : faultMode !== 'none'
+                ? 'bg-rose-500/20 text-rose-300'
+                : 'bg-slate-800 text-slate-300'
+          }`}
+        >
+          {isBalanced
+            ? 'Cân bằng lọc vận tốc (y ≈ 0)'
+            : yAt6 !== undefined
+              ? `y(6 cm) = ${formatComma(yAt6, 2)} cm`
+              : 'Tia chạm bản tụ'}
+        </span>
+      </div>
+
+      <svg viewBox="0 0 364 185" className="w-full rounded-lg border border-emerald-900/60 bg-[#051a14]">
+        {/* Lưới cm */}
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((xg) => (
+          <g key={`x_${xg}`}>
+            <line x1={mapX(xg)} y1={22} x2={mapX(xg)} y2={158} stroke="#114235" strokeWidth={xg === 0 ? 1.4 : 0.8} />
+            <text x={mapX(xg)} y={173} textAnchor="middle" fill="#6ee7b7" fontSize="9">
+              {xg}
+            </text>
+          </g>
+        ))}
+        {[-3, -2, -1, 0, 1, 2, 3].map((yg) => (
+          <g key={`y_${yg}`}>
+            <line
+              x1={32}
+              y1={mapY(yg)}
+              x2={342}
+              y2={mapY(yg)}
+              stroke={yg === 0 ? '#10b981' : '#114235'}
+              strokeWidth={yg === 0 ? 1.2 : 0.8}
+              strokeDasharray={yg === 0 ? '4,3' : undefined}
+            />
+            <text x={24} y={mapY(yg) + 3} textAnchor="end" fill="#6ee7b7" fontSize="9">
+              {yg}
+            </text>
+          </g>
+        ))}
+        <text x={352} y={93} fill="#a7f3d0" fontSize="9">x</text>
+        <text x={14} y={18} fill="#a7f3d0" fontSize="9">y(cm)</text>
+
+        {/* Vệt sáng huỳnh quang */}
+        {polylinePoints && (
+          <>
+            <polyline fill="none" stroke="#10b981" strokeWidth="6" strokeOpacity="0.28" points={polylinePoints} />
+            <polyline fill="none" stroke="#4ade80" strokeWidth="2.4" points={polylinePoints} />
+          </>
+        )}
+      </svg>
+
+      <div className="mt-2 grid grid-cols-5 gap-1 text-center text-[11px] text-slate-300">
+        {[2, 4, 6, 8, 9].map((xk) => (
+          <div key={xk} className="rounded bg-slate-900 px-1 py-1">
+            <span className="block text-[10px] text-slate-400">x={xk}</span>
+            <span className="font-mono font-semibold text-emerald-300">
+              {trajectory.yAtX[xk] !== undefined ? `${formatComma(trajectory.yAtX[xk], 2)}` : '—'}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Lab03({
+  labMeta,
+  labSpec,
+  mobilePanel = '3d',
+  onOpenStudy,
+  onLabContextChange,
+}) {
+  const spec = labSpec || lab03SimFallback;
+  const cameraPresets = spec.apparatus?.cameraPresets || [];
+  const dp = spec.dataProcessing || {};
+
+  const [isPowerOn, setIsPowerOn] = useState(true);
+  const [uA_kV, setUA_kV] = useState(4.0);
+  const [uP_kV, setUP_kV] = useState(4.0);
+  const [iCoil_A, setICoil_A] = useState(0.0);
+  const [wires, setWires] = useState(STANDARD_WIRES);
+  const [selectedTerminal, setSelectedTerminal] = useState(null);
+  const [selectedWireId, setSelectedWireId] = useState(null);
+  const [hoveredTerminal, setHoveredTerminal] = useState(null);
+  const [activePreset, setActivePreset] = useState(cameraPresets[0] || null);
+  const [showLabels, setShowLabels] = useState(false);
+  const [noiseEnabled, setNoiseEnabled] = useState(false);
+  const [faultMode, setFaultMode] = useState('none');
+  const [isDraggingControl, setIsDraggingControl] = useState(false);
+  const [hudSubTab, setHudSubTab] = useState('electric'); // electric | magnetic | velocity | practice
+  const [practiceRows, setPracticeRows] = useState([
+    {
+      id: 'p1',
+      mode: 'Điện trường',
+      ua: '4,0',
+      up: '4,0',
+      iCoil: '0,00',
+      y6: '1,70',
+      note: 'Số đo chuẩn Bảng 2',
+    },
+  ]);
+  const [controlsOpen, setControlsOpen] = useState(true);
+
+  // Kiểm tra đấu dây thực tế
+  const hasAnode =
+    hasWireBetween(wires, 'ua_pos', 'tube_anode') && hasWireBetween(wires, 'ua_neg', 'tube_cathode');
+  const hasPlate =
+    faultMode !== 'plate_disconnected' &&
+    hasWireBetween(wires, 'up_pos', 'plate_top') &&
+    hasWireBetween(wires, 'up_neg', 'plate_bot');
+  const coilNormal =
+    hasWireBetween(wires, 'dc_pos', 'coil_in') && hasWireBetween(wires, 'dc_neg', 'coil_out');
+  const coilSwapped =
+    hasWireBetween(wires, 'dc_pos', 'coil_out') && hasWireBetween(wires, 'dc_neg', 'coil_in');
+  const rawCoilSign = coilNormal ? 1 : coilSwapped ? -1 : 0;
+  const coilSign = faultMode === 'coil_reversed' ? -rawCoilSign : rawCoilSign;
+
+  const effectiveUa = faultMode === 'ua_low' ? Math.min(uA_kV, 1.4) : uA_kV;
+  const noiseOffsetCm = useMemo(
+    () => (noiseEnabled ? (((Math.round((uP_kV + iCoil_A * 10) * 13) % 7) - 3) * 0.015) : 0),
+    [noiseEnabled, uP_kV, iCoil_A]
+  );
+
+  const trajectory = useMemo(
+    () =>
+      computeTrajectory({
+        uA_kV: effectiveUa,
+        uP_kV,
+        iCoil_A,
+        coilSign,
+        hasAnode: isPowerOn && hasAnode,
+        hasPlate: isPowerOn && hasPlate,
+        noiseOffsetCm,
+      }),
+    [effectiveUa, uP_kV, iCoil_A, coilSign, isPowerOn, hasAnode, hasPlate, noiseOffsetCm]
+  );
+
+  const bMilliTesla = Math.abs(coilSign) * C_B_HELMHOLTZ * iCoil_A * 1000;
+
+  useEffect(() => {
+    if (!onLabContextChange) return;
+    onLabContextChange({
+      labId: 'lab_03',
+      isPowerOn,
+      uA_kV: effectiveUa,
+      uP_kV,
+      iCoil_A,
+      bMilliTesla: Number(bMilliTesla.toFixed(3)),
+      faultMode,
+      coilReversed: coilSign < 0,
+      plateConnected: hasPlate,
+      wireCount: wires.length,
+    });
+  }, [onLabContextChange, isPowerOn, effectiveUa, uP_kV, iCoil_A, bMilliTesla, faultMode, coilSign, hasPlate, wires.length]);
+
+  const terminalMap = useMemo(() => {
+    const map = {};
+    LAB03_TERMINALS.forEach((t) => {
+      map[t.terminalId] = t;
+    });
+    return map;
+  }, []);
+
+  const connectedSet = useMemo(() => {
+    const set = new Set();
+    wires.forEach((w) => {
+      set.add(w.from);
+      set.add(w.to);
+    });
+    return set;
+  }, [wires]);
+
+  const handleSelectTerminal = (terminalId) => {
+    setSelectedWireId(null);
+    if (!selectedTerminal) {
+      setSelectedTerminal(terminalId);
+      return;
+    }
+    if (selectedTerminal === terminalId) {
+      setSelectedTerminal(null);
+      return;
+    }
+    if (!hasWireBetween(wires, selectedTerminal, terminalId)) {
+      const fromT = terminalMap[selectedTerminal];
+      const newWire = {
+        id: `w_${Date.now()}`,
+        from: selectedTerminal,
+        to: terminalId,
+        color: fromT?.color || '#2563eb',
+        role: 'custom',
+      };
+      setWires((prev) => [...prev, newWire]);
+    }
+    setSelectedTerminal(null);
+  };
+
+  const applyQuickMode = (mode) => {
+    setFaultMode('none');
+    setIsPowerOn(true);
+    setWires(STANDARD_WIRES);
+    if (mode === 'electric') {
+      setUA_kV(4.0);
+      setUP_kV(4.0);
+      setICoil_A(0.0);
+      setHudSubTab('electric');
+    } else if (mode === 'magnetic') {
+      setUA_kV(4.0);
+      setUP_kV(0.0);
+      setICoil_A(0.2);
+      setHudSubTab('magnetic');
+    } else if (mode === 'velocity') {
+      setUA_kV(4.0);
+      setUP_kV(4.0);
+      setICoil_A(0.47);
+      setHudSubTab('velocity');
+    }
+  };
+
+  const handleRecordPractice = () => {
+    const y6 = trajectory.yAtX[6];
+    const modeLabel =
+      uP_kV > 0 && iCoil_A > 0.05
+        ? 'Lọc vận tốc'
+        : uP_kV > 0
+          ? 'Điện trường'
+          : iCoil_A > 0
+            ? 'Từ trường'
+            : 'Tia gốc';
+    setPracticeRows((prev) => [
+      ...prev,
+      {
+        id: `r_${Date.now()}`,
+        mode: modeLabel,
+        ua: formatComma(effectiveUa, 1),
+        up: formatComma(uP_kV, 1),
+        iCoil: formatComma(iCoil_A, 2),
+        y6: y6 !== undefined ? formatComma(y6, 2) : 'Chạm tụ',
+        note: faultMode !== 'none' ? `Sự cố: ${faultMode}` : `B = ${formatComma(bMilliTesla, 2)} mT`,
+      },
+    ]);
+  };
+
+  // Dữ liệu đồ thị từ JSON khóa cứng
+  const chart1ElectricData = useMemo(
+    () => (dp.table2Electric || []).filter((r) => r.y2 !== null),
+    [dp.table2Electric]
+  );
+  const chart2ElectricLinear = useMemo(
+    () => (dp.table2Electric || []).filter((r) => r.y4 !== null),
+    [dp.table2Electric]
+  );
+  const chart3MagneticArc = useMemo(() => {
+    // Chỉ dựng điểm đo thực nghiệm và cung tròn lý thuyết y = r̄ − √(r̄² − x²), KHÔNG fit đa thức
+    const rBarCm = 27.57; // I = 0,20 A
+    return (dp.table3Magnetic || []).map((row) => ({
+      x: row.x,
+      yMeas: row.y020,
+      yCircle: Number((rBarCm - Math.sqrt(rBarCm * rBarCm - row.x * row.x)).toFixed(2)),
+    }));
+  }, [dp.table3Magnetic]);
+  const chart4MagneticReg = useMemo(() => dp.table6LinearMagnetic || [], [dp.table6LinearMagnetic]);
+  const chart5VelocityReg = useMemo(() => dp.table4VelocityFilter || [], [dp.table4VelocityFilter]);
+
+  return (
+    <div className="flex h-full w-full flex-col overflow-hidden bg-slate-950 text-slate-100 lg:flex-row">
+      {/* Khung 3D bên trái */}
+      <section
+        className={`relative flex-1 bg-slate-900 ${
+          mobilePanel === 'hud' ? 'hidden lg:block' : 'block'
+        }`}
+      >
+        <Canvas shadows camera={{ position: [0.1, 2.85, 5.2], fov: 42 }}>
+          <color attach="background" args={['#0f172a']} />
+          <ambientLight intensity={0.65} />
+          <directionalLight position={[4, 7, 5]} intensity={1.1} castShadow />
+          <pointLight position={[0, 1.8, 1.5]} intensity={0.55} color="#bae6fd" />
+
+          <LabBench
+            width={8.6}
+            depth={4.6}
+            showRuler={false}
+            controlsEnabled={!isDraggingControl}
+            activePreset={activePreset}
+            onPresetSettled={() => {}}
+          >
+            {/* 2 nguồn cao áp xếp chồng bên trái: Dưới = U_A (4,0 kV), Trên = U_p (5,0 kV) */}
+            <HvSupplyUnit3D
+              position={[-2.7, 0.0, -0.35]}
+              title="Nguồn cao áp U_A (dưới)"
+              readoutLabel="U_A"
+              valueKv={effectiveUa}
+              maxKv={5.0}
+              knobValue={uA_kV}
+              onKnobChange={setUA_kV}
+              onDragStateChange={setIsDraggingControl}
+              isPowerOn={isPowerOn}
+              terminalIds={LAB03_TERMINALS.filter((t) => t.deviceId === 'hv_ua')}
+              selectedTerminal={selectedTerminal}
+              connectedSet={connectedSet}
+              onSelectTerminal={handleSelectTerminal}
+              onHoverTerminal={setHoveredTerminal}
+              showLabels={showLabels}
+            />
+            <HvSupplyUnit3D
+              position={[-2.7, 0.56, -0.35]}
+              title="Nguồn cao áp U_p (trên)"
+              readoutLabel="U_p"
+              valueKv={uP_kV}
+              maxKv={5.0}
+              knobValue={uP_kV}
+              onKnobChange={setUP_kV}
+              onDragStateChange={setIsDraggingControl}
+              isPowerOn={isPowerOn}
+              terminalIds={LAB03_TERMINALS.filter((t) => t.deviceId === 'hv_up')}
+              selectedTerminal={selectedTerminal}
+              connectedSet={connectedSet}
+              onSelectTerminal={handleSelectTerminal}
+              onHoverTerminal={setHoveredTerminal}
+              showLabels={showLabels}
+              knobColor="#334155"
+            />
+
+            {/* Cụm ống tia điện tử Thomson & cặp cuộn Helmholtz ở giữa */}
+            <ThomsonHelmholtzRig3D
+              trajectory={trajectory}
+              uA_kV={effectiveUa}
+              hasPlate={hasPlate}
+              isPowerOn={isPowerOn}
+              selectedTerminal={selectedTerminal}
+              connectedSet={connectedSet}
+              onSelectTerminal={handleSelectTerminal}
+              onHoverTerminal={setHoveredTerminal}
+              showLabels={showLabels}
+              centerTerminals={LAB03_TERMINALS.filter(
+                (t) => t.deviceId === 'thomson' || t.deviceId === 'helmholtz'
+              )}
+            />
+
+            {/* Nguồn dòng DC hạ áp bên phải */}
+            <DcPowerSupply3D
+              position={[2.75, 0.0, -0.32]}
+              iCoil_A={iCoil_A}
+              onCurrentChange={setICoil_A}
+              onDragStateChange={setIsDraggingControl}
+              isPowerOn={isPowerOn}
+              terminalIds={LAB03_TERMINALS.filter((t) => t.deviceId === 'dc_supply')}
+              selectedTerminal={selectedTerminal}
+              connectedSet={connectedSet}
+              onSelectTerminal={handleSelectTerminal}
+              onHoverTerminal={setHoveredTerminal}
+              showLabels={showLabels}
+            />
+
+            {/* Dây nối 3D cong tự nhiên không xuyên thiết bị */}
+            {wires.map((w) => {
+              const fromT = terminalMap[w.from];
+              const toT = terminalMap[w.to];
+              if (!fromT || !toT) return null;
+              const isFaultyWire =
+                (faultMode === 'coil_reversed' && (w.role === 'helmholtz_pos' || w.role === 'helmholtz_neg')) ||
+                (faultMode === 'plate_disconnected' && w.role === 'plate_hv');
+              return (
+                <Wire3D
+                  key={w.id}
+                  id={w.id}
+                  fromPos={fromT.position}
+                  toPos={toT.position}
+                  fromLabel={fromT.label}
+                  toLabel={toT.label}
+                  color={w.color}
+                  role={w.role}
+                  avoidZones={LAB03_AVOID_ZONES}
+                  isSelected={selectedWireId === w.id}
+                  isFaulty={isFaultyWire}
+                  onSelect={(id) => setSelectedWireId(id)}
+                  onRemove={(id) => {
+                    setWires((prev) => prev.filter((item) => item.id !== id));
+                    setSelectedWireId(null);
+                  }}
+                />
+              );
+            })}
+          </LabBench>
+        </Canvas>
+
+        {/* Thanh góc camera nhanh & thao tác 3D */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/85 p-1.5 backdrop-blur">
+            <span className="flex items-center gap-1 px-2 text-xs font-semibold text-sky-300">
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+              Góc nhìn:
+            </span>
+            {cameraPresets.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => setActivePreset({ ...preset })}
+                className={`min-h-[32px] cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  activePreset?.id === preset.id
+                    ? 'bg-sky-600 text-white'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                }`}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-950/85 p-1.5 backdrop-blur">
+            <button
+              type="button"
+              onClick={() => setIsPowerOn((p) => !p)}
+              className={`inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                isPowerOn ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'
+              }`}
+            >
+              <Power className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isPowerOn ? 'Đang cấp nguồn' : 'Đã tắt nguồn'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowLabels((v) => !v)}
+              className={`inline-flex min-h-[32px] cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                showLabels ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+              }`}
+            >
+              <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Nhãn thiết bị</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Thanh chú thích trạng thái nối dây */}
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="pointer-events-auto rounded-lg border border-slate-700/80 bg-slate-950/85 px-3 py-1.5 text-xs text-slate-200 backdrop-blur">
+            {selectedTerminal
+              ? `Đang chọn chốt "${terminalMap[selectedTerminal]?.label}" — nhấp chốt thứ 2 để nối dây.`
+              : hoveredTerminal
+                ? `Chốt: ${terminalMap[hoveredTerminal]?.label} — nhấp để chọn nối dây.`
+                : `Bài 3 (${labMeta?.title || 'e/m'}): ${wires.length} dây đang nối | (e/m)₁ = 1,52×10¹¹ C/kg (−13,59%).`}
+          </div>
+          <div className="pointer-events-auto flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setWires(STANDARD_WIRES);
+                setFaultMode('none');
+              }}
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-950/80 px-2.5 py-1 text-xs font-semibold text-emerald-200 hover:bg-emerald-900"
+            >
+              <Cable className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Kết nối chuẩn</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setWires([])}
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-slate-600 bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Xóa hết dây</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Panel 2D HUD bên phải */}
+      <aside
+        className={`flex h-full w-full flex-col border-l border-slate-800 bg-slate-900/95 lg:w-[465px] xl:w-[515px] ${
+          mobilePanel === '3d' ? 'hidden lg:flex' : 'flex'
+        }`}
+      >
+        {/* Thanh nút học tập / báo cáo / vấn đáp */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-800 bg-slate-950/90 px-3 py-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onOpenStudy?.('eight')}
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg bg-sky-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-sky-500"
+            >
+              <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>8 Hạng mục</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenStudy?.('report')}
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-600"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Báo cáo &amp; PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenStudy?.('oral')}
+              className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-500"
+            >
+              <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Vấn đáp</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setNoiseEnabled((v) => !v)}
+            className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium ${
+              noiseEnabled
+                ? 'border-amber-500/60 bg-amber-950/60 text-amber-200'
+                : 'border-slate-700 bg-slate-800 text-slate-300'
+            }`}
+          >
+            <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{noiseEnabled ? 'Nhiễu & sai số: Bật' : 'Nhiễu & sai số: Tắt'}</span>
+          </button>
+        </div>
+
+        {/* Nội dung cuộn 2D HUD */}
+        <div className="flex-1 space-y-3 overflow-y-auto p-3">
+          {/* Nút chuyển nhanh 3 chế độ thí nghiệm & Tạo sự cố */}
+          <div className="rounded-xl border border-slate-700/80 bg-slate-950/70 p-2.5">
+            <div className="mb-2 flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => applyQuickMode('electric')}
+                className="min-h-[32px] cursor-pointer rounded-lg border border-sky-500/40 bg-sky-950/60 px-2.5 py-1 text-xs font-semibold text-sky-200 hover:bg-sky-900"
+              >
+                1. Điện trường (U_p = 4 kV)
+              </button>
+              <button
+                type="button"
+                onClick={() => applyQuickMode('magnetic')}
+                className="min-h-[32px] cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-950/60 px-2.5 py-1 text-xs font-semibold text-emerald-200 hover:bg-emerald-900"
+              >
+                2. Từ trường (I = 0,20 A)
+              </button>
+              <button
+                type="button"
+                onClick={() => applyQuickMode('velocity')}
+                className="min-h-[32px] cursor-pointer rounded-lg border border-violet-500/40 bg-violet-950/60 px-2.5 py-1 text-xs font-semibold text-violet-200 hover:bg-violet-900"
+              >
+                3. Lọc vận tốc (I = 0,47 A)
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-300">
+                <AlertOctagon className="h-3.5 w-3.5" aria-hidden="true" />
+                Tạo sự cố:
+              </span>
+              {[
+                { id: 'none', label: 'Bình thường' },
+                { id: 'coil_reversed', label: 'Đảo cực Helmholtz' },
+                { id: 'plate_disconnected', label: 'Đứt cao áp U_p' },
+                { id: 'ua_low', label: 'U_A quá thấp' },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setFaultMode(item.id)}
+                  className={`min-h-[28px] cursor-pointer rounded px-2 py-0.5 text-[11px] font-medium ${
+                    faultMode === item.id
+                      ? 'bg-rose-600 text-white'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Màn huỳnh quang 2D đồng bộ trực tiếp với 3D */}
+          <FluorescentScreen2D
+            trajectory={trajectory}
+            uA_kV={effectiveUa}
+            uP_kV={uP_kV}
+            iCoil_A={iCoil_A}
+            faultMode={faultMode}
+          />
+
+          {/* Bảng điều khiển thông số */}
+          <div className="rounded-xl border border-slate-700/80 bg-slate-950/80 p-3">
+            <button
+              type="button"
+              onClick={() => setControlsOpen((o) => !o)}
+              className="flex w-full cursor-pointer items-center justify-between text-xs font-bold uppercase tracking-wide text-slate-200"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Sliders className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                Điều chỉnh thông số nguồn điện &amp; từ trường
+              </span>
+              {controlsOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </button>
+
+            {controlsOpen && (
+              <div className="mt-2.5 space-y-2.5 text-xs">
+                <div>
+                  <div className="mb-1 flex justify-between">
+                    <span className="text-slate-300">Điện áp gia tốc anốt U_A:</span>
+                    <span className="font-mono font-bold text-red-400">{formatComma(effectiveUa, 1)} kV</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={2.0}
+                    max={5.0}
+                    step={0.5}
+                    value={uA_kV}
+                    onChange={(e) => setUA_kV(Number(e.target.value))}
+                    className="w-full accent-red-500"
+                  />
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between">
+                    <span className="text-slate-300">Điện áp bản tụ phẳng U_p:</span>
+                    <span className="font-mono font-bold text-amber-300">{formatComma(uP_kV, 1)} kV</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.0}
+                    max={5.0}
+                    step={0.5}
+                    value={uP_kV}
+                    onChange={(e) => setUP_kV(Number(e.target.value))}
+                    className="w-full accent-amber-500"
+                  />
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between">
+                    <span className="text-slate-300">Dòng cuộn dây Helmholtz I:</span>
+                    <span className="font-mono font-bold text-sky-400">
+                      {formatComma(iCoil_A, 2)} A ({formatComma(bMilliTesla, 2)} mT)
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.0}
+                    max={0.8}
+                    step={0.01}
+                    value={iCoil_A}
+                    onChange={(e) => setICoil_A(Number(e.target.value))}
+                    className="w-full accent-sky-500"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Đồng hồ đo song song */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <AnalogMeterHUD
+              label="Cao áp tụ U_p"
+              unit="kV"
+              value={isPowerOn && hasPlate ? uP_kV : 0}
+              min={0}
+              max={5}
+              noiseEnabled={noiseEnabled}
+              noiseAmplitude={0.05}
+              status={hasPlate ? 'ok' : 'fault'}
+              statusNote={hasPlate ? 'Đủ áp bản tụ' : 'Mất áp U_p'}
+            />
+            <DigitalMeterHUD
+              label="Dòng cuộn Helmholtz"
+              value={isPowerOn && coilSign !== 0 ? iCoil_A : 0}
+              unit="A"
+              precision={2}
+              secondaryLabel="Cảm ứng từ B"
+              secondaryValue={isPowerOn ? Number(bMilliTesla.toFixed(2)) : 0}
+              secondaryUnit="mT"
+              noiseEnabled={noiseEnabled}
+              noiseAmplitude={0.01}
+              status={coilSign > 0 ? 'ok' : coilSign < 0 ? 'fault' : 'warn'}
+              rangeText="0,00 – 0,80 A"
+              statusNote={
+                coilSign < 0 ? 'Ngược cực từ trường!' : coilSign === 0 ? 'Chưa nối cuộn H' : 'Từ trường đều'
+              }
+            />
+          </div>
+
+          {/* 4 Tab số liệu khóa cứng & đồ thị */}
+          <div className="rounded-xl border border-slate-700/80 bg-slate-950/75 p-2.5">
+            <div className="mb-2.5 flex flex-wrap gap-1">
+              {[
+                { id: 'electric', label: 'Bảng 2 & 5 (Đ.trường)' },
+                { id: 'magnetic', label: 'Bảng 3 & 6 (Từ trường)' },
+                { id: 'velocity', label: 'Bảng 4 (Lọc vận tốc)' },
+                { id: 'practice', label: 'Ghi đo 3D' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setHudSubTab(t.id)}
+                  className={`min-h-[32px] cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                    hudSubTab === t.id
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            {hudSubTab === 'electric' && (
+              <div className="space-y-3">
+                <p className="text-xs text-slate-300">
+                  Khóa cứng Bảng 2 &amp; Bảng 5 (U_A = 4,0 kV): độ dốc hồi quy k_E ={' '}
+                  <strong className="text-emerald-300">0,0263; 0,0390; 0,0484; 0,0557</strong> cm/cm².
+                </p>
+                <ExperimentChart
+                  title="Đồ thị 1: y theo x (U_p = 2,0 kV — Bảng 2)"
+                  data={chart1ElectricData}
+                  xKey="x"
+                  yKey="y2"
+                  xLabel="x (cm)"
+                  yLabel="y (cm)"
+                  seriesName="U_p = 2,0 kV"
+                  xDomain={[0, 10]}
+                  xTicks={[0, 2, 4, 6, 8, 10]}
+                  xTickDecimals={0}
+                  yDomain={[0, 2.5]}
+                  yTicks={[0, 0.5, 1.0, 1.5, 2.0, 2.5]}
+                  yTickDecimals={1}
+                  connectPoints
+                  showTrendline={false}
+                  showLegend={false}
+                  decimalComma
+                  height={200}
+                />
+                <ExperimentChart
+                  title="Đồ thị 2: y theo x² tại U_p = 4,0 kV (k_E = 0,0484 cm/cm², R² = 0,9993)"
+                  data={chart2ElectricLinear}
+                  xKey="x2"
+                  yKey="y4"
+                  xLabel="x² (cm²)"
+                  yLabel="y (cm)"
+                  seriesName="U_p = 4,0 kV"
+                  xDomain={[0, 55]}
+                  xTicks={[0, 10, 20, 30, 40, 50]}
+                  xTickDecimals={0}
+                  yDomain={[0, 2.6]}
+                  yTicks={[0, 0.5, 1.0, 1.5, 2.0, 2.5]}
+                  yTickDecimals={1}
+                  connectPoints={false}
+                  showTrendline
+                  showLegend
+                  decimalComma
+                  height={205}
+                />
+              </div>
+            )}
+
+            {hudSubTab === 'magnetic' && (
+              <div className="space-y-3">
+                <p className="text-xs text-amber-200">
+                  Lưu ý HUS: Đồ thị 3 chỉ đối chiếu điểm đo với <strong>cung tròn y = r̄ − √(r̄² − x²)</strong>, không dùng fit đa thức. Kết quả phương pháp 1:{' '}
+                  <strong className="text-emerald-300">(e/m)₁ = (1,52 ± 0,11) × 10¹¹ C/kg</strong> (lệch −13,59%).
+                </p>
+                <ExperimentChart
+                  title="Đồ thị 3: Điểm đo y(x) tại I = 0,20 A (cung tròn r̄ = 27,57 cm)"
+                  data={chart3MagneticArc}
+                  xKey="x"
+                  yKey="yMeas"
+                  xLabel="x (cm)"
+                  yLabel="y (cm)"
+                  seriesName="Điểm đo Bảng 3"
+                  xDomain={[0, 10]}
+                  xTicks={[0, 2, 4, 6, 8, 10]}
+                  xTickDecimals={0}
+                  yDomain={[0, 2.5]}
+                  yTicks={[0, 0.5, 1.0, 1.5, 2.0, 2.5]}
+                  yTickDecimals={1}
+                  connectPoints
+                  showTrendline={false}
+                  showLegend={false}
+                  decimalComma
+                  height={200}
+                />
+                <ExperimentChart
+                  title="Đồ thị 4: 1/r̄² theo I² (k_r = 350,37 m⁻²/A², R² = 0,9890)"
+                  data={chart4MagneticReg}
+                  xKey="I2"
+                  yKey="inv_r2"
+                  xLabel="I² (A²)"
+                  yLabel="1/r̄² (m⁻²)"
+                  seriesName="Điểm đo Bảng 6"
+                  xDomain={[0, 0.07]}
+                  xTicks={[0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07]}
+                  xAllowDecimals
+                  xTickDecimals={2}
+                  yDomain={[0, 25]}
+                  yTicks={[0, 5, 10, 15, 20, 25]}
+                  yTickDecimals={0}
+                  connectPoints={false}
+                  showTrendline
+                  showLegend
+                  decimalComma
+                  height={210}
+                />
+              </div>
+            )}
+
+            {hudSubTab === 'velocity' && (
+              <div className="space-y-3">
+                <p className="text-xs text-slate-300">
+                  Bảng 4 (U_p = 4,0 kV): Ī = <strong>0,620; 0,470; 0,400 A</strong> ⇒ k_v = 0,5766 kV⁻¹/A², (e/m)₂ ={' '}
+                  <strong className="text-amber-300">4,65 × 10¹⁰ C/kg</strong> (−73,56% với E_lt; đạt 9,38 × 10¹⁰ C/kg nếu dùng E_đo = 77 467 V/m).
+                </p>
+                <ExperimentChart
+                  title="Đồ thị 5: 1/U_A theo Ī² (k_v = 0,5766 kV⁻¹/A², R² = 0,9869)"
+                  data={chart5VelocityReg}
+                  xKey="I2_avg"
+                  yKey="inv_UA"
+                  xLabel="Ī² (A²)"
+                  yLabel="1/U_A (kV⁻¹)"
+                  seriesName="Điểm đo Bảng 4"
+                  xDomain={[0, 0.45]}
+                  xTicks={[0, 0.1, 0.2, 0.3, 0.4]}
+                  xAllowDecimals
+                  xTickDecimals={1}
+                  yDomain={[0, 0.4]}
+                  yTicks={[0, 0.1, 0.2, 0.3, 0.4]}
+                  yTickDecimals={2}
+                  connectPoints={false}
+                  showTrendline
+                  showLegend
+                  decimalComma
+                  height={220}
+                />
+              </div>
+            )}
+
+            {hudSubTab === 'practice' && (
+              <DataTable
+                title="Bảng ghi số liệu thực hành trên mô phỏng 3D"
+                columns={[
+                  { key: 'mode', label: 'Chế độ' },
+                  { key: 'ua', label: 'U_A (kV)' },
+                  { key: 'up', label: 'U_p (kV)' },
+                  { key: 'iCoil', label: 'I (A)' },
+                  { key: 'y6', label: 'y(6 cm)' },
+                  { key: 'note', label: 'Ghi chú' },
+                ]}
+                rows={practiceRows}
+                summaryText={`Đã ghi ${practiceRows.length} lần đo trực tiếp từ ống Thomson 3D.`}
+                recordButtonLabel="Ghi trạng thái hiện tại"
+                onRecordRow={handleRecordPractice}
+                onDeleteRow={(id) => setPracticeRows((prev) => prev.filter((r) => r.id !== id))}
+                onClearRows={() => setPracticeRows([])}
+              />
+            )}
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,476 @@
+{
+  "meta": {
+    "id": "lab_02",
+    "number": 2,
+    "title": "Hiện tượng cảm ứng điện từ",
+    "course": "Thực hành Vật lý đại cương 2 (ĐHKHTN - HUS)",
+    "summary": "Khảo sát suất điện động cảm ứng U trong cuộn cảm N1 đặt trong lòng Solenoid N2 mang dòng tam giác biến thiên I(t), kiểm chứng quan hệ tuyến tính theo tiết diện A, số vòng N1 và dI/dt bằng hệ Sensor-CASSY 2 + Power-CASSY + µV box.",
+    "reportFormat": "Times New Roman, cỡ chữ 16 pt, dấu phẩy thập phân",
+    "cameraPresets": [
+      {
+        "id": "front_oblique",
+        "label": "Phía trước hơi chếch",
+        "position": [-0.35, 1.85, 3.55],
+        "target": [0.15, 0.42, -0.05]
+      },
+      {
+        "id": "cassy_units",
+        "label": "Cận cảnh CASSY & µV box",
+        "position": [0.35, 1.35, 1.85],
+        "target": [0.25, 0.25, 0.05]
+      },
+      {
+        "id": "solenoid_coil",
+        "label": "Solenoid & Cuộn N1",
+        "position": [2.15, 1.15, 1.85],
+        "target": [1.85, 0.45, 0.0]
+      },
+      {
+        "id": "pc_screen",
+        "label": "Màn hình CASSY Lab 2",
+        "position": [-1.75, 1.15, 1.65],
+        "target": [-1.85, 0.62, -0.35]
+      },
+      {
+        "id": "overview",
+        "label": "Toàn cảnh bàn",
+        "position": [0.1, 3.25, 4.95],
+        "target": [0.05, 0.4, -0.15]
+      }
+    ]
+  },
+  "apparatus": {
+    "devices": [
+      {
+        "id": "pc_cassy",
+        "name": "Máy tính & Phần mềm CASSY Lab 2",
+        "kind": "computer",
+        "position": [-1.95, 0.45, -0.45],
+        "size": [1.45, 0.9, 0.95],
+        "avoidZone": {
+          "min": [-2.75, 0, -1.05],
+          "max": [-1.1, 1.05, 0.35]
+        },
+        "controls": [
+          { "id": "measuring", "type": "toggle", "label": "Ghi dữ liệu CASSY Lab 2 (F9)", "default": true }
+        ]
+      },
+      {
+        "id": "sensor_cassy",
+        "name": "Bộ giao diện đo Sensor-CASSY 2 & hộp µV box",
+        "kind": "sensor_interface",
+        "position": [-0.15, 0.14, 0.05],
+        "size": [0.68, 0.28, 0.92],
+        "avoidZone": {
+          "min": [-0.55, 0, -0.45],
+          "max": [0.24, 0.35, 0.52]
+        },
+        "controls": [
+          { "id": "uvBoxZeroed", "type": "toggle", "label": "Chuẩn hóa điểm 0 hộp µV box", "default": true }
+        ]
+      },
+      {
+        "id": "power_cassy",
+        "name": "Bộ cấp nguồn Power-CASSY",
+        "kind": "power_supply",
+        "position": [0.58, 0.14, 0.05],
+        "size": [0.68, 0.28, 0.92],
+        "avoidZone": {
+          "min": [0.24, 0, -0.45],
+          "max": [0.96, 0.35, 0.52]
+        },
+        "controls": [
+          { "id": "power220V", "type": "toggle", "label": "Nguồn điện lưới 220 V", "default": true },
+          { "id": "iMaxA", "type": "slider", "label": "Biên độ dòng I_max", "min": 0.1, "max": 1.0, "step": 0.1, "unit": "A", "default": 0.5 },
+          { "id": "periodS", "type": "slider", "label": "Chu kỳ dòng tam giác T", "min": 1.0, "max": 4.0, "step": 0.5, "unit": "s", "default": 2.0 }
+        ]
+      },
+      {
+        "id": "solenoid_unit",
+        "name": "Cuộn Solenoid lõi không khí (L = 0,41 m, N2 = 120 vòng, d = 120 mm)",
+        "kind": "solenoid",
+        "position": [2.05, 0.44, -0.08],
+        "size": [1.35, 0.48, 0.48],
+        "avoidZone": {
+          "min": [1.32, 0, -0.36],
+          "max": [2.78, 0.72, 0.24]
+        },
+        "controls": []
+      },
+      {
+        "id": "pickup_coil",
+        "name": "Bộ 03 cuộn dây cảm ứng N1 (50×50, 30×50, 20×50 mm²)",
+        "kind": "pickup_coil",
+        "position": [2.05, 0.44, -0.08],
+        "size": [0.28, 0.18, 0.18],
+        "controls": [
+          { "id": "areaM2", "type": "select", "label": "Tiết diện cuộn N1", "options": [0.0025, 0.0015, 0.0010], "default": 0.0025 },
+          { "id": "n1Turns", "type": "select", "label": "Số vòng N1", "options": [300, 200, 100], "default": 300 },
+          { "id": "coilOffsetCm", "type": "slider", "label": "Độ lệch tâm dọc Solenoid", "min": -18, "max": 18, "step": 1, "unit": "cm", "default": 0 },
+          { "id": "coilTiltDeg", "type": "slider", "label": "Góc nghiêng so với trục Solenoid", "min": 0, "max": 90, "step": 5, "unit": "độ", "default": 0 }
+        ]
+      }
+    ],
+    "terminals": [
+      {
+        "terminalId": "pwr_i_pos",
+        "deviceId": "power_cassy",
+        "label": "Power I+",
+        "polarity": "+",
+        "color": "#dc2626",
+        "position": [0.46, 0.26, 0.3],
+        "accepts": ["sol_in_a"]
+      },
+      {
+        "terminalId": "pwr_i_com",
+        "deviceId": "power_cassy",
+        "label": "Power COM",
+        "polarity": "-",
+        "color": "#2563eb",
+        "position": [0.68, 0.26, 0.3],
+        "accepts": ["sol_in_b"]
+      },
+      {
+        "terminalId": "sol_in_a",
+        "deviceId": "solenoid_unit",
+        "label": "Solenoid A",
+        "polarity": "+",
+        "color": "#dc2626",
+        "position": [1.46, 0.56, 0.14],
+        "accepts": ["pwr_i_pos"]
+      },
+      {
+        "terminalId": "sol_in_b",
+        "deviceId": "solenoid_unit",
+        "label": "Solenoid B",
+        "polarity": "-",
+        "color": "#2563eb",
+        "position": [2.62, 0.44, 0.16],
+        "accepts": ["pwr_i_com"]
+      },
+      {
+        "terminalId": "uv_in_pos",
+        "deviceId": "sensor_cassy",
+        "label": "µV box +",
+        "polarity": "+",
+        "color": "#dc2626",
+        "position": [-0.22, 0.3, 0.18],
+        "accepts": ["coil_out_a"]
+      },
+      {
+        "terminalId": "uv_in_neg",
+        "deviceId": "sensor_cassy",
+        "label": "µV box −",
+        "polarity": "-",
+        "color": "#2563eb",
+        "position": [-0.04, 0.3, 0.18],
+        "accepts": ["coil_out_b"]
+      },
+      {
+        "terminalId": "coil_out_a",
+        "deviceId": "pickup_coil",
+        "label": "Cuộn N1 (A)",
+        "polarity": "+",
+        "color": "#dc2626",
+        "position": [2.62, 0.39, 0.14],
+        "accepts": ["uv_in_pos"]
+      },
+      {
+        "terminalId": "coil_out_b",
+        "deviceId": "pickup_coil",
+        "label": "Cuộn N1 (B)",
+        "polarity": "-",
+        "color": "#2563eb",
+        "position": [2.62, 0.34, 0.16],
+        "accepts": ["uv_in_neg"]
+      }
+    ]
+  },
+  "wiring": {
+    "standardConnections": [
+      {
+        "id": "w_pwr_sol_a",
+        "from": "pwr_i_pos",
+        "to": "sol_in_a",
+        "color": "#dc2626",
+        "role": "Cấp dòng tam giác I(t) nhánh + vào cuộn Solenoid N2"
+      },
+      {
+        "id": "w_pwr_sol_b",
+        "from": "pwr_i_com",
+        "to": "sol_in_b",
+        "color": "#2563eb",
+        "role": "Hồi tiếp dòng Solenoid về chốt COM của Power-CASSY"
+      },
+      {
+        "id": "w_coil_uv_a",
+        "from": "coil_out_a",
+        "to": "uv_in_pos",
+        "color": "#dc2626",
+        "role": "Đo suất điện động cảm ứng cuộn N1 vào cực + hộp µV box"
+      },
+      {
+        "id": "w_coil_uv_b",
+        "from": "coil_out_b",
+        "to": "uv_in_neg",
+        "color": "#2563eb",
+        "role": "Đo suất điện động cảm ứng cuộn N1 vào cực − hộp µV box"
+      }
+    ],
+    "validationRules": {
+      "requireClosedLoop": true,
+      "detectReversedPolarity": true,
+      "checkZeroOffset": true
+    },
+    "faultCases": [
+      {
+        "id": "uv_zero_offset",
+        "label": "Quên chuẩn hóa điểm 0 hộp µV box",
+        "description": "Đường xung vuông U(t) bị dịch nền DC lên +0,035 mV, nếu không dùng Draw Mean hai nửa chu kỳ sẽ đọc sai biên độ.",
+        "effect": { "signalMultiplier": 1.0, "noiseMultiplier": 1.5, "dcOffsetMv": 0.035 }
+      },
+      {
+        "id": "coil_near_edge",
+        "label": "Đặt cuộn N1 lệch ra gần miệng Solenoid",
+        "description": "Từ trường tản mạn ở hai đầu ống Solenoid dài hữu hạn làm mật độ từ thông sụt mạnh (~42%).",
+        "effect": { "signalMultiplier": 0.58, "noiseMultiplier": 1.4, "offsetCmOverride": 15 }
+      },
+      {
+        "id": "coil_tilted_45",
+        "label": "Cuộn cảm ứng N1 bị xoay nghiêng 45°",
+        "description": "Thành phần từ thông gửi qua vòng dây giảm theo cos(45°) ≈ 0,707.",
+        "effect": { "signalMultiplier": 0.707, "noiseMultiplier": 1.2, "tiltDegOverride": 45 }
+      },
+      {
+        "id": "loose_contact_uv",
+        "label": "Tiếp xúc kém ở chốt cắm hộp µV box",
+        "description": "Tín hiệu microvolt bị suy giảm và nhiễu nhảy loạn trên đường U_B1(t).",
+        "effect": { "signalMultiplier": 0.45, "noiseMultiplier": 4.2, "dcOffsetMv": 0.0 }
+      },
+      {
+        "id": "reversed_pickup_polarity",
+        "label": "Đảo ngược hai đầu dây cuộn N1 vào µV box",
+        "description": "Xung vuông U(t) đảo pha 180° (dương khi I tăng, âm khi I giảm) nhưng độ lớn biên độ không đổi.",
+        "effect": { "signalMultiplier": -1.0, "noiseMultiplier": 1.0, "dcOffsetMv": 0.0 }
+      }
+    ]
+  },
+  "physicsModel": {
+    "constants": {
+      "mu0": 1.2566370614e-6,
+      "solenoidLengthM": 0.41,
+      "solenoidTurnsN2": 120,
+      "solenoidDiameterM": 0.12,
+      "finiteSolenoidCenterFactor": 0.95974,
+      "labCalibrationFactor": 0.945
+    },
+    "variables": [
+      { "id": "areaM2", "label": "Tiết diện A", "unit": "m²", "options": [0.0025, 0.0015, 0.0010] },
+      { "id": "n1Turns", "label": "Số vòng N1", "unit": "vòng", "options": [300, 200, 100] },
+      { "id": "iMaxA", "label": "Dòng cực đại I_max", "unit": "A", "min": 0.1, "max": 1.0, "step": 0.1 },
+      { "id": "periodS", "label": "Chu kỳ T", "unit": "s", "min": 1.0, "max": 4.0, "step": 0.5 }
+    ],
+    "formulas": {
+      "dIdt": "4 * iMaxA / periodS",
+      "bMaxT": "mu0 * (solenoidTurnsN2 / solenoidLengthM) * iMaxA",
+      "uAmpMv": "1000 * mu0 * (solenoidTurnsN2 / solenoidLengthM) * areaM2 * n1Turns * dIdt * finiteFactor * cos(tiltRad)"
+    },
+    "noiseProfile": {
+      "readingStdDevMv": 0.0025,
+      "dIdtJitter": 0.012
+    },
+    "faultModifiers": {
+      "edgeDropFactor": "L / (2 * sqrt((L/2 - x)^2 + R^2)) + L / (2 * sqrt((L/2 + x)^2 + R^2))"
+    }
+  },
+  "dataProcessing": {
+    "tableColumns": [
+      { "key": "param", "label": "Tham số thay đổi", "unit": "", "raw": true },
+      { "key": "u1", "label": "U Lần 1", "unit": "mV", "raw": true },
+      { "key": "u2", "label": "U Lần 2", "unit": "mV", "raw": true },
+      { "key": "u3", "label": "U Lần 3", "unit": "mV", "raw": true },
+      { "key": "uMean", "label": "U_tb", "unit": "mV", "raw": false },
+      { "key": "uStd", "label": "s_U", "unit": "mV", "raw": false }
+    ],
+    "lockedRawDatasets": {
+      "table2Area": [
+        { "A_m2": 0.0025, "u1": 0.2525, "u2": 0.2500, "u3": 0.2455, "uMean": 0.2493, "uStd": 0.0035, "iMaxA": 0.5, "periodS": 2.0 },
+        { "A_m2": 0.0015, "u1": 0.1480, "u2": 0.1470, "u3": 0.1450, "uMean": 0.1467, "uStd": 0.0015, "iMaxA": 0.5, "periodS": 2.0 },
+        { "A_m2": 0.0010, "u1": 0.1000, "u2": 0.0985, "u3": 0.0995, "uMean": 0.0993, "uStd": 0.0008, "iMaxA": 0.5, "periodS": 2.0 }
+      ],
+      "table3Turns": [
+        { "N1": 300, "u1": 0.2505, "u2": 0.2485, "u3": 0.2450, "uMean": 0.2480, "uStd": 0.0028 },
+        { "N1": 200, "u1": 0.1665, "u2": 0.1650, "u3": 0.1630, "uMean": 0.1648, "uStd": 0.0018 },
+        { "N1": 100, "u1": 0.0840, "u2": 0.0840, "u2ExcelNote": 0.08395, "u3": 0.0833, "uMean": 0.0838, "uStd": 0.0004 }
+      ],
+      "table4dIdt": [
+        { "iMaxA": 0.1, "dIdt": 0.1960, "U_mV": 0.0490 },
+        { "iMaxA": 0.2, "dIdt": 0.3950, "U_mV": 0.0988 },
+        { "iMaxA": 0.3, "dIdt": 0.5860, "U_mV": 0.1505 },
+        { "iMaxA": 0.4, "dIdt": 0.7710, "U_mV": 0.1995 },
+        { "iMaxA": 0.5, "dIdt": 0.9990, "U_mV": 0.2480 },
+        { "iMaxA": 0.6, "dIdt": 1.1840, "U_mV": 0.3040 },
+        { "iMaxA": 0.7, "dIdt": 1.3720, "U_mV": 0.3500 },
+        { "iMaxA": 0.8, "dIdt": 1.5910, "U_mV": 0.4070 },
+        { "iMaxA": 0.9, "dIdt": 1.8390, "U_mV": 0.4480 },
+        { "iMaxA": 1.0, "dIdt": 1.9910, "U_mV": 0.5051 }
+      ]
+    },
+    "derivedFormulas": [
+      "|dI/dt| = 4 * I_max / T",
+      "a_lt1 = 1000 * mu0 * (N2 / L) * N1 * |dI/dt|",
+      "a_lt2 = 1000 * mu0 * (N2 / L) * A * |dI/dt|",
+      "a_lt3 = 1000 * mu0 * (N2 / L) * A * N1",
+      "k_finite = L / sqrt(L^2 + d^2) = 0.9597"
+    ],
+    "uncertaintyRules": {
+      "significantDigits": 2,
+      "keepRawMeasurementsLocked": true,
+      "studentT95_df8": 2.306,
+      "decimalSeparator": ","
+    },
+    "referenceResults": {
+      "slope1Area": {
+        "slopeExp": 100.381,
+        "slopeStd": 1.979,
+        "intercept": -0.0022,
+        "rSquared": 0.9996,
+        "slopeTheoryStandard": 110.34,
+        "slopeTheoryMeasuredDIdt": 110.23,
+        "deviationPctStandard": 9.02,
+        "deviationPctMeasured": 8.93
+      },
+      "slope2Turns": {
+        "slopeExp": 0.0008212,
+        "slopeStd": 0.0000061,
+        "intercept": 0.0013,
+        "rSquared": 0.99995,
+        "slopeTheoryStandard": 0.0009195,
+        "slopeTheoryMeasuredDIdt": 0.0009186,
+        "deviationPctStandard": 10.69,
+        "deviationPctMeasured": 10.60
+      },
+      "slope3dIdt": {
+        "slopeExp": 0.2503,
+        "slopeStd": 0.0037,
+        "slopeDelta95": 0.0086,
+        "intercept": 0.0025,
+        "rSquared": 0.9982,
+        "slopeTheory": 0.2758,
+        "slopeTheoryFiniteCorrected": 0.2647,
+        "deviationPct": 9.25,
+        "deviationPctFinite": 5.45
+      }
+    },
+    "chartConfig": {
+      "type": "scatter_with_regression",
+      "xKey": "dIdt",
+      "yKey": "U_mV",
+      "xLabel": "Tốc độ biến thiên dI/dt (A/s)",
+      "yLabel": "Biên độ U (mV)",
+      "connectScatterPoints": false,
+      "showTrendline": true,
+      "showLegend": true
+    }
+  },
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "bao_cao",
+        "label": "Báo cáo hoàn chỉnh Bài 2 (TNR 16 pt + 3 đồ thị SVG)",
+        "fileName": "lab_02_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_02_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "audit",
+        "label": "Hồ sơ 8 hạng mục & Bộ ôn vấn đáp Bài 2",
+        "fileName": "lab_02_audit_va_vandap.pdf",
+        "href": "/exports/lab_02_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Khảo sát hiện tượng cảm ứng điện từ trong cuộn dây đặt trong từ trường biến thiên; kiểm chứng định lượng sự phụ thuộc tuyến tính của suất điện động cảm ứng U theo tiết diện A, số vòng N1 và tốc độ biến thiên dòng điện dI/dt qua cuộn Solenoid.",
+      "theory": "Từ thông qua N1 vòng dây: Φ = N1·B·A. Theo định luật Faraday: U = -dΦ/dt = -N1·A·(dB/dt). Với cuộn Solenoid lõi không khí dài L = 0,41 m, N2 = 120 vòng, B = μ0·(N2/L)·I nên U = -μ0·(N2/L)·A·N1·(dI/dt). Với dòng tam giác biên độ I_max và chu kỳ T, tốc độ biến thiên có độ lớn |dI/dt| = 4·I_max/T.",
+      "setupSteps": [
+        "1. Đặt cuộn Solenoid lên giá đỡ mica trong suốt; mắc 2 dây từ ngõ ra dòng của Power-CASSY nối tiếp vào 2 đầu cuộn Solenoid N2.",
+        "2. Cắm hộp µV box (524040) vào cổng INPUT B của Sensor-CASSY 2.",
+        "3. Đặt cuộn cảm ứng N1 cần đo đồng trục tại tâm lòng Solenoid; nối 2 đầu cuộn N1 vào hộp µV box (đo áp mạch hở kiểu Vôn kế mắc song song).",
+        "4. Mở CASSY Lab 2, nạp bài Induce.labx, kiểm tra Input B1 (µV box) và Current I2.",
+        "5. Chuẩn hóa điểm 0 hộp µV box trước khi bấm F9 thu thập số liệu."
+      ],
+      "measurementSteps": [
+        "1. Bảng 2 (theo A): giữ N1 = 300 vòng, I_max = 0,5000 A, T = 2,0000 s. Đo lặp 3 lần cho 3 cuộn A = 0,0025; 0,0015; 0,0010 m² bằng Draw Mean trên hai nửa chu kỳ âm/dương.",
+        "2. Bảng 3 (theo N1): giữ A = 0,0025 m², I_max = 0,5000 A, T = 2,0000 s. Đổi chốt cắm trên cuộn để đo lần lượt N1 = 300; 200; 100 vòng.",
+        "3. Bảng 4 (theo dI/dt): giữ A = 0,0025 m², N1 = 300 vòng. Tăng I_max từ 0,1 A đến 1,0 A (bước 0,1 A), dùng Best-fit Straight Line đọc dI/dt và Draw Mean đọc U."
+      ],
+      "practicalNotes": [
+        "Bắt buộc chuẩn hóa điểm 0 hộp µV box và dùng Draw Mean qua cả hai nửa chu kỳ dương/âm để triệt tiêu độ lệch nền DC.",
+        "Giữ cuộn N1 nằm đúng tâm ống Solenoid và vuông góc trục từ trường; kéo ra gần miệng ống hoặc đặt nghiêng sẽ làm U sụt mạnh.",
+        "Tín hiệu cỡ 0,05–0,50 mV rất nhạy với tiếp xúc lỏng ở chốt 4 mm.",
+        "Chú ý sách HUS trang 95 in nhầm tiêu đề Bảng 4 là U (V) thay vì U (mV), và trang 96 ghi nhầm 'tiết diện N1'."
+      ],
+      "tableRecordingGuide": "Khóa cứng 100% số đo gốc từ Bài 2_THVL2.pdf. Riêng hàng N1 = 100 vòng lần 2 giữ 0,0840 mV theo PDF chính thức (chú thích Excel ghi 0,08395 mV). Chuẩn hóa cột N1 Bảng 3 thành 300; 200; 100 vòng thay cho ký hiệu tắt 3; 2; 1.",
+      "dataProcessingGuide": "Dùng chuẩn lý thuyết dI/dt = 4·I_max/T = 1,0000 A/s (mở ngoặc đối chiếu 0,9990 A/s). Hồi quy tuyến tính 3 đồ thị cho a_tn1 = (100,4 ± 2,0) mV/m² (lệch 9,02%); a_tn2 = (0,000821 ± 0,000006) mV/vòng (lệch 10,69%); a_tn3 = (0,250 ± 0,004) mV/(A/s) [1σ] / ±0,009 [95%] (lệch 9,25%). Giải thích hụt 9–11% bằng hiệu ứng Solenoid dài hữu hạn (k = 0,9597).",
+      "reportAuditNotes": "Đã sửa lỗi đơn vị Bảng 3 & Bảng 5 (hết lỗi sai số 0,00%), sửa thuật ngữ 'cảm ứng điện từ', 'cỡ microVolt', '3 đồ thị', xóa mã LaTeX thô, chứng minh 4·I_max/T và vẽ lại 3 đồ thị SVG chuẩn Times New Roman 16 pt."
+    },
+    "revisedReport": "Báo cáo hoàn chỉnh Bài 2 (Times New Roman 16 pt, dấu phẩy thập phân, 3 đồ thị vector chuẩn) đã được chốt tại specs/lab_02_bao_cao_hoan_chinh.md và specs/lab_02_bao_cao_hoan_chinh.html.",
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Sơ đồ & Cấu tạo",
+        "question": "Vẽ sơ đồ mạch thí nghiệm Bài 2 và cho biết Power-CASSY (nguồn dòng) và hộp µV box (đo áp) được mắc kiểu gì với các cuộn dây?",
+        "answer": "Power-CASSY nối tiếp với cuộn Solenoid N2 để cấp và đo dòng tam giác I2(t) (Ampe kế mắc nối tiếp trong mạch cấp dòng). Hai đầu cuộn cảm ứng N1 đặt giữa lòng Solenoid nối vào hộp µV box (INPUT B của Sensor-CASSY 2) để đo suất điện động mạch hở (Vôn kế mắc song song).",
+        "followUp": "Vì sao không cắm thẳng cuộn N1 vào Sensor-CASSY 2 mà phải qua hộp µV box?",
+        "trapNote": "Điện áp cảm ứng chỉ khoảng 0,05–0,50 mV, nhỏ hơn nhiều so với thang V thường nên cần hộp µV box khuếch đại và khử nhiễu."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Điều kiện vật lý",
+        "question": "Nêu điều kiện xuất hiện suất điện động cảm ứng trong cuộn N1 và ý nghĩa dấu trừ trong định luật Faraday U = -N1·A·dB/dt.",
+        "answer": "Từ thông Φ = N1·B·A·cosθ qua cuộn dây phải biến thiên theo thời gian (ở đây A, θ = 0° giữ cố định còn B(t) biến thiên theo dòng I(t)). Dấu trừ thể hiện định luật Lenz: suất điện động cảm ứng luôn có xu hướng chống lại nguyên nhân làm biến thiên từ thông.",
+        "followUp": "Nếu cấp dòng một chiều không đổi I = 1 A qua Solenoid thì số chỉ trên µV box bằng bao nhiêu?",
+        "trapNote": "Khi dòng không đổi thì dI/dt = 0 nên dB/dt = 0, kết quả U = 0 dù từ trường B đang lớn."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Giải thích đồ thị & tín hiệu",
+        "question": "Tại sao khi I(t) có dạng tam giác thì U(t) lại có dạng xung vuông? Vì sao trên màn hình CASSY Lab 2 các cạnh xung vuông hơi bị méo vát và trễ nhẹ so với đỉnh tam giác?",
+        "answer": "Dòng tam giác biến thiên bậc nhất theo thời gian nên đạo hàm dI/dt bằng hằng số dương khi dòng tăng và hằng số âm khi dòng giảm, khiến U tỉ lệ với -dI/dt nhảy bậc thành xung vuông đối xứng. Thực tế sườn xung vuông hơi vát và trễ nhẹ do độ tự cảm của cuộn dây (chống lại biến thiên đột ngột) và mạch lọc thông thấp của hộp µV box.",
+        "followUp": "Với I_max = 0,5000 A và chu kỳ T = 2,0000 s, tính nhanh độ lớn dI/dt như thế nào?",
+        "trapNote": "Rất dễ chia nhầm cho T ra 0,25 hoặc 0,50 A/s; thực chất trong nửa chu kỳ T/2 dòng biến thiên một lượng 2·I_max nên |dI/dt| = 4·I_max/T = 1,0000 A/s."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biến thể thao tác (\"Nếu làm khác đi được không?\")",
+        "question": "Nếu giữ I_max = 0,5 A nhưng giảm chu kỳ dòng tam giác T từ 2,0 s xuống còn 1,0 s, hoặc xoay cuộn N1 nghiêng 60° so với trục Solenoid thì biên độ U thay đổi ra sao?",
+        "answer": "Khi giảm T đi một nửa, dI/dt = 4·I_max/T tăng gấp đôi nên chu kỳ xung vuông giảm một nửa và biên độ U tăng gấp đôi. Khi xoay cuộn N1 nghiêng góc 60°, từ thông giảm theo cos(60°) = 0,5 nên biên độ U giảm một nửa.",
+        "followUp": "Nếu kéo cuộn N1 từ giữa ống Solenoid ra sát miệng ống thì suất điện động U tăng hay giảm?",
+        "trapNote": "Tại miệng ống Solenoid hữu hạn, đường sức từ tản ra ngoài làm B giảm còn gần một nửa so với tâm ống nên U giảm mạnh."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biến thể cách đo & xử lý nền",
+        "question": "Nếu không bấm chuẩn hóa 0 cho hộp µV box mà chỉ đọc giá trị cực đại phía dương trên đồ thị U(t) thì có ảnh hưởng gì không?",
+        "answer": "Có. Hộp µV box rất dễ bị trôi điểm 0 (offset DC), làm cả đường xung vuông dịch lên hoặc xuống. Phải chuẩn hóa điểm 0 và dùng lệnh Draw Mean kéo từ nửa chu kỳ dương sang nửa chu kỳ âm để triệt tiêu độ lệch nền.",
+        "followUp": "Nếu đảo ngược hai dây nối từ cuộn N1 vào hộp µV box thì đồ thị xung vuông thay đổi thế nào?",
+        "trapNote": "Đồ thị U(t) chỉ lật ngược pha 180° (dương khi I tăng, âm khi I giảm), độ lớn biên độ vẫn giữ nguyên."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Bẫy số liệu & đơn vị",
+        "question": "Trong Bảng 3, nếu nhập cột số vòng N1 là 3; 2; 1 thay vì 300; 200; 100 thì sẽ dẫn tới sai sót gì khi tính toán và so sánh với lý thuyết?",
+        "answer": "Nếu nhập 3; 2; 1 thì hệ số góc 0,0821 thu được mang đơn vị mV/(100 vòng) chứ không phải mV/vòng. Nếu đem so trực tiếp hoặc ghi nhầm vào Bảng 5 sẽ lệch đơn vị 100 lần và làm sai kết quả đối chiếu (như lỗi ghi 0,00% ở bản nháp cũ). Khi quy chuẩn về 300; 200; 100 vòng, a_tn2 = 0,0008212 mV/vòng so với a_lt2 = 0,0009195 mV/vòng (lệch 10,69%).",
+        "followUp": "Tại sao sách hướng dẫn trang 95 ghi cột Bảng 4 là U (V) nhưng ta phải ghi đơn vị mV?",
+        "trapNote": "Đó là lỗi in ấn của sách; thực tế đo từ µV box có giá trị 0,049–0,505 mV, nếu viết V sẽ sai hệ số 1000 lần."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Sai số & Sự cố thực tế",
+        "question": "Tại sao cả 3 hệ số góc thực nghiệm đều nhỏ hơn lý thuyết khoảng 9–11%?",
+        "answer": "Nguyên nhân chính là Solenoid có chiều dài hữu hạn (L = 0,41 m, d = 0,12 m) chứ không dài vô hạn như công thức (2): ngay tại tâm ống, hệ số hình học L/√(L²+d²) = 0,9597 đã làm B giảm sẵn 4,03%, và ở hai đầu cuộn N1 dài 50 mm từ trường còn hụt thêm; cộng thêm sai lệch đồng trục/vuông góc nhỏ, sụt áp tiếp xúc chốt cắm 4 mm và thao tác kéo chuột chọn đoạn thẳng trên CASSY Lab 2.",
+        "followUp": "Khi nối dây xong mà đồ thị U(t) trên CASSY Lab 2 nhảy nhiễu loạn hoặc mất hẳn xung vuông, cần kiểm tra ngay những điểm nào?",
+        "trapNote": "Kiểm tra: (1) công tắc nguồn Power-CASSY và dòng I2 đã bật chưa; (2) 2 dây Solenoid và 2 dây vào hộp µV box có cắm chặt đúng cổng INPUT B chưa; (3) hộp µV box đã khai báo đúng trong Settings của CASSY Lab 2 chưa."
+      }
+    ]
+  }
+}

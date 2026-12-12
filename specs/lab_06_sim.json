@@ -1,0 +1,270 @@
+{
+  "labId": "lab_06",
+  "labNumber": 6,
+  "title": "Dao động ký điện tử và một số ứng dụng",
+  "shortTitle": "Bài 6: Dao động ký điện tử",
+  "course": "Thực hành Vật lý Đại cương 2 (HUS)",
+  "apparatus": {
+    "system": "Dao động ký tương tự CRT 2 kênh (CH1/CH2, X–Y, PROBE ADJ 1 kHz, ngõ Z) + Máy phát âm tần & Máy đếm tần số số + Bảng lưới trắng STE (R = 10 kΩ, C = 4 µF)",
+    "parameters": {
+      "probeAdjFreq_Hz": 1000,
+      "probeAdjPeriod_ms": 1.0,
+      "alpha_x": 0.9259,
+      "R_ohm": 10000,
+      "C_uF": 4,
+      "U0_mean_V": 0.758,
+      "U0_std_V": 0.003,
+      "f_CAL_direct_Hz": 75.95,
+      "f_CAL_corrected_Hz": 82.03,
+      "f_VAR_mean_Hz": 86.46,
+      "f_lissajous_mean_Hz": 74.15,
+      "f_lissajous_std_Hz": 1.92,
+      "f_z_mean_Hz": 74.49,
+      "f_z_std_Hz": 0.41,
+      "f_z_slope_Hz": 73.883,
+      "f_z_intercept_Hz": 1.5,
+      "f_z_r2": 0.99989,
+      "counterPhoto_Hz": 75.26
+    },
+    "components": [
+      {
+        "id": "crt_scope",
+        "name": "Dao động ký tương tự CRT 2 kênh (HM/HAMEG)",
+        "role": "Hiển thị dạng sóng Y–t, tổng hợp dao động vuông góc X–Y (Lissajous) và điều biến độ sáng ngõ Z (EXT BLANKING)"
+      },
+      {
+        "id": "freq_counter",
+        "name": "Máy đếm tần số hiện số LED xanh",
+        "role": "Đo chính xác tần số phát ra của máy phát chuẩn (hiển thị 75,260 Hz trong ảnh thực tế)"
+      },
+      {
+        "id": "signal_gen",
+        "name": "Máy phát âm tần (Function Generator)",
+        "role": "Phát sóng sin/xung điều chỉnh tần số liên tục cho phép đo Lissajous và cấp xung ngõ Z"
+      },
+      {
+        "id": "ste_board",
+        "name": "Bảng lưới trắng STE (Mạch lệch pha RC: R = 10 kΩ, C = 4 µF)",
+        "role": "Tạo hai điện áp u_R và u_C lệch pha 90° đưa vào CH1 và CH2 để tạo đường tròn sáng trên chế độ X–Y"
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "id": "probe_adj",
+      "code": "SĐ1",
+      "name": "Hiệu chỉnh PROBE ADJ (Bảng 2)",
+      "summary": "Đưa xung vuông chuẩn 1 kHz (T = 1 ms) vào CH1 ở thang 0,1 và 0,2 ms/vạch để xác định hệ số hiệu chỉnh α_x = 0,9259.",
+      "wiringGuide": [
+        "Cắm dây đồng trục BNC từ CH1 vào đầu ra chuẩn PROBE ADJ (1 kHz) ngay trên mặt dao động ký",
+        "Đặt chế độ quét Y–t, khóa núm VAR về vị trí CAL",
+        "Đọc số vạch n_x = 10,8 (thang 0,1 ms/vạch) và n_x = 5,4 (thang 0,2 ms/vạch)"
+      ]
+    },
+    {
+      "id": "yt_sweep",
+      "code": "SĐ2",
+      "name": "Quét thời gian Y–t (Bảng 3)",
+      "summary": "Đo trực tiếp biên độ U_0 = 0,758 V, chu kỳ T và tần số f ở chế độ VAR (86,46 Hz) và CAL (75,95 Hz).",
+      "wiringGuide": [
+        "Nối nguồn xoay chiều cần đo vào CH1 (chế độ AC coupling)",
+        "Chỉnh VOLTS/DIV đọc biên độ đỉnh U_0 ≈ 0,758 V",
+        "Đo chu kỳ T ở chế độ VAR (0,0116 s) và khóa về CAL (0,0132 s -> 75,95 Hz)"
+      ]
+    },
+    {
+      "id": "lissajous",
+      "code": "SĐ3",
+      "name": "Hình Lissajous X–Y (Bảng 4A)",
+      "summary": "Bật chế độ X–Y, chỉnh tần số máy phát chuẩn để đứng yên các hình tỷ số 1/1, 1/3, 2/3, 3/4 -> f_tb = 74,15 Hz.",
+      "wiringGuide": [
+        "CH1 (trục X) nối nguồn xoay chiều cần đo (~75 Hz)",
+        "CH2 (trục Y) nối máy phát âm tần chuẩn (chung vỏ Mass)",
+        "Nhấn nút X–Y, chỉnh máy phát dừng hình ở 1/1 (75,32 Hz), 1/3 (225,52 Hz), 2/3 (112,24 Hz), 3/4 (95,06 Hz)"
+      ]
+    },
+    {
+      "id": "z_blanking",
+      "code": "SĐ4",
+      "name": "Đếm vết chốt Z (Bảng 4B)",
+      "summary": "Dùng mạch lệch pha RC (10 kΩ, 4 µF) tạo đường tròn sáng trên X–Y, cấp xung F vào ngõ Z đếm N = 1..5 vết -> f_Z = 74,49 Hz.",
+      "wiringGuide": [
+        "Lắp nối tiếp R = 10 kΩ và C = 4 µF trên bảng lưới trắng STE",
+        "Điểm giữa R–C nối Mass chung cho vỏ BNC của CH1 và CH2; u_R vào CH1 (X), u_C vào CH2 (Y)",
+        "Đưa xung tần số F từ máy phát chuẩn (qua máy đếm số) vào cổng Z (EXT BLANKING) phía sau dao động ký"
+      ]
+    }
+  ],
+  "datasets": {
+    "table2_cal": {
+      "title": "Bảng 2 — Hệ số hiệu chỉnh thời gian α_x (PROBE ADJ 1 kHz)",
+      "alphaMean": 0.9259,
+      "rows": [
+        { "K": "50 µs/vạch", "n_lt": 20.0, "n_x": "—", "alpha": "—", "note": "Vượt khổ ngang 10 vạch CRT" },
+        { "K": "0,1 ms/vạch", "n_lt": 10.0, "n_x": 10.8, "alpha": 0.9259, "note": "10,0 / 10,8 = 0,9259" },
+        { "K": "0,2 ms/vạch", "n_lt": 5.0, "n_x": 5.4, "alpha": 0.9259, "note": "5,0 / 5,4 = 0,9259" }
+      ]
+    },
+    "table3_yt": {
+      "title": "Bảng 3 — Biên độ U_0, chu kỳ T và tần số f (Quét thời gian Y–t)",
+      "u0Mean": 0.758,
+      "u0Std": 0.003,
+      "fVarMean": 86.46,
+      "fCalDirectMean": 75.95,
+      "fCalCorrectedMean": 82.03,
+      "rows": [
+        { "trial": 1, "U0_V": 0.76, "T_var_s": 0.0115, "f_var_Hz": 86.96, "T_cal_s": 0.0132, "f_cal_Hz": 75.76 },
+        { "trial": 2, "U0_V": 0.755, "T_var_s": 0.0116, "f_var_Hz": 86.21, "T_cal_s": 0.0132, "f_cal_Hz": 75.76 },
+        { "trial": 3, "U0_V": 0.76, "T_var_s": 0.0116, "f_var_Hz": 86.21, "T_cal_s": 0.0131, "f_cal_Hz": 76.34 }
+      ]
+    },
+    "table4a_lissajous": {
+      "title": "Bảng 4A — Đo tần số bằng phương pháp hình Lissajous (X–Y)",
+      "fMean_Hz": 74.15,
+      "fStd_Hz": 1.92,
+      "rows": [
+        { "ratio": "1/1", "ny": 1, "nx": 1, "f_gen_Hz": 75.32, "f_meas_Hz": 75.32 },
+        { "ratio": "1/3", "ny": 1, "nx": 3, "f_gen_Hz": 225.52, "f_meas_Hz": 75.17 },
+        { "ratio": "2/3", "ny": 2, "nx": 3, "f_gen_Hz": 112.24, "f_meas_Hz": 74.83 },
+        { "ratio": "3/4", "ny": 3, "nx": 4, "f_gen_Hz": 95.06, "f_meas_Hz": 71.3 }
+      ]
+    },
+    "table4b_zblank": {
+      "title": "Bảng 4B — Đo tần số bằng phương pháp đếm vết chốt Z (15 phép đo gốc)",
+      "fMean_Hz": 74.49,
+      "fStd_Hz": 0.41,
+      "slope_Hz": 73.883,
+      "intercept_Hz": 1.5,
+      "slopeUnc_Hz": 0.447,
+      "r2": 0.99989,
+      "rows": [
+        { "N": 1, "F1": 74.83, "F2": 74.85, "F3": 74.83, "F_mean": 74.84, "f_meas": 74.84 },
+        { "N": 2, "F1": 150.7, "F2": 148.47, "F3": 146.64, "F_mean": 148.6, "f_meas": 74.3 },
+        { "N": 3, "F1": 226.23, "F2": 225.43, "F3": 222.71, "F_mean": 224.79, "f_meas": 74.93 },
+        { "N": 4, "F1": 298.15, "F2": 297.23, "F3": 298.4, "F_mean": 297.93, "f_meas": 74.48 },
+        { "N": 5, "F1": 370.01, "F2": 369.83, "F3": 368.93, "F_mean": 369.59, "f_meas": 73.92 }
+      ]
+    }
+  },
+  "faultModes": [
+    {
+      "id": "normal",
+      "label": "Bình thường (Chuẩn HUS)",
+      "description": "Các kênh CH1/CH2, mạch RC lệch pha 90° và ngõ Z hoạt động chuẩn."
+    },
+    {
+      "id": "var_unlocked",
+      "label": "Quên khóa núm VAR về CAL",
+      "description": "Trục thời gian bị co giãn, tần số đọc trực tiếp trên lưới bị sai lệch lên ~86,5 Hz."
+    },
+    {
+      "id": "rc_mass_short",
+      "label": "Kẹp ngược Mass BNC mạch RC",
+      "description": "Chập ngắn mạch linh kiện trên bảng STE khiến đường tròn X–Y xẹp thành đoạn thẳng."
+    },
+    {
+      "id": "z_low_amp",
+      "label": "Biên độ xung ngõ Z quá nhỏ",
+      "description": "Xung ngõ Z không đủ khóa lưới G nên đường tròn sáng liên tục, không tách thành N vết."
+    }
+  ],
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "report",
+        "label": "Báo cáo hoàn chỉnh Bài 6 (PDF — 4 sơ đồ mạch & đồ thị)",
+        "fileName": "lab_06_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_06_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "audit",
+        "label": "Tài liệu ôn tập & Luyện vấn đáp Bài 6 (PDF)",
+        "fileName": "lab_06_audit_va_vandap.pdf",
+        "href": "/exports/lab_06_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Tìm hiểu cấu tạo và nguyên lý ống phóng điện tử (OPĐT); hiệu chỉnh thang thời gian bằng PROBE ADJ (1 kHz) xác định α_x; đo biên độ U_0, chu kỳ T và tần số f của điện áp xoay chiều bằng 3 phương pháp (quét thời gian Y–t, hình Lissajous X–Y, đếm vết chốt Z) và so sánh sai số.",
+      "theory": "OPĐT gồm súng điện tử (K, G, A1, A2), cặp bản lệch đứng Y1-Y2 (đặt nằm ngang), cặp bản lệch ngang X1-X2 (đặt thẳng đứng) và màn huỳnh quang E. Biên độ U_0 = m_y·K_y·α_y; chu kỳ T = m_x·K_x·α_x với α_x = T_chuẩn/(n_x·K_x) = 0,9259. Với Lissajous: f_đo = f_máy phát·(n_y/n_x). Với đếm vết chốt Z: mạch RC (10 kΩ, 4 µF) tạo đường tròn sáng trên X–Y, xung ngõ Z điều biến lưới G chia đường tròn thành N vết đứng yên với F = N·f_đo.",
+      "setupSteps": [
+        "Sơ đồ 1 (PROBE ADJ): Cắm que đo CH1 vào chốt PROBE ADJ 1 kHz trên mặt dao động ký, chế độ Y–t.",
+        "Sơ đồ 2 (Quét Y–t): Cắm nguồn xoay chiều cần đo vào CH1 (AC coupling, vỏ Mass chung).",
+        "Sơ đồ 3 (Lissajous X–Y): CH1 nhận nguồn cần đo (~75 Hz), CH2 nhận máy phát chuẩn (chung Mass), nhấn X–Y.",
+        "Sơ đồ 4 (Đếm vết chốt Z): Lắp nối tiếp R = 10 kΩ và C = 4 µF trên bảng lưới STE; điểm giữa nối Mass chung CH1/CH2, u_R vào CH1, u_C vào CH2 (X–Y); đưa xung máy phát chuẩn qua máy đếm tần số vào ngõ Z phía sau dao động ký."
+      ],
+      "measurementSteps": [
+        "Bảng 2: Đọc n_x = 10,8 vạch (0,1 ms/vạch) và 5,4 vạch (0,2 ms/vạch) -> α_x = 0,9259 (bỏ trống 50 µs/vạch vì vượt 10 vạch CRT).",
+        "Bảng 3: Đo 3 lần biên độ U_0 (0,760; 0,755; 0,760 V), T_VAR (0,0115; 0,0116; 0,0116 s) và T_CAL (0,0132; 0,0132; 0,0131 s).",
+        "Bảng 4A: Chỉnh máy phát dừng hình Lissajous ở 1/1 (75,32 Hz), 1/3 (225,52 Hz), 2/3 (112,24 Hz), 3/4 (95,06 Hz).",
+        "Bảng 4B: Chỉnh tần số xung ngõ Z để ngắt đường tròn thành N = 1..5 vệt sáng đứng yên, mỗi bậc lặp lại 3 lần đo."
+      ],
+      "practicalNotes": [
+        "Luôn khóa núm VAR về vị trí CAL khi đọc giá trị tuyệt đối (chế độ VAR làm tần số lệch lên 86,46 Hz).",
+        "Không để điểm sáng đứng yên quá gắt ở chế độ X–Y tránh làm cháy lớp huỳnh quang.",
+        "Khi lắp mạch RC cho Sơ đồ 4, hai kẹp Mass của CH1 và CH2 phải đặt cùng tại nút nối giữa R và C để không gây ngắn mạch.",
+        "Cấp biên độ xung ngõ Z đủ lớn (5–10 V_pp) để lưới G ngắt rõ các vệt sáng trên đường tròn."
+      ],
+      "tableRecordingGuide": "Bảng 2 ghi n_x đến 0,1 vạch và ghi chú lý do bỏ trống 50 µs/vạch. Bảng 3 tách rõ cột VAR và CAL. Bảng 4A ghi tỷ số n_y/n_x và tần số máy phát; Bảng 4B ghi đủ 3 lần đo cho từng bậc N = 1..5.",
+      "dataProcessingGuide": "U_0 = 0,758 ± 0,003 V; f_CAL trực tiếp = 75,95 ± 0,33 Hz (đối chiếu 82,03 Hz khi nhân α_x = 0,9259); f_Liss = 74,15 ± 1,92 Hz (3 điểm đầu 75,11 ± 0,25 Hz); f_Z = 74,49 ± 0,41 Hz với hồi quy F(N) = 73,883·N + 1,500 Hz (s_a = 0,447 Hz, R² = 0,99989).",
+      "reportAuditNotes": "Đã đính chính α_x từ 0,982 -> 0,9259; khóa Bảng 3 theo Phương án 2A (75,95 Hz, mở ngoặc đối chiếu 82,03 Hz); bỏ cột 80,0 Hz mâu thuẫn ở Bảng 4A; khóa 15 phép đo gốc Bảng 4B và tách riêng 4 hình sơ đồ mạch học thuộc."
+    },
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Cấu tạo OPĐT",
+        "question": "Nêu vai trò của lưới G, cặp bản X1-X2, cặp bản Y1-Y2 và điện áp quét răng cưa trong dao động ký?",
+        "answer": "Lưới G điều tiết dòng điện tử (độ sáng và điều biến ngõ Z). Cặp bản Y đặt nằm ngang tạo điện trường đứng làm lệch tia theo trục Y; cặp bản X đặt thẳng đứng làm lệch tia theo trục X. Điện áp răng cưa trên cặp bản X kéo tia quét đều theo thời gian rồi hồi nhanh về đầu dòng.",
+        "followUp": "Nếu sườn xuống của điện áp răng cưa quá chậm thì sóng hiển thị bị sao?",
+        "trapNote": "Cặp bản Y đặt NẰM NGANG (lệch đứng), cặp bản X đặt THẲNG ĐỨNG (lệch ngang) — rất hay bị hỏi ngược."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Hiệu chỉnh & CAL/VAR",
+        "question": "Vì sao không đo được thang 50 µs/vạch ở Bảng 2 và vì sao chế độ VAR cho 86,46 Hz lệch hẳn so với CAL (75,95 Hz)?",
+        "answer": "Xung chuẩn PROBE ADJ có T = 1 ms = 1000 µs; ở 50 µs/vạch 1 chu kỳ chiếm 20 vạch, vượt khổ ngang 10 vạch màn CRT. Khi núm VAR không khóa ở CAL, tốc độ quét ngang bị co giãn khỏi thang ghi trên máy nên T đo bị rút ngắn và f bị đội lên 86,46 Hz.",
+        "followUp": "Khi nào ta cố tình dùng chế độ VAR?",
+        "trapNote": "Luôn kiểm tra núm VAR đã xoay kịch về nấc CAL trước khi đọc giá trị tuyệt đối."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Hình Lissajous",
+        "question": "Cách đếm n_x, n_y trên hình Lissajous là gì? Vì sao điểm 3/4 (71,30 Hz) lệch mạnh hơn 3 điểm đầu?",
+        "answer": "Kẻ 2 đường song song trục x, y không đi qua giao điểm đặc biệt, đếm số cắt n_x, n_y rồi dùng f_đo = f_máy phát·(n_y/n_x). Ở tỷ số 3/4 hình nhiều nút rất nhạy với trôi pha giữa 2 máy phát nên dễ dừng lệch tần số (-4,7%).",
+        "followUp": "Hình Lissajous 1/1 quay chậm liên tục từ đoạn thẳng sang elip chứng tỏ điều gì?",
+        "trapNote": "Hình quay chậm chứng tỏ hai tần số xấp xỉ nhau nhưng chưa bằng nhau tuyệt đối (có tần số phách |f_x - f_y|)."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Mạch RC & Ngõ Z",
+        "question": "Vai trò của mạch R = 10 kΩ, C = 4 µF và ngõ Z (EXT BLANKING) trong phương pháp đếm vết là gì?",
+        "answer": "Mạch RC nối tiếp tạo hai điện áp u_R và u_C vuông pha 90° đưa vào CH1, CH2 ở chế độ X–Y để vẽ đường tròn sáng. Xung tần số F đưa vào ngõ Z điều biến lưới G làm ngắt sáng định kỳ, chia đường tròn thành N = F/f_đo vệt sáng đứng yên.",
+        "followUp": "Điều gì xảy ra nếu kẹp ngược cực Mass của một trong hai dây BNC trên mạch RC?",
+        "trapNote": "Hai vỏ BNC nối chung đất bên trong dao động ký nên kẹp sai sẽ làm ngắn mạch R hoặc C, đường tròn xẹp thành đoạn thẳng."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — So sánh phương pháp",
+        "question": "Trong 3 phương pháp đo tần số (Y–t, Lissajous, đếm vết chốt Z), phương pháp nào tin cậy nhất? Vì sao?",
+        "answer": "Đếm vết chốt Z (74,49 ± 0,41 Hz, R² = 0,99989) ổn định và tin cậy nhất vì dựa vào trạng thái đứng yên hình học và đọc tần số trực tiếp từ máy đếm số, loại bỏ sai số ước lượng vạch chia mm của phép đo Y–t (75,95 Hz).",
+        "followUp": "Khi tỷ số tần số lớn (N = 5..10), vì sao đếm vết chốt Z ưu việt hơn Lissajous?",
+        "trapNote": "Hình Lissajous bậc cao rối đặc khó đếm n_x, n_y, trong khi đếm N vệt rời trên đường tròn rất rõ ràng."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Xử lý sự cố thực nghiệm",
+        "question": "Nếu đường tròn trên Sơ đồ 4 bị méo thành elip dẹt hoặc sáng liên tục không tách vết, em xử lý thế nào?",
+        "answer": "Nếu méo elip: chỉnh VOLTS/DIV hoặc VAR biên độ hai kênh CH1, CH2 sao cho bán kính ngang bằng dọc và kiểm tra điểm Mass chung giữa R–C. Nếu không tách vết: tăng biên độ xung ra cấp vào ngõ Z (5–10 V_pp) và kiểm tra giắc nối phía sau máy.",
+        "followUp": "Nếu vặn nút INTENSITY quá tối khi đang cấp xung ngõ Z thì hiện tượng gì xảy ra?",
+        "trapNote": "Lưới G bị cắt sâu quá mức sẽ làm các vệt sáng đứt vụn hoặc tắt hẳn màn hình."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Biện luận sai số",
+        "question": "Tại sao nhân α_x = 0,9259 vào T_CAL lại ra 82,03 Hz, còn không nhân ra 75,95 Hz lại sát máy đếm 75,260 Hz?",
+        "answer": "α_x = 0,9259 đo ở thang nhanh 0,1–0,2 ms/vạch (1 kHz), còn Bảng 3 đo 75 Hz ở thang chậm 2–5 ms/vạch vốn dùng tụ định thời quét riêng trong dao động ký tương tự. Do đó hệ số hiệu chỉnh có thể khác nhau giữa các dải thang TIME/DIV.",
+        "followUp": "Muốn hiệu chỉnh chính xác cho thang đo 75 Hz thì phải dùng tín hiệu chuẩn nào?",
+        "trapNote": "Phải hiệu chỉnh bằng tín hiệu chuẩn cùng bậc tần số (50–100 Hz) trên đúng cùng thang TIME/DIV đang đo."
+      }
+    ]
+  }
+}

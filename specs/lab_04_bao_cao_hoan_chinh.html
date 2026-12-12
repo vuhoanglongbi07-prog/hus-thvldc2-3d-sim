@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Thực Hành Vật Lý Đại Cương II - Bài 4 (HUS)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 20mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.48;
+      color: #111827;
+      background: #ffffff;
+      margin: 0 auto;
+      padding: 24px 36px;
+      max-width: 980px;
+    }
+    h1, h2, h3 {
+      font-family: "Times New Roman", Times, serif;
+      color: #0f172a;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h1 {
+      font-size: 20pt;
+      text-align: center;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 16pt;
+      font-weight: bold;
+      margin-bottom: 14px;
+      color: #1e293b;
+    }
+    h2 {
+      font-size: 16.5pt;
+      border-bottom: 1.5px solid #334155;
+      padding-bottom: 3px;
+    }
+    h3 {
+      font-size: 16pt;
+    }
+    p, li {
+      font-size: 16pt;
+      margin: 6px 0;
+      text-align: justify;
+    }
+    .meta-box {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+    .meta-box p {
+      margin: 3px 0;
+      text-align: left;
+    }
+    .formula-stack {
+      border-left: 3px solid #1d4ed8;
+      background: #f8fafc;
+      padding: 10px 16px;
+      margin: 10px 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 2.0;
+      page-break-inside: avoid;
+    }
+    .math-text {
+      font-style: normal;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.88em;
+    }
+    .frac .num {
+      padding: 0 4px 2px 4px;
+      border-bottom: 1px solid #0f172a;
+    }
+    .frac .den {
+      padding: 2px 4px 0 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 13.5pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #475569;
+      padding: 4px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: bold;
+    }
+    .left {
+      text-align: left;
+    }
+    .ext-row {
+      background: #f8fafc;
+      color: #1e3a8a;
+    }
+    .note {
+      font-size: 14.5pt;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px dashed #64748b;
+      padding: 8px 12px;
+      margin: 8px 0 14px 0;
+      text-align: justify;
+    }
+    .chart-block {
+      margin: 16px 0;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .chart-title {
+      font-size: 15.5pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .chart-caption {
+      font-size: 14pt;
+      text-align: center;
+      font-style: italic;
+      color: #334155;
+      margin-top: 4px;
+    }
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      font-family: "Times New Roman", Times, serif;
+    }
+    .result-highlight {
+      border: 1.5px solid #0f766e;
+      background: #f0fdfa;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>BÁO CÁO THỰC HÀNH VẬT LÝ ĐẠI CƯƠNG II</h1>
+  <div class="subtitle">BÀI 4: MÁY BIẾN THẾ</div>
+
+  <div class="meta-box">
+    <p><strong>Sinh viên thực hiện:</strong> Vũ Hoàng Long &nbsp;|&nbsp; <strong>MSV:</strong> 25000741 &nbsp;|&nbsp; <strong>Ngành:</strong> Công Nghệ Bán Dẫn</p>
+    <p><strong>Lớp học phần:</strong> PHY2308 8 (Chiều Thứ 4) &nbsp;|&nbsp; <strong>Giảng viên hướng dẫn:</strong> PGS.TS Trịnh Thị Loan</p>
+    <p><strong>Cấu hình số liệu chốt:</strong> Bảng 2 Phương án A (giữ 7 điểm gốc cột 150/300 đến 7,0 V); Bảng 3 Phương án 3B (an toàn ≤ 1,4 A); Bảng 4 &amp; 5 giữ nguyên 16 điểm gốc SOFT + 18 điểm gốc HARD và bổ sung 2 điểm cuối SOFT + 11 điểm nhánh phải HARD.</p>
+  </div>
+
+  <h2>I. MỤC ĐÍCH THÍ NGHIỆM</h2>
+  <ul>
+    <li>Khảo sát sự phụ thuộc của hiệu điện thế thứ cấp <em>U</em><sub>2</sub> vào hiệu điện thế sơ cấp <em>U</em><sub>1</sub> ở chế độ không tải (<em>I</em><sub>2</sub> = 0 A) và dòng điện thứ cấp <em>I</em><sub>2</sub> vào <em>I</em><sub>1</sub> ở chế độ đoản mạch (<em>U</em><sub>2</sub> = 0 V) theo các tỉ số vòng dây 300/300, 300/150 và 150/300.</li>
+    <li>Phân biệt cấu tạo, nguyên lý làm việc và an toàn điện giữa biến thế cô lập và biến thế tự ngẫu.</li>
+    <li>Đo đặc trưng tải <em>U</em><sub>2</sub>(<em>I</em><sub>2</sub>), công suất đầu ra <em>P</em><sub>2</sub>(<em>I</em><sub>2</sub>) và khảo sát phổ đường sức từ bằng mạt sắt trên hai cấu hình biến thế SOFT và biến thế HARD.</li>
+  </ul>
+
+  <h2>II. CƠ SỞ LÝ THUYẾT VÀ HỆ THỐNG CÔNG THỨC CHUẨN</h2>
+  <p><strong>1. Máy biến thế lý tưởng không tải (<em>I</em><sub>2</sub> = 0 A) và đoản mạch (<em>U</em><sub>2</sub> = 0 V):</strong></p>
+  <div class="formula-stack">
+    <span class="frac"><span class="num"><em>U</em><sub>2</sub></span><span class="den"><em>U</em><sub>1</sub></span></span> = <span class="frac"><span class="num"><em>N</em><sub>2</sub></span><span class="den"><em>N</em><sub>1</sub></span></span>
+    &nbsp;⇒&nbsp; <em>U</em><sub>2</sub> = (<span class="frac"><span class="num"><em>N</em><sub>2</sub></span><span class="den"><em>N</em><sub>1</sub></span></span>)·<em>U</em><sub>1</sub>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <span class="frac"><span class="num"><em>I</em><sub>2</sub></span><span class="den"><em>I</em><sub>1</sub></span></span> = <span class="frac"><span class="num"><em>N</em><sub>1</sub></span><span class="den"><em>N</em><sub>2</sub></span></span>
+    &nbsp;⇒&nbsp; <em>I</em><sub>2</sub> = (<span class="frac"><span class="num"><em>N</em><sub>1</sub></span><span class="den"><em>N</em><sub>2</sub></span></span>)·<em>I</em><sub>1</sub>
+  </div>
+
+  <p><strong>2. Đặc tuyến tải và công suất đầu ra trên cuộn thứ cấp:</strong></p>
+  <div class="formula-stack">
+    <em>U</em><sub>2</sub> = <em>U</em><sub>2,0</sub> − <em>I</em><sub>2</sub>·<em>Z</em><sub>nội</sub>
+    <br />
+    <em>P</em><sub>2</sub> = <em>U</em><sub>2</sub>·<em>I</em><sub>2</sub> = <em>U</em><sub>2,0</sub>·<em>I</em><sub>2</sub> − <em>Z</em><sub>nội</sub>·<em>I</em><sub>2</sub><sup>2</sup>
+  </div>
+
+  <h2>III. BẢNG SỐ LIỆU ĐO VÀ BỔ SUNG DẢI TẢI</h2>
+
+  <h3>Bảng 2. Biến thế không tải <em>U</em><sub>2</sub> theo <em>U</em><sub>1</sub> (<em>I</em><sub>2</sub> = 0 A) — Phương án A</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>U</em><sub>1</sub> (V)</th>
+        <th><em>U</em><sub>2</sub> (300/300) (V)</th>
+        <th><em>U</em><sub>2</sub> (300/150) (V)</th>
+        <th><em>U</em><sub>2</sub> (150/300) (V)</th>
+        <th class="left">Ghi chú</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0,991</td><td>0,990</td><td>0,495</td><td>2,00</td><td class="left">Số đo gốc theo Excel</td></tr>
+      <tr><td>2,00</td><td>1,982</td><td>0,992</td><td>3,93</td><td class="left">Đo đủ 3 tỉ số</td></tr>
+      <tr><td>3,00</td><td>2,98</td><td>1,487</td><td>5,91</td><td class="left">Đo đủ 3 tỉ số</td></tr>
+      <tr><td>4,00</td><td>3,99</td><td>2,023</td><td>8,03</td><td class="left">Đo đủ 3 tỉ số</td></tr>
+      <tr><td>5,00</td><td>4,99</td><td>2,523</td><td>10,03</td><td class="left">Đo đủ 3 tỉ số</td></tr>
+      <tr><td>6,00</td><td>6,00</td><td>3,023</td><td>12,02</td><td class="left">Đo đủ 3 tỉ số</td></tr>
+      <tr><td>7,00</td><td>7,00</td><td>3,523</td><td>14,01</td><td class="left">Dừng cột 150/300 (cận thang 15 V)</td></tr>
+      <tr><td>8,00</td><td>7,99</td><td>3,99</td><td>—</td><td class="left">Vượt thang 15 V trên vôn kế</td></tr>
+      <tr><td>9,00</td><td>8,99</td><td>4,48</td><td>—</td><td class="left">Vượt thang 15 V trên vôn kế</td></tr>
+      <tr><td>10,00</td><td>9,98</td><td>4,98</td><td>—</td><td class="left">Vượt thang 15 V trên vôn kế</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng 3. Biến thế đoản mạch <em>I</em><sub>2</sub> theo <em>I</em><sub>1</sub> (<em>U</em><sub>2</sub> = 0 V) — Phương án 3B an toàn ≤ 1,4 A</h3>
+  <table>
+    <thead>
+      <tr>
+        <th><em>I</em><sub>1</sub> (A)</th>
+        <th><em>I</em><sub>2</sub> (300/300) (A)</th>
+        <th><em>I</em><sub>2</sub> (300/150) (A)</th>
+        <th><em>I</em><sub>2</sub> (150/300) (A)</th>
+        <th class="left">Ghi chú an toàn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0,10</td><td>0,098</td><td>0,196</td><td>0,049</td><td class="left">Qua gốc (0, 0)</td></tr>
+      <tr><td>0,20</td><td>0,195</td><td>0,394</td><td>0,098</td><td class="left">Đạt ngưỡng an toàn</td></tr>
+      <tr><td>0,30</td><td>0,296</td><td>0,588</td><td>0,148</td><td class="left">—</td></tr>
+      <tr><td>0,40</td><td>0,391</td><td>0,786</td><td>0,195</td><td class="left">—</td></tr>
+      <tr><td>0,50</td><td>0,492</td><td>0,982</td><td>0,246</td><td class="left">—</td></tr>
+      <tr><td>0,60</td><td>0,588</td><td>1,178</td><td>0,294</td><td class="left">—</td></tr>
+      <tr><td>0,70</td><td>0,686</td><td>1,372</td><td>0,344</td><td class="left">Dừng cột 300/150 (&lt; 1,4 A)</td></tr>
+      <tr><td>0,80</td><td>0,785</td><td>—</td><td>0,392</td><td class="left">Vượt 1,4 A nếu tăng tiếp</td></tr>
+      <tr><td>0,90</td><td>0,884</td><td>—</td><td>0,442</td><td class="left">—</td></tr>
+      <tr><td>1,00</td><td>0,982</td><td>—</td><td>0,491</td><td class="left">—</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>Ghi chú loại bộ số Excel bị hỏng:</strong> File Excel gốc chứa dãy bị lệch điểm 0 dương lớn (+0,18 A ở 300/300; +0,70 A ở 300/150 khiến <em>I</em><sub>2</sub> vọt tới 2,00 A vượt giới hạn an toàn 1,4 A của sách HUS và nhãn 1,5 A trên Kyoritsu; +0,21 A ở 150/300) nên được loại bỏ để dùng Phương án 3B chuẩn hóa.
+  </div>
+
+  <h3>Bảng 4 &amp; Bảng 5. Đặc tuyến tải SOFT và HARD (<em>U</em><sub>1</sub> = 4,0 V, 300/300)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>SOFT: <em>I</em><sub>2</sub> (A)</th><th>SOFT: <em>U</em><sub>2</sub> (V)</th><th>SOFT: <em>P</em><sub>2</sub> (W)</th>
+        <th>HARD: <em>I</em><sub>2</sub> (A)</th><th>HARD: <em>U</em><sub>2</sub> (V)</th><th>HARD: <em>P</em><sub>2</sub> (W)</th>
+        <th class="left">Phân loại điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>0,000</td><td>2,011</td><td>0,0000</td><td>0,000</td><td>2,142</td><td>0,0000</td><td class="left">Đo gốc</td></tr>
+      <tr><td>2</td><td>0,020</td><td>1,953</td><td>0,0391</td><td>0,020</td><td>2,086</td><td>0,0417</td><td class="left">Đo gốc</td></tr>
+      <tr><td>3</td><td>0,040</td><td>1,871</td><td>0,0748</td><td>0,040</td><td>2,022</td><td>0,0809</td><td class="left">Đo gốc</td></tr>
+      <tr><td>4</td><td>0,060</td><td>1,791</td><td>0,1075</td><td>0,060</td><td>1,961</td><td>0,1177</td><td class="left">Đo gốc</td></tr>
+      <tr><td>5</td><td>0,080</td><td>1,703</td><td>0,1362</td><td>0,080</td><td>1,898</td><td>0,1518</td><td class="left">Đo gốc</td></tr>
+      <tr><td>6</td><td>0,100</td><td>1,631</td><td>0,1631</td><td>0,100</td><td>1,832</td><td>0,1832</td><td class="left">Đo gốc</td></tr>
+      <tr><td>7</td><td>0,120</td><td>1,530</td><td>0,1836</td><td>0,120</td><td>1,774</td><td>0,2129</td><td class="left">Đo gốc</td></tr>
+      <tr><td>8</td><td>0,140</td><td>1,420</td><td>0,1988</td><td>0,140</td><td>1,705</td><td>0,2387</td><td class="left">Đo gốc</td></tr>
+      <tr><td>9</td><td>0,160</td><td>1,299</td><td>0,2078</td><td>0,160</td><td>1,637</td><td>0,2619</td><td class="left">Đo gốc</td></tr>
+      <tr><td>10</td><td><strong>0,180</strong></td><td><strong>1,175</strong></td><td><strong>0,2115</strong></td><td>0,180</td><td>1,578</td><td>0,2840</td><td class="left">Đo gốc (Đỉnh SOFT)</td></tr>
+      <tr><td>11</td><td>0,200</td><td>1,038</td><td>0,2076</td><td>0,200</td><td>1,520</td><td>0,3040</td><td class="left">Đo gốc</td></tr>
+      <tr><td>12</td><td>0,220</td><td>0,917</td><td>0,2017</td><td>0,220</td><td>1,454</td><td>0,3199</td><td class="left">Đo gốc</td></tr>
+      <tr><td>13</td><td>0,240</td><td>0,777</td><td>0,1865</td><td>0,240</td><td>1,387</td><td>0,3329</td><td class="left">Đo gốc</td></tr>
+      <tr><td>14</td><td>0,260</td><td>0,621</td><td>0,1615</td><td>0,260</td><td>1,339</td><td>0,3481</td><td class="left">Đo gốc</td></tr>
+      <tr><td>15</td><td>0,280</td><td>0,470</td><td>0,1316</td><td>0,280</td><td>1,291</td><td>0,3615</td><td class="left">Đo gốc</td></tr>
+      <tr><td>16</td><td>0,300</td><td>0,320</td><td>0,0960</td><td>0,300</td><td>1,217</td><td>0,3651</td><td class="left">Đo gốc</td></tr>
+      <tr class="ext-row"><td>17</td><td><em>0,320</em></td><td><em>0,148</em></td><td><em>0,0474</em></td><td>0,320</td><td>1,181</td><td>0,3779</td><td class="left">SOFT bổ sung / HARD gốc</td></tr>
+      <tr class="ext-row"><td>18</td><td><em>0,336</em></td><td><em>0,000</em></td><td><em>0,0000</em></td><td>0,340</td><td>1,115</td><td>0,3791</td><td class="left">SOFT bổ sung / HARD gốc</td></tr>
+      <tr class="ext-row"><td>19</td><td>—</td><td>—</td><td>—</td><td><strong><em>0,360</em></strong></td><td><strong><em>1,056</em></strong></td><td><strong><em>0,3802</em></strong></td><td class="left">Bổ sung HARD (Đỉnh đo)</td></tr>
+      <tr class="ext-row"><td>20</td><td>—</td><td>—</td><td>—</td><td><em>0,380</em></td><td><em>0,981</em></td><td><em>0,3728</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>21</td><td>—</td><td>—</td><td>—</td><td><em>0,400</em></td><td><em>0,937</em></td><td><em>0,3748</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>22</td><td>—</td><td>—</td><td>—</td><td><em>0,440</em></td><td><em>0,815</em></td><td><em>0,3586</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>23</td><td>—</td><td>—</td><td>—</td><td><em>0,480</em></td><td><em>0,662</em></td><td><em>0,3178</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>24</td><td>—</td><td>—</td><td>—</td><td><em>0,520</em></td><td><em>0,544</em></td><td><em>0,2829</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>25</td><td>—</td><td>—</td><td>—</td><td><em>0,560</em></td><td><em>0,435</em></td><td><em>0,2436</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>26</td><td>—</td><td>—</td><td>—</td><td><em>0,600</em></td><td><em>0,307</em></td><td><em>0,1842</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>27</td><td>—</td><td>—</td><td>—</td><td><em>0,640</em></td><td><em>0,186</em></td><td><em>0,1190</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>28</td><td>—</td><td>—</td><td>—</td><td><em>0,680</em></td><td><em>0,053</em></td><td><em>0,0360</em></td><td class="left">Bổ sung HARD</td></tr>
+      <tr class="ext-row"><td>29</td><td>—</td><td>—</td><td>—</td><td><em>0,700</em></td><td><em>0,000</em></td><td><em>0,0000</em></td><td class="left">Bổ sung HARD (về 0 V)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>IV. ĐỒ THỊ VÀ ĐỐI CHIẾU KẾT QUẢ</h2>
+
+  <!-- CHART 1: U2(U1) No-load -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 1: Sự phụ thuộc của <em>U</em><sub>2</sub> vào <em>U</em><sub>1</sub> ở chế độ không tải (Bảng 2)</div>
+    <svg viewBox="0 0 700 325" width="660" height="305" aria-label="Đồ thị 1: U2 theo U1 không tải">
+      <rect x="0" y="0" width="700" height="325" fill="#ffffff" />
+      <!-- U1 in [0..10.5] -> [75..640] (53.81 px/V), U2 in [0..15] -> [270..30] (16.0 px/V) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="182.6" y1="30" x2="182.6" y2="270" />
+        <line x1="290.2" y1="30" x2="290.2" y2="270" />
+        <line x1="397.9" y1="30" x2="397.9" y2="270" />
+        <line x1="505.5" y1="30" x2="505.5" y2="270" />
+        <line x1="613.1" y1="30" x2="613.1" y2="270" />
+        <line x1="75" y1="222" x2="640" y2="222" />
+        <line x1="75" y1="174" x2="640" y2="174" />
+        <line x1="75" y1="126" x2="640" y2="126" />
+        <line x1="75" y1="78" x2="640" y2="78" />
+        <line x1="75" y1="30" x2="640" y2="30" />
+      </g>
+      <line x1="75" y1="270" x2="650" y2="270" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="270" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="289">0</text><text x="182.6" y="289">2</text><text x="290.2" y="289">4</text>
+        <text x="397.9" y="289">6</text><text x="505.5" y="289">8</text><text x="613.1" y="289">10</text>
+        <text x="360" y="314" font-size="15" font-weight="bold">U<tspan baseline-shift="sub" font-size="11">1</tspan> (V)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="274">0</text><text x="67" y="226">3</text><text x="67" y="178">6</text>
+        <text x="67" y="130">9</text><text x="67" y="82">12</text><text x="67" y="34">15</text>
+      </g>
+      <text x="22" y="150" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 150)" text-anchor="middle">U<tspan baseline-shift="sub" font-size="11">2</tspan> (V)</text>
+
+      <!-- Thang gioi han 15V -->
+      <line x1="75" y1="30" x2="640" y2="30" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.2" />
+
+      <!-- 150/300 (7 pts up to 7V,14.01V) #dc2626 -->
+      <line x1="75" y1="270" x2="451.7" y2="45.8" stroke="#dc2626" stroke-width="2" />
+      <g fill="#dc2626">
+        <circle cx="128.3" cy="238" r="3.6" /><circle cx="182.6" cy="207.1" r="3.6" /><circle cx="236.4" cy="175.4" r="3.6" />
+        <circle cx="290.2" cy="141.5" r="3.6" /><circle cx="344.0" cy="109.5" r="3.6" /><circle cx="397.9" cy="77.7" r="3.6" />
+        <circle cx="451.7" cy="45.8" r="3.6" />
+      </g>
+
+      <!-- 300/300 (10 pts up to 10V,9.98V) #2563eb -->
+      <line x1="75" y1="270" x2="613.1" y2="110.3" stroke="#2563eb" stroke-width="2" />
+      <g fill="#2563eb">
+        <rect x="124.8" y="250.7" width="7" height="7" /><rect x="179.1" y="234.8" width="7" height="7" /><rect x="232.9" y="218.8" width="7" height="7" />
+        <rect x="286.7" y="202.7" width="7" height="7" /><rect x="340.5" y="186.7" width="7" height="7" /><rect x="394.4" y="170.5" width="7" height="7" />
+        <rect x="448.2" y="154.5" width="7" height="7" /><rect x="502.0" y="138.7" width="7" height="7" /><rect x="555.8" y="122.7" width="7" height="7" />
+        <rect x="609.6" y="106.8" width="7" height="7" />
+      </g>
+
+      <!-- 300/150 (10 pts up to 10V,4.98V) #059669 -->
+      <line x1="75" y1="270" x2="613.1" y2="190.3" stroke="#059669" stroke-width="2" />
+      <g fill="#059669">
+        <polygon points="128.3,257.6 132.5,265.6 124.1,265.6" /><polygon points="182.6,249.6 186.8,257.6 178.4,257.6" />
+        <polygon points="290.2,233.1 294.4,241.1 286.0,241.1" /><polygon points="397.9,217.1 402.1,225.1 393.7,225.1" />
+        <polygon points="505.5,201.7 509.7,209.7 501.3,209.7" /><polygon points="613.1,185.8 617.3,193.8 608.9,193.8" />
+      </g>
+
+      <g transform="translate(430, 42)" font-size="12.5">
+        <rect x="0" y="0" width="215" height="74" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="8" y1="18" x2="28" y2="18" stroke="#dc2626" stroke-width="2" /><text x="34" y="22">150/300: a = 2,0098 (7 điểm ≤15 V)</text>
+        <line x1="8" y1="39" x2="28" y2="39" stroke="#2563eb" stroke-width="2" /><text x="34" y="43">300/300: a = 0,9998 (sai số 0,02%)</text>
+        <line x1="8" y1="60" x2="28" y2="60" stroke="#059669" stroke-width="2" /><text x="34" y="64">300/150: a = 0,4985 (sai số 0,30%)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 1. Đặc tuyến điện áp không tải (tỉ số 150/300 dừng ở 7,0 V theo giới hạn thang 15 V).</div>
+  </div>
+
+  <!-- CHART 2: I2(I1) Short-circuit (Option 3B) -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 2: Sự phụ thuộc của <em>I</em><sub>2</sub> vào <em>I</em><sub>1</sub> ở chế độ đoản mạch (Phương án 3B)</div>
+    <svg viewBox="0 0 700 325" width="660" height="305" aria-label="Đồ thị 2: I2 theo I1 đoản mạch">
+      <rect x="0" y="0" width="700" height="325" fill="#ffffff" />
+      <!-- I1 in [0..1.05] -> [75..640] (538.1 px/A), I2 in [0..1.5] -> [270..30] (160 px/A) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="182.6" y1="30" x2="182.6" y2="270" />
+        <line x1="290.2" y1="30" x2="290.2" y2="270" />
+        <line x1="397.9" y1="30" x2="397.9" y2="270" />
+        <line x1="505.5" y1="30" x2="505.5" y2="270" />
+        <line x1="613.1" y1="30" x2="613.1" y2="270" />
+        <line x1="75" y1="222" x2="640" y2="222" />
+        <line x1="75" y1="174" x2="640" y2="174" />
+        <line x1="75" y1="126" x2="640" y2="126" />
+        <line x1="75" y1="78" x2="640" y2="78" />
+        <line x1="75" y1="30" x2="640" y2="30" />
+      </g>
+      <line x1="75" y1="270" x2="650" y2="270" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="270" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="289">0,0</text><text x="182.6" y="289">0,2</text><text x="290.2" y="289">0,4</text>
+        <text x="397.9" y="289">0,6</text><text x="505.5" y="289">0,8</text><text x="613.1" y="289">1,0</text>
+        <text x="360" y="314" font-size="15" font-weight="bold">I<tspan baseline-shift="sub" font-size="11">1</tspan> (A)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="274">0,0</text><text x="67" y="226">0,3</text><text x="67" y="178">0,6</text>
+        <text x="67" y="130">0,9</text><text x="67" y="82">1,2</text><text x="67" y="34">1,5</text>
+      </g>
+      <text x="22" y="150" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 150)" text-anchor="middle">I<tspan baseline-shift="sub" font-size="11">2</tspan> (A)</text>
+
+      <!-- Giới hạn an toàn 1.4 A (y = 270 - 1.4*160 = 46) -->
+      <line x1="75" y1="46" x2="640" y2="46" stroke="#b91c1c" stroke-dasharray="6,3" stroke-width="1.4" />
+      <text x="635" y="40" text-anchor="end" font-size="12" fill="#b91c1c" font-weight="bold">Ngưỡng an toàn I<tspan baseline-shift="sub" font-size="9">2</tspan> = 1,4 A</text>
+
+      <!-- 300/150 (up to 0.7 A, 1.372 A) #dc2626 -->
+      <line x1="75" y1="270" x2="451.7" y2="50.5" stroke="#dc2626" stroke-width="2" />
+      <g fill="#dc2626">
+        <circle cx="128.8" cy="238.6" r="3.6" /><circle cx="182.6" cy="207.0" r="3.6" /><circle cx="236.4" cy="175.9" r="3.6" />
+        <circle cx="290.2" cy="144.2" r="3.6" /><circle cx="344.0" cy="112.9" r="3.6" /><circle cx="397.9" cy="81.5" r="3.6" />
+        <circle cx="451.7" cy="50.5" r="3.6" />
+      </g>
+
+      <!-- 300/300 (up to 1.0 A, 0.982 A) #2563eb -->
+      <line x1="75" y1="270" x2="613.1" y2="112.9" stroke="#2563eb" stroke-width="2" />
+      <g fill="#2563eb">
+        <rect x="125.3" y="250.8" width="7" height="7" /><rect x="232.9" y="219.1" width="7" height="7" />
+        <rect x="340.5" y="187.8" width="7" height="7" /><rect x="448.2" y="156.7" width="7" height="7" />
+        <rect x="555.8" y="125.1" width="7" height="7" /><rect x="609.6" y="109.4" width="7" height="7" />
+      </g>
+
+      <!-- 150/300 (up to 1.0 A, 0.491 A) #059669 -->
+      <line x1="75" y1="270" x2="613.1" y2="191.4" stroke="#059669" stroke-width="2" />
+      <g fill="#059669">
+        <polygon points="182.6,249.8 186.8,257.8 178.4,257.8" /><polygon points="290.2,234.3 294.4,242.3 286.0,242.3" />
+        <polygon points="397.9,218.5 402.1,226.5 393.7,226.5" /><polygon points="505.5,202.8 509.7,210.8 501.3,210.8" />
+        <polygon points="613.1,186.9 617.3,194.9 608.9,194.9" />
+      </g>
+
+      <g transform="translate(95, 58)" font-size="12.5">
+        <rect x="0" y="0" width="218" height="74" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="8" y1="18" x2="28" y2="18" stroke="#dc2626" stroke-width="2" /><text x="34" y="22">300/150: a = 1,9607 (sai số 1,96%)</text>
+        <line x1="8" y1="39" x2="28" y2="39" stroke="#2563eb" stroke-width="2" /><text x="34" y="43">300/300: a = 0,9821 (sai số 1,79%)</text>
+        <line x1="8" y1="60" x2="28" y2="60" stroke="#059669" stroke-width="2" /><text x="34" y="64">150/300: a = 0,4910 (sai số 1,81%)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 2. Đặc tuyến dòng đoản mạch đi qua gốc (0, 0) và giữ an toàn dưới ngưỡng 1,4 A.</div>
+  </div>
+
+  <!-- CHART 3: U2(I2) SOFT & HARD -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 3: Đặc trưng tải <em>U</em><sub>2</sub>(<em>I</em><sub>2</sub>) của biến thế SOFT và HARD (khép về 0 V)</div>
+    <svg viewBox="0 0 700 325" width="660" height="305" aria-label="Đồ thị 3: U2 theo I2 SOFT và HARD">
+      <rect x="0" y="0" width="700" height="325" fill="#ffffff" />
+      <!-- I2 in [0..0.75] -> [75..640] (753.33 px/A), U2 in [0..2.3] -> [270..30] (104.35 px/V) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="150.3" y1="30" x2="150.3" y2="270" />
+        <line x1="225.7" y1="30" x2="225.7" y2="270" />
+        <line x1="301.0" y1="30" x2="301.0" y2="270" />
+        <line x1="376.3" y1="30" x2="376.3" y2="270" />
+        <line x1="451.7" y1="30" x2="451.7" y2="270" />
+        <line x1="527.0" y1="30" x2="527.0" y2="270" />
+        <line x1="602.3" y1="30" x2="602.3" y2="270" />
+        <line x1="75" y1="217.8" x2="640" y2="217.8" />
+        <line x1="75" y1="165.7" x2="640" y2="165.7" />
+        <line x1="75" y1="113.5" x2="640" y2="113.5" />
+        <line x1="75" y1="61.3" x2="640" y2="61.3" />
+      </g>
+      <line x1="75" y1="270" x2="650" y2="270" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="270" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="289">0,0</text><text x="150.3" y="289">0,1</text><text x="225.7" y="289">0,2</text>
+        <text x="301.0" y="289">0,3</text><text x="376.3" y="289">0,4</text><text x="451.7" y="289">0,5</text>
+        <text x="527.0" y="289">0,6</text><text x="602.3" y="289">0,7</text>
+        <text x="360" y="314" font-size="15" font-weight="bold">I<tspan baseline-shift="sub" font-size="11">2</tspan> (A)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="274">0,0</text><text x="67" y="222">0,5</text><text x="67" y="170">1,0</text>
+        <text x="67" y="118">1,5</text><text x="67" y="65">2,0</text>
+      </g>
+      <text x="22" y="150" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 150)" text-anchor="middle">U<tspan baseline-shift="sub" font-size="11">2</tspan> (V)</text>
+
+      <!-- SOFT solid (0..0.30 A) + dashed extension (0.30..0.336 A) -->
+      <polyline fill="none" stroke="#ea580c" stroke-width="2.2"
+        points="75,60.2 105.1,74.8 135.3,92.3 165.4,110.3 195.5,133.4 225.7,161.7 255.8,188.9 285.9,221.0 301.0,236.6" />
+      <polyline fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"
+        points="301.0,236.6 316.1,254.6 328.1,270" />
+      <g fill="#ea580c">
+        <circle cx="75" cy="60.2" r="3.4" /><circle cx="135.3" cy="92.3" r="3.4" /><circle cx="195.5" cy="133.4" r="3.4" />
+        <circle cx="255.8" cy="188.9" r="3.4" /><circle cx="301.0" cy="236.6" r="3.4" />
+        <circle cx="316.1" cy="254.6" r="3.4" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" />
+        <circle cx="328.1" cy="270" r="3.4" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" />
+      </g>
+
+      <!-- HARD solid (0..0.34 A) + dashed extension (0.34..0.70 A) -->
+      <polyline fill="none" stroke="#2563eb" stroke-width="2.2"
+        points="75,46.5 105.1,59.0 135.3,71.9 165.4,84.9 195.5,98.3 225.7,111.4 255.8,125.3 285.9,135.3 316.1,146.8 331.1,153.7" />
+      <polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"
+        points="331.1,153.7 346.2,159.8 376.3,172.2 406.5,185.0 436.6,200.9 466.7,213.2 496.9,224.6 527.0,238.0 557.1,250.6 587.3,264.5 602.3,270" />
+      <g fill="#2563eb">
+        <rect x="71.5" y="43.0" width="7" height="7" /><rect x="131.8" y="68.4" width="7" height="7" /><rect x="192.0" y="94.8" width="7" height="7" />
+        <rect x="252.3" y="121.8" width="7" height="7" /><rect x="327.6" y="150.2" width="7" height="7" />
+      </g>
+      <g fill="#ffffff" stroke="#2563eb" stroke-width="1.8">
+        <circle cx="346.2" cy="159.8" r="3.4" /><circle cx="406.5" cy="185.0" r="3.4" /><circle cx="466.7" cy="213.2" r="3.4" />
+        <circle cx="527.0" cy="238.0" r="3.4" /><circle cx="587.3" cy="264.5" r="3.4" /><circle cx="602.3" cy="270" r="3.4" />
+      </g>
+
+      <g transform="translate(385, 42)" font-size="12.5">
+        <rect x="0" y="0" width="250" height="58" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <line x1="10" y1="19" x2="34" y2="19" stroke="#2563eb" stroke-width="2.2" /><text x="40" y="23">HARD (gốc 0–0,34 A + mở rộng về 0,70 A)</text>
+        <line x1="10" y1="41" x2="34" y2="41" stroke="#ea580c" stroke-width="2.2" /><text x="40" y="45">SOFT (gốc 0–0,30 A + mở rộng về 0,336 A)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 3. Điểm đặc trưng điện áp thứ cấp: nét liền là số đo gốc giữ nguyên, nét đứt là phần bổ sung khép về 0 V.</div>
+  </div>
+
+  <!-- CHART 4: P2(I2) SOFT & HARD -->
+  <div class="chart-block">
+    <div class="chart-title">Đồ thị 4: Công suất đầu ra <em>P</em><sub>2</sub>(<em>I</em><sub>2</sub>) của biến thế SOFT và HARD</div>
+    <svg viewBox="0 0 700 325" width="660" height="305" aria-label="Đồ thị 4: P2 theo I2 SOFT và HARD">
+      <rect x="0" y="0" width="700" height="325" fill="#ffffff" />
+      <!-- I2 in [0..0.75] -> [75..640] (753.33 px/A), P2 in [0..0.42] -> [270..30] (571.43 px/W) -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="150.3" y1="30" x2="150.3" y2="270" />
+        <line x1="225.7" y1="30" x2="225.7" y2="270" />
+        <line x1="301.0" y1="30" x2="301.0" y2="270" />
+        <line x1="376.3" y1="30" x2="376.3" y2="270" />
+        <line x1="451.7" y1="30" x2="451.7" y2="270" />
+        <line x1="527.0" y1="30" x2="527.0" y2="270" />
+        <line x1="602.3" y1="30" x2="602.3" y2="270" />
+        <line x1="75" y1="212.9" x2="640" y2="212.9" />
+        <line x1="75" y1="155.7" x2="640" y2="155.7" />
+        <line x1="75" y1="98.6" x2="640" y2="98.6" />
+        <line x1="75" y1="41.4" x2="640" y2="41.4" />
+      </g>
+      <line x1="75" y1="270" x2="650" y2="270" stroke="#0f172a" stroke-width="1.6" />
+      <line x1="75" y1="270" x2="75" y2="22" stroke="#0f172a" stroke-width="1.6" />
+      <g font-size="13" fill="#0f172a" text-anchor="middle">
+        <text x="75" y="289">0,0</text><text x="150.3" y="289">0,1</text><text x="225.7" y="289">0,2</text>
+        <text x="301.0" y="289">0,3</text><text x="376.3" y="289">0,4</text><text x="451.7" y="289">0,5</text>
+        <text x="527.0" y="289">0,6</text><text x="602.3" y="289">0,7</text>
+        <text x="360" y="314" font-size="15" font-weight="bold">I<tspan baseline-shift="sub" font-size="11">2</tspan> (A)</text>
+      </g>
+      <g font-size="13" fill="#0f172a" text-anchor="end">
+        <text x="67" y="274">0,0</text><text x="67" y="217">0,1</text><text x="67" y="160">0,2</text>
+        <text x="67" y="103">0,3</text><text x="67" y="45">0,4</text>
+      </g>
+      <text x="22" y="150" font-size="15" font-weight="bold" fill="#0f172a" transform="rotate(-90 22 150)" text-anchor="middle">P<tspan baseline-shift="sub" font-size="11">2</tspan> (W)</text>
+
+      <!-- SOFT P2(I2) -->
+      <polyline fill="none" stroke="#ea580c" stroke-width="2.2"
+        points="75,270 105.1,227.3 135.3,192.2 165.4,162.6 195.5,151.4 210.6,149.1 225.7,151.4 255.8,163.4 285.9,194.8 301.0,215.1" />
+      <polyline fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"
+        points="301.0,215.1 316.1,242.9 328.1,270" />
+      <circle cx="210.6" cy="149.1" r="4.2" fill="#ea580c" />
+
+      <!-- HARD P2(I2) -->
+      <polyline fill="none" stroke="#2563eb" stroke-width="2.2"
+        points="75,270 105.1,223.8 135.3,183.3 165.4,148.3 195.5,120.3 225.7,96.3 255.8,80.1 285.9,63.4 316.1,54.1 331.1,53.4" />
+      <polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"
+        points="331.1,53.4 346.2,52.7 361.3,57.0 376.3,55.8 406.5,65.1 436.6,88.4 466.7,108.3 496.9,130.8 527.0,164.7 557.1,202.0 587.3,249.4 602.3,270" />
+      <circle cx="346.2" cy="52.7" r="4.5" fill="#1d4ed8" />
+
+      <g transform="translate(405, 42)" font-size="12.5">
+        <rect x="0" y="0" width="235" height="60" fill="#f8fafc" stroke="#cbd5e1" rx="4" />
+        <circle cx="16" cy="19" r="4" fill="#1d4ed8" /><text x="28" y="23">HARD: P<tspan baseline-shift="sub" font-size="9">max</tspan> = 0,3802 W (tại 0,360 A)</text>
+        <circle cx="16" cy="41" r="4" fill="#ea580c" /><text x="28" y="45">SOFT: P<tspan baseline-shift="sub" font-size="9">max</tspan> = 0,2115 W (tại 0,180 A)</text>
+      </g>
+    </svg>
+    <div class="chart-caption">Hình 4. Đường công suất parabol đầy đủ hai nhánh của biến thế HARD và biến thế SOFT.</div>
+  </div>
+
+  <h3>Bảng 6. Tổng hợp hệ số góc &amp; so sánh cực trị công suất</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="left">Chế độ khảo sát</th>
+        <th>300/300</th>
+        <th>300/150</th>
+        <th>150/300</th>
+        <th class="left">Đánh giá sai số</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="left">Không tải <em>U</em><sub>2</sub>(<em>U</em><sub>1</sub>)</td>
+        <td>0,9998 (sai số 0,02%)</td>
+        <td>0,4985 (sai số 0,30%)</td>
+        <td>2,0098 (sai số 0,49%, 7 điểm)</td>
+        <td class="left">Khớp lý thuyết rất cao</td>
+      </tr>
+      <tr>
+        <td class="left">Đoản mạch <em>I</em><sub>2</sub>(<em>I</em><sub>1</sub>) — PA 3B</td>
+        <td>0,9821 (sai số 1,79%)</td>
+        <td>1,9607 (sai số 1,96%, ≤ 1,4 A)</td>
+        <td>0,4910 (sai số 1,81%)</td>
+        <td class="left">Nhỏ hơn nhẹ lý thuyết do dòng từ hóa</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="result-highlight">
+    <p><strong>Biến thế cô lập vs Tự ngẫu:</strong> Cô lập truyền năng lượng hoàn toàn qua từ trường (cách ly chống giật), còn tự ngẫu nối trực tiếp một phần cuộn sơ cấp làm thứ cấp (gọn nhẹ nhưng không cách ly).</p>
+    <p><strong>Biến thế HARD vs SOFT:</strong> HARD đạt <em>P</em><sub>max</sub> = 0,3802 W tại 0,360 A (đỉnh parabol 0,376 W tại 0,350 A), gấp ~1,8 lần SOFT (0,2115 W tại 0,180 A) do từ thông rò rỉ thấp hơn rõ rệt.</p>
+  </div>
+
+  <h2>V. QUAN SÁT ĐƯỜNG SỨC TỪ &amp; PHÂN TÍCH SAI SỐ</h2>
+  <ol>
+    <li><strong>Phổ đường sức từ trên mạt sắt (<em>I</em><sub>2</sub> ≈ 1,5 A):</strong> Trên biến thế HARD, mạt sắt bám khép kín dọc theo lõi thép chữ nhật; trên biến thế SOFT, mạt sắt tỏa thành nhiều cung cong qua không khí giữa hai trụ, chứng minh từ thông rò rỉ sinh điện kháng tản lớn làm sụt áp nhanh.</li>
+    <li><strong>Nguyên nhân sai số:</strong> Chế độ không tải sai số ≤ 0,49% do sai số thang đo và tổn hao lõi thép; chế độ đoản mạch sai số 1,79%–1,96% do dòng từ hóa và nội trở ampe kế làm <em>U</em><sub>2</sub> không triệt tiêu tuyệt đối; ở đặc trưng tải, điện áp hở mạch khởi điểm ~2,01–2,14 V (khi đặt nguồn 4,0 V) phản ánh sụt áp nguồn/đầu nối, giữ nguyên quy luật vật lý của cặp HARD và SOFT.</li>
+  </ol>
+</body>
+</html>

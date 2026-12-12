@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "labId": "lab_03",
+    "number": 3,
+    "title": "Chuyển động của điện tử trong điện – từ trường, xác định e/m",
+    "shortTitle": "Bài 3: Điện – từ trường & xác định e/m",
+    "course": "THVLDC2 — Trường Đại học Khoa học Tự nhiên (ĐHQGHN)",
+    "student": {
+      "name": "Vũ Hoàng Long",
+      "studentId": "25000741",
+      "major": "Công Nghệ Bán Dẫn",
+      "classGroup": "PHY2308 8 (Chiều Thứ 4)",
+      "instructor": "PGS.TS Trịnh Thị Loan"
+    },
+    "dataLockMode": "Phương án A (số liệu bài 3 chuẩn.xlsx, chuẩn công thức HUS)"
+  },
+  "apparatus": {
+    "bench": { "width": 8.6, "depth": 4.6 },
+    "units": [
+      { "id": "hv_up", "name": "Nguồn cao áp trên (U_p, 10 kV)", "position": [-2.7, 0.85, -0.35], "defaultValue": 4.0, "unit": "kV" },
+      { "id": "hv_ua", "name": "Nguồn cao áp dưới (U_A, 10 kV)", "position": [-2.7, 0.28, -0.35], "defaultValue": 4.0, "unit": "kV" },
+      { "id": "thomson_tube", "name": "Ống tia điện tử Thomson & lưới huỳnh quang 0–9 cm", "position": [0.0, 0.72, -0.2], "d": 0.055 },
+      { "id": "helmholtz_coils", "name": "Cặp cuộn dây Helmholtz (N = 320 vòng, R = 0,067 m)", "position": [0.0, 0.72, -0.2], "N": 320, "R": 0.067, "C_B": 0.0042945 },
+      { "id": "dc_supply", "name": "Nguồn dòng DC hạ áp LEYBOLD", "position": [2.75, 0.35, -0.32], "defaultCurrent": 0.2 }
+    ],
+    "cameraPresets": [
+      { "id": "overview", "label": "Toàn cảnh", "position": [0.1, 2.85, 5.2], "target": [0.0, 0.65, -0.15] },
+      { "id": "tube", "label": "Ống tia & lưới", "position": [0.05, 0.92, 1.85], "target": [-0.05, 0.74, -0.18] },
+      { "id": "hv_stack", "label": "Cụm cao áp trái", "position": [-2.55, 0.88, 1.9], "target": [-2.7, 0.56, -0.35] },
+      { "id": "dc_supply", "label": "Nguồn DC phải", "position": [2.75, 0.72, 1.8], "target": [2.75, 0.35, -0.32] },
+      { "id": "wiring", "label": "Chân cắm & dây", "position": [0.1, 1.45, 3.1], "target": [0.0, 0.48, -0.2] }
+    ]
+  },
+  "wiring": {
+    "terminals": [
+      { "id": "ua_pos", "label": "U_A (+)", "polarity": "+", "color": "#dc2626", "position": [-2.42, 0.14, 0.02] },
+      { "id": "ua_neg", "label": "U_A (−)", "polarity": "-", "color": "#2563eb", "position": [-2.65, 0.14, 0.02] },
+      { "id": "up_pos", "label": "U_p (+)", "polarity": "+", "color": "#dc2626", "position": [-2.42, 0.70, 0.02] },
+      { "id": "up_neg", "label": "U_p (−)", "polarity": "-", "color": "#1e293b", "position": [-2.65, 0.70, 0.02] },
+      { "id": "tube_anode", "label": "Anốt (+)", "polarity": "+", "color": "#dc2626", "position": [0.95, 0.74, 0.02] },
+      { "id": "tube_cathode", "label": "Catốt (−)", "polarity": "-", "color": "#2563eb", "position": [1.08, 0.70, 0.02] },
+      { "id": "plate_top", "label": "Bản tụ trên", "polarity": "+", "color": "#dc2626", "position": [-0.08, 1.24, -0.18] },
+      { "id": "plate_bot", "label": "Bản tụ dưới", "polarity": "-", "color": "#1e293b", "position": [-0.32, 0.24, 0.06] },
+      { "id": "coil_in", "label": "Cuộn H (+)", "polarity": "+", "color": "#2563eb", "position": [-0.14, 0.15, 0.16] },
+      { "id": "coil_out", "label": "Cuộn H (−)", "polarity": "-", "color": "#1e293b", "position": [0.16, 0.15, 0.16] },
+      { "id": "dc_pos", "label": "DC (+)", "polarity": "+", "color": "#dc2626", "position": [3.08, 0.19, 0.05] },
+      { "id": "dc_neg", "label": "DC (−)", "polarity": "-", "color": "#2563eb", "position": [3.26, 0.19, 0.05] }
+    ],
+    "standardConnections": [
+      { "from": "ua_pos", "to": "tube_anode", "color": "#dc2626", "role": "anode_hv" },
+      { "from": "ua_neg", "to": "tube_cathode", "color": "#1e293b", "role": "cathode_return" },
+      { "from": "up_pos", "to": "plate_top", "color": "#dc2626", "role": "plate_hv" },
+      { "from": "up_neg", "to": "plate_bot", "color": "#1e293b", "role": "plate_gnd" },
+      { "from": "dc_pos", "to": "coil_in", "color": "#dc2626", "role": "helmholtz_pos" },
+      { "from": "dc_neg", "to": "coil_out", "color": "#2563eb", "role": "helmholtz_neg" }
+    ]
+  },
+  "physicsModel": {
+    "constants": {
+      "e_over_m_ref": 1.7588e11,
+      "N_turns": 320,
+      "R_coil_m": 0.067,
+      "d_plate_m": 0.055,
+      "E_factor": 0.75,
+      "C_B_T_per_A": 0.0042945
+    },
+    "operatingRanges": {
+      "U_A_kV": [2.0, 5.0],
+      "U_p_kV": [0.0, 5.0],
+      "I_coil_A": [0.0, 0.8]
+    }
+  },
+  "dataProcessing": {
+    "lockedSummary": {
+      "e_over_m_method1": 1.52e11,
+      "e_over_m_method1_uncertainty": 0.11e11,
+      "e_over_m_method1_diff_pct": -13.59,
+      "k_r": 350.37,
+      "k_r_uncertainty": 26.17,
+      "r2_method1": 0.989,
+      "e_over_m_method2": 4.65e10,
+      "e_over_m_method2_with_E_meas": 9.38e10,
+      "e_over_m_method2_diff_pct": -73.56,
+      "k_v_kVinv_per_A2": 0.5766,
+      "r2_method2": 0.9869
+    },
+    "electricFieldSlopes": [
+      { "U_p_kV": 2.0, "k_E": 0.0263, "delta_kE": 0.0005, "R2": 0.9979, "E_meas": 42125, "E_theory": 27273, "diffPct": 54.46 },
+      { "U_p_kV": 3.0, "k_E": 0.0390, "delta_kE": 0.0006, "R2": 0.9984, "E_meas": 62443, "E_theory": 40909, "diffPct": 52.64 },
+      { "U_p_kV": 4.0, "k_E": 0.0484, "delta_kE": 0.0006, "R2": 0.9993, "E_meas": 77467, "E_theory": 54545, "diffPct": 42.02 },
+      { "U_p_kV": 5.0, "k_E": 0.0557, "delta_kE": 0.0011, "R2": 0.9984, "E_meas": 89164, "E_theory": 68182, "diffPct": 30.77 }
+    ],
+    "table2Electric": [
+      { "x": 1, "x2": 1, "y2": 0.00, "y3": 0.00, "y4": 0.00, "y5": 0.00 },
+      { "x": 2, "x2": 4, "y2": 0.10, "y3": 0.10, "y4": 0.12, "y5": 0.20 },
+      { "x": 3, "x2": 9, "y2": 0.19, "y3": 0.29, "y4": 0.35, "y5": 0.40 },
+      { "x": 4, "x2": 16, "y2": 0.35, "y3": 0.52, "y4": 0.70, "y5": 0.80 },
+      { "x": 5, "x2": 25, "y2": 0.55, "y3": 0.89, "y4": 1.10, "y5": 1.35 },
+      { "x": 6, "x2": 36, "y2": 0.85, "y3": 1.39, "y4": 1.70, "y5": 1.95 },
+      { "x": 7, "x2": 49, "y2": 1.25, "y3": 1.90, "y4": 2.30, "y5": null },
+      { "x": 8, "x2": 64, "y2": 1.65, "y3": 2.40, "y4": null, "y5": null },
+      { "x": 9, "x2": 81, "y2": 2.10, "y3": null, "y4": null, "y5": null }
+    ],
+    "table3Magnetic": [
+      { "x": 1, "y010": 0.00, "r010": null, "y015": 0.00, "r015": null, "y020": 0.00, "r020": null, "y025": 0.00, "r025": null },
+      { "x": 2, "y010": 0.02, "r010": 100.01, "y015": 0.03, "r015": 66.68, "y020": 0.04, "r020": 50.02, "y025": 0.05, "r025": 40.03 },
+      { "x": 3, "y010": 0.08, "r010": 56.29, "y015": 0.10, "r015": 45.05, "y020": 0.14, "r020": 32.21, "y025": 0.18, "r025": 25.09 },
+      { "x": 4, "y010": 0.18, "r010": 44.53, "y015": 0.22, "r015": 36.47, "y020": 0.30, "r020": 26.82, "y025": 0.40, "r025": 20.20 },
+      { "x": 5, "y010": 0.31, "r010": 40.48, "y015": 0.39, "r015": 32.25, "y020": 0.52, "r020": 24.30, "y025": 0.70, "r025": 18.21 },
+      { "x": 6, "y010": 0.48, "r010": 37.74, "y015": 0.60, "r015": 30.30, "y020": 0.81, "r020": 22.63, "y025": 1.10, "r025": 16.91 },
+      { "x": 7, "y010": 0.68, "r010": 36.37, "y015": 0.85, "r015": 29.25, "y020": 1.15, "r020": 21.88, "y025": 1.58, "r025": 16.30 },
+      { "x": 8, "y010": 0.92, "r010": 35.24, "y015": 1.15, "r015": 28.40, "y020": 1.55, "r020": 21.42, "y025": 2.15, "r025": 15.96 },
+      { "x": 9, "y010": 1.20, "r010": 34.35, "y015": 1.50, "r015": 27.75, "y020": 2.00, "r020": 21.25, "y025": 2.80, "r025": 15.86 }
+    ],
+    "table6LinearMagnetic": [
+      { "I": 0.10, "I2": 0.0100, "r_cm": 48.13, "r_m": 0.4813, "inv_r2": 4.32 },
+      { "I": 0.15, "I2": 0.0225, "r_cm": 37.02, "r_m": 0.3702, "inv_r2": 7.30 },
+      { "I": 0.20, "I2": 0.0400, "r_cm": 27.57, "r_m": 0.2757, "inv_r2": 13.16 },
+      { "I": 0.25, "I2": 0.0625, "r_cm": 21.07, "r_m": 0.2107, "inv_r2": 22.53 }
+    ],
+    "table4VelocityFilter": [
+      { "U_A_kV": 3.0, "inv_UA": 0.333, "I1": 0.62, "I2": 0.62, "I3": 0.62, "I_avg": 0.620, "I2_avg": 0.3844 },
+      { "U_A_kV": 4.0, "inv_UA": 0.250, "I1": 0.46, "I2": 0.47, "I3": 0.48, "I_avg": 0.470, "I2_avg": 0.2209 },
+      { "U_A_kV": 5.0, "inv_UA": 0.200, "I1": 0.40, "I2": 0.40, "I3": 0.40, "I_avg": 0.400, "I2_avg": 0.1600 }
+    ]
+  },
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "bao_cao",
+        "label": "Báo cáo hoàn chỉnh Bài 3 (TNR 16 pt + 5 đồ thị SVG)",
+        "fileName": "lab_03_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_03_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "audit_vandap",
+        "label": "Hồ sơ Audit & Vấn đáp 5 tầng Bài 3 (PDF)",
+        "fileName": "lab_03_audit_va_vandap.pdf",
+        "href": "/exports/lab_03_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Khảo sát quỹ đạo chùm điện tử trong điện trường đều (U_p), từ trường đều cặp cuộn Helmholtz (I) và điện – từ trường vuông góc (bộ lọc vận tốc), qua đó xác định điện tích riêng e/m của electron theo hai phương pháp độc lập và đối chiếu giá trị chuẩn 1,7588 × 10¹¹ C/kg.",
+      "theory": [
+        "Gia tốc anốt: v₀ = √(2·(e/m)·U_A).",
+        "Điện trường đều (I = 0 A): y = (E / (4·U_A))·x² = k_E·x² ⇒ E_đo = 4·U_A·k_E; lý thuyết hiệu chỉnh hiệu ứng biên E_lt = 0,75·(U_p / d) với d = 0,055 m.",
+        "Từ trường đều (U_p = 0 V): B = C_B·I với C_B = μ₀·(4/5)^(3/2)·(N / R) ≈ 4,2945 × 10⁻³ T/A (N = 320 vòng, R = 0,067 m). Quỹ đạo tròn r = (x² + y²)/(2y) ⇒ 1/r̄² = k_r·I² ⇒ (e/m)₁ = (2·U_A·k_r)/C_B².",
+        "Bộ lọc vận tốc (y = 0 cm): e·E = e·v₀·B ⇒ 1/U_A = k_v·Ī² ⇒ (e/m)₂ = (k_v·E²)/(2·C_B²)."
+      ],
+      "setupSteps": [
+        "Đặt 2 nguồn cao áp 10 kV xếp chồng bên trái: nguồn dưới cấp U_A cho anốt/catốt súng điện tử, nguồn trên cấp U_p cho hai bản tụ phẳng (giắc đỏ lên đỉnh ống, dây đen nối bản dưới).",
+        "Đặt ống Thomson nằm ngang ở giữa hai cuộn dây Helmholtz (320 vòng, khoảng cách đúng bằng bán kính R = 0,067 m).",
+        "Nối tiếp hai cuộn Helmholtz vào nguồn dòng DC hạ áp bên phải; kiểm tra vặn mọi núm áp/dòng về 0 trước khi đóng điện."
+      ],
+      "measurementSteps": [
+        "Đặt U_A = 4,0 kV, kiểm tra chùm tia gốc trùng trục ngang y = 0.",
+        "Phần 1 (I = 0): Lần lượt đặt U_p = 2,0; 3,0; 4,0; 5,0 kV, đọc tọa độ y theo x = 1–9 cm (Bảng 2).",
+        "Phần 2 (U_p = 0): Tăng dòng cuộn Helmholtz I = 0,10; 0,15; 0,20; 0,25 A, đọc tọa độ y tại x = 1–9 cm (Bảng 3).",
+        "Phần 3 (Bộ lọc vận tốc, U_p = 4,0 kV): Đặt U_A = 3,0; 4,0; 5,0 kV, điều chỉnh dòng I sao cho tia về đúng trục thẳng y = 0, đo 3 lần lấy Ī (Bảng 4)."
+      ],
+      "practicalNotes": [
+        "Chú ý hướng lệch của lực Lorentz phải ngược chiều lực điện khi làm bộ lọc vận tốc; nếu tăng I mà tia lệch mạnh hơn thì đảo hai đầu giắc DC vào cuộn Helmholtz.",
+        "Vệt huỳnh quang dày ~1–2 mm nên đọc thẳng góc tránh thị sai; ở x = 1 cm (y = 0,00) không tính vào trung bình r̄ để tránh chia 0.",
+        "Không để chùm tia đứng yên cường độ quá gắt một chỗ quá lâu trên lưới huỳnh quang."
+      ],
+      "tableRecordingGuide": [
+        "Khóa cứng toàn bộ số đo gốc theo file số liệu bài 3 chuẩn.xlsx (Phương án A).",
+        "Bảng 2 ghi y theo cm ứng với x = 1–9 cm (ô nào tia vượt khung ghi dấu gạch ngang).",
+        "Bảng 3 tính r = (x² + y²)/(2y) tại x = 2–9 cm, lấy trung bình r̄ = 48,13; 37,02; 27,57; 21,07 cm.",
+        "Bảng 4 đo 3 lần I₁, I₂, I₃ tại mỗi mức U_A rồi tính Ī và Ī²."
+      ],
+      "dataProcessingGuide": [
+        "Hồi quy Bảng 2 (y theo x²) cho k_E = 0,0263; 0,0390; 0,0484; 0,0557 cm/cm² ⇒ E_đo = 42 125 đến 89 164 V/m.",
+        "Đồ thị 3 (y theo x trong từ trường): bắt buộc vẽ điểm đo kèm cung tròn y = r̄ − √(r̄² − x²), KHÔNG fit đa thức.",
+        "Hồi quy 1/r̄² theo I² cho k_r = 350,37 ± 26,17 m⁻²/A² (R² = 0,9890) ⇒ (e/m)₁ = (1,52 ± 0,11) × 10¹¹ C/kg (−13,59%).",
+        "Hồi quy 1/U_A theo Ī² cho k_v = 0,5766 kV⁻¹/A² = 5,766 × 10⁻⁴ V⁻¹/A² ⇒ (e/m)₂ = 4,65 × 10¹⁰ C/kg (nếu thay E_đo = 77 467 V/m đạt 9,38 × 10¹⁰ C/kg)."
+      ],
+      "reportAuditNotes": [
+        "Đã khóa cứng Phương án A và đồng bộ độ dốc Bảng 5 khớp hoàn toàn Đồ thị 2.",
+        "Đã khắc phục lỗi đổi đơn vị k_v (10⁻³ chứ không phải 10⁻⁶) và bỏ kiểu fit đa thức sai trên Đồ thị 3.",
+        "Giữ ghi chú đối chiếu bộ số cũ trong Bài 3_THVL2.pdf và thông số Bảng 1 (50 mm; 6,75 cm) để sẵn sàng trả lời vấn đáp."
+      ]
+    },
+    "revisedReport": "BÁO CÁO BÀI 3 (PHƯƠNG ÁN A KHÓA CỨNG): (e/m)₁ = (1,52 ± 0,11) × 10¹¹ C/kg (lệch −13,59% so với 1,7588 × 10¹¹ C/kg); (e/m)₂ = 4,65 × 10¹⁰ C/kg (lệch −73,56% với E_lt = 54 545,5 V/m, và tăng lên 9,38 × 10¹⁰ C/kg nếu thay E_đo = 77 467 V/m).",
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Sơ đồ & Thiết bị",
+        "question": "Đảo cực cặp cuộn Helmholtz (hoặc đấu hai cuộn ngược chiều nhau) gây hiện tượng gì trên màn huỳnh quang?",
+        "answer": "Đảo cực cả hai cuộn làm từ trường B đổi dấu khiến lực Lorentz F_L cùng chiều lực điện F_đ, nên trong bộ lọc vận tốc tia càng lệch mạnh ra khỏi trục y = 0 cm khi tăng dòng I. Nếu đấu hai cuộn ngược chiều nhau, từ trường ở tâm triệt tiêu (B ≈ 0 T) làm tia gần như đi thẳng.",
+        "followUp": "Nếu lỡ cắm ngược cực hai cuộn khi thí nghiệm thì có cách nào cân bằng lại mà không rút dây DC không?",
+        "trapNote": "Có thể đảo cực điện áp U_p trên hai bản tụ để lực điện đổi chiều tương ứng."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Lý thuyết & Công thức",
+        "question": "Vì sao hai cuộn dây Helmholtz phải đặt cách nhau một khoảng đúng bằng bán kính R = 0,067 m?",
+        "answer": "Tại khoảng cách D = R, cả đạo hàm bậc 1 (dB/dz) và đạo hàm bậc 2 (d²B/dz²) tại trung điểm đều bằng 0, tạo vùng từ trường đều rộng nhất xung quanh ống tia điện tử với C_B = μ₀·(4/5)^(3/2)·(N/R) = 4,2945 × 10⁻³ T/A.",
+        "followUp": "Nếu kéo hai cuộn xa nhau hơn D > R thì quỹ đạo chùm tia trong Bảng 3 biến đổi thế nào?",
+        "trapNote": "Từ trường bị lõm yếu ở tâm và mạnh ở rìa gần mặt cuộn nên cung quỹ đạo không còn bán kính r không đổi; tuyệt đối không dùng công thức một cuộn dây μ₀·N·I/(2R)."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Đồ thị & Số liệu gốc",
+        "question": "Tại sao Đồ thị 3 (y theo x trong từ trường đều) không được fit đa thức bậc 2 hay bậc n trong Excel?",
+        "answer": "Vì trong từ trường đều lực Lorentz luôn vuông góc với vận tốc nên quỹ đạo là cung tròn y = r̄ − √(r̄² − x²), không phải parabol. Ở I = 0,25 A (r̄ = 21,07 cm) và x = 9 cm, cung tròn cho y = 2,02 cm còn xấp xỉ parabol cho 1,92 cm.",
+        "followUp": "Vì sao ở x = 2 cm (I = 0,10 A), giá trị r lại vọt lên tới 100,01 cm và điểm x = 1 cm lại bỏ trống?",
+        "trapNote": "Công thức r = (x² + y²)/(2y) có y ở mẫu số: ở x = 1 cm có y = 0 gây chia 0 nên loại khỏi AVERAGE; ở x = 2 cm, y = 0,02 cm nên sai số đọc ±0,01 cm bị khuếch đại 50% kéo r̄ tăng lên 48,13 cm."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biện luận sai số",
+        "question": "Vì sao E_đo ở Bảng 5 lại lớn hơn E_lt = 0,75·(U_p/d) tới 30%–55%, và vì sao (e/m)₂ lệch −73,56%?",
+        "answer": "Do hiệu ứng rìa của hai bản tụ phẳng hữu hạn làm đường sức phình ra ngoài và mốc x = 1 cm lệch nhẹ so với điểm bắt đầu chịu lực điện thực tế (ở U_p = 4,0 kV: E_đo = 77 467 V/m so với E_lt = 54 545 V/m). Vì (e/m)₂ = (k_v·E²)/(2·C_B²) tỉ lệ với E² nên sai lệch của E_lt bị bình phương lên, cộng thêm tung độ gốc b = 0,1140 kV⁻¹ kéo (e/m)₂ xuống 4,65 × 10¹⁰ C/kg.",
+        "followUp": "Nếu thay E_đo = 77 467 V/m vào tính (e/m)₂ thì kết quả thay đổi ra sao?",
+        "trapNote": "Thay E_đo cho (e/m)₂ = 9,38 × 10¹⁰ C/kg (tăng gấp đôi); chú ý khi đổi đơn vị k_v từ kV⁻¹/A² sang V⁻¹/A² phải nhân 10⁻³, tránh nhầm 10⁻⁶."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Biến thể 'Nếu làm khác đi được không?'",
+        "question": "Trong bộ lọc vận tốc, nếu tăng U_A từ 3,0 lên 5,0 kV (giữ nguyên U_p = 4,0 kV) thì dòng cân bằng Ī phải tăng hay giảm?",
+        "answer": "Dòng Ī phải giảm theo quy luật I ∝ 1/√U_A (Bảng 4: 0,620 → 0,470 → 0,400 A). Vì tăng U_A làm vận tốc v₀ tăng nên lực Lorentz e·v₀·B tăng; để giữ e·v₀·B = e·E khi E không đổi, bắt buộc phải giảm cảm ứng từ B (giảm I).",
+        "followUp": "Nếu giữ nguyên U_A = 4,0 kV mà tăng U_p lên 5,0 kV thì dòng Ī cần chỉnh thế nào?",
+        "trapNote": "Tăng U_p làm lực điện tăng nên phải tăng I tỉ lệ thuận với U_p để lực Lorentz cân bằng lại."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Đối chiếu hai phương pháp",
+        "question": "Giữa hai phương pháp trong Bài 3, phương pháp nào tin cậy hơn và vì sao?",
+        "answer": "Phương pháp quỹ đạo tròn trong từ trường đều cho (e/m)₁ = (1,52 ± 0,11) × 10¹¹ C/kg (chỉ lệch −13,59% so với 1,7588 × 10¹¹ C/kg) tin cậy hơn nhiều so với bộ lọc vận tốc (−73,56%), vì từ trường cặp cuộn Helmholtz có độ đồng nhất rất cao và không chịu ảnh hưởng bởi hiệu ứng biên tụ phẳng hay sai số bình phương của E.",
+        "followUp": "Có cách xử lý toán học nào từ chính Bảng 3 để (e/m)₁ tiệm cận 1,76 × 10¹¹ C/kg hơn không?",
+        "trapNote": "Khớp bình phương tối thiểu x² + y² = 2·r̄·y thay vì trung bình cộng rᵢ sẽ giảm trọng số của điểm nhiễu x = 2 cm."
+      }
+    ]
+  }
+}

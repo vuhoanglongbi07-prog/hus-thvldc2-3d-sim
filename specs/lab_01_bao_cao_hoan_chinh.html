@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Thực hành VLĐC 2 — Bài 1: Sóng dừng trên dây Lecher</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm 2cm 2cm 3cm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.45;
+      color: #111111;
+      background: #ffffff;
+      max-width: 21cm;
+      margin: 0 auto;
+      padding: 2cm 2cm 2cm 3cm;
+    }
+    .nowrap {
+      white-space: nowrap;
+    }
+    h1 {
+      font-size: 18pt;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 18pt 0 14pt;
+      letter-spacing: 0.3px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h2 {
+      font-size: 16pt;
+      margin: 16pt 0 8pt;
+      font-weight: bold;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 16pt;
+      margin: 12pt 0 6pt;
+      font-weight: bold;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .table-caption,
+    .keep-with-next {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .table-caption {
+      margin: 10pt 0 4pt;
+      font-weight: bold;
+      text-align: left;
+    }
+    p {
+      margin: 6pt 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 6pt 0 8pt 24pt;
+      padding: 0;
+    }
+    li {
+      margin: 4pt 0;
+      text-align: justify;
+    }
+    .header-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12pt;
+    }
+    .header-grid td {
+      border: none;
+      padding: 2pt 6pt 2pt 0;
+      vertical-align: top;
+      text-align: left;
+      font-size: 16pt;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6pt 0 14pt;
+      font-size: 15pt;
+    }
+    table.data-table thead {
+      display: table-header-group;
+    }
+    table.data-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #222222;
+      padding: 6pt 8pt;
+      vertical-align: middle;
+    }
+    table.data-table th {
+      background-color: #eef3f8;
+      font-weight: bold;
+      text-align: center;
+    }
+    .center { text-align: center; }
+    .left { text-align: left; }
+    .comment-box td {
+      height: 85pt;
+      vertical-align: top;
+    }
+    .formula {
+      margin: 8pt 0;
+      text-align: center;
+      font-style: italic;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .formula-box {
+      border: 1px solid #444444;
+      background: #fafafa;
+      padding: 8pt 12pt;
+      margin: 8pt 0 12pt;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .table-block,
+    .formula-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .figure-wrap,
+    .figure-block {
+      margin: 14pt 0 16pt;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .figure-caption {
+      font-size: 14pt;
+      line-height: 1.35;
+      font-style: italic;
+      margin-top: 6pt;
+      text-align: center;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .note {
+      font-size: 14.5pt;
+      font-style: italic;
+    }
+    .frac {
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.9em;
+      margin: 0 2pt;
+    }
+    .frac > span {
+      display: block;
+      padding: 0 3pt;
+    }
+    .frac > span.den {
+      border-top: 1px solid #111;
+    }
+    @media print {
+      body {
+        padding: 0;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <table class="header-grid">
+    <tr>
+      <td style="width: 52%;"><strong>Họ và tên:</strong> Vũ Hoàng Long</td>
+      <td style="width: 48%;"><strong>Môn:</strong> Thực hành Vật lý đại cương 2</td>
+    </tr>
+    <tr>
+      <td><strong>MSV:</strong> 25000741</td>
+      <td><strong>Mã lớp:</strong> PHY2308 8 (Chiều T4)</td>
+    </tr>
+    <tr>
+      <td><strong>Ngành:</strong> Công Nghệ Bán Dẫn</td>
+      <td><strong>GV hướng dẫn:</strong> PGS.TS Trịnh Thị Loan</td>
+    </tr>
+  </table>
+
+  <h1>Bài 1: Sóng dừng trên dây Lecher</h1>
+
+  <table class="data-table comment-box">
+    <tr>
+      <th style="width: 50%;">Nhận xét của giảng viên về công việc chuẩn bị</th>
+      <th style="width: 50%;">Nhận xét của giảng viên về công việc thực hành và xử lý số liệu</th>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+
+  <h2>1. Mục đích thí nghiệm</h2>
+  <ul>
+    <li>Tạo sóng dừng dải decimet trên dây Lecher với các trường hợp:
+      <ul>
+        <li>Đầu cuối của dây Lecher đoản mạch.</li>
+        <li>Đầu cuối của dây Lecher để hở.</li>
+        <li>Đầu cuối của dây Lecher mắc với một điện trở thuần (trở kháng sóng đặc trưng).</li>
+      </ul>
+    </li>
+    <li>Xác định bước sóng &lambda; và vận tốc truyền sóng điện từ <em>v</em> dọc theo dây Lecher, đối chiếu với giá trị lý thuyết.</li>
+  </ul>
+
+  <h2>2. Cơ sở lý thuyết</h2>
+  <ul>
+    <li><strong>Bản chất truyền sóng:</strong> Dây Lecher là hệ hai dây dẫn tiết diện tròn đặt song song dùng để truyền dẫn sóng điện từ cao tần từ nơi phát đến nơi thu hoặc ra anten.</li>
+    <li class="formula-item"><span class="keep-with-next">Nếu khoảng cách <em>b</em> giữa hai dây rất nhỏ so với bước sóng (<em>b</em> &ll; &lambda;), sóng điện từ truyền dọc dây Lecher với vận tốc:</span>
+      <div class="formula">
+        <em>v</em> = <span class="frac"><span>1</span><span class="den">&radic;(&epsilon;<sub>0</sub>&mu;<sub>0</sub>&epsilon;&mu;)</span></span> = <span class="frac"><span><em>c</em></span><span class="den">&radic;(&epsilon;&mu;)</span></span>
+      </div>
+      trong đó <em>c</em> = 1/&radic;(&epsilon;<sub>0</sub>&mu;<sub>0</sub>) = <span class="nowrap">299 792 458</span> m/s là vận tốc ánh sáng trong chân không; &epsilon;, &mu; là hằng số điện môi và độ từ thẩm tương đối của môi trường xung quanh. Trong không khí, <em>v</em> &approx; <em>c</em>.
+    </li>
+    <li>Chọn gốc tọa độ <em>x</em> = 0 tại đầu cuối dây (điểm phản xạ), chiều dương hướng theo chiều sóng tới (các điểm trên dây nằm ở vùng <em>x</em> &le; 0). Phương trình sóng điện áp tới là: <em>U</em><sub>1</sub> = <em>U</em><sub>0</sub> sin(&omega;<em>t</em> &minus; <em>kx</em>), với &omega; = 2&pi;<em>f</em> và <em>k</em> = 2&pi;/&lambda;.</li>
+  </ul>
+
+  <p>Sóng đứng hình thành do giao thoa giữa sóng tới và sóng phản xạ từ cuối dây:</p>
+  <ul>
+    <li><strong>Trường hợp 1 — Đầu cuối đoản mạch (nối chập):</strong> Hiệu điện thế tại đầu cuối luôn bằng 0, sóng điện áp phản xạ ngược pha 180&deg; so với sóng tới (<em>U</em><sub>2</sub> = &minus;<em>U</em><sub>0</sub> sin(&omega;<em>t</em> + <em>kx</em>)); còn dòng điện qua cầu nối nên sóng dòng phản xạ cùng pha (<em>I</em><sub>2</sub> = <em>I</em><sub>0</sub> sin(&omega;<em>t</em> + <em>kx</em>)). Tại điểm đoản mạch hình thành <strong>nút điện áp</strong> và <strong>bụng dòng điện</strong>.</li>
+  </ul>
+  <div class="formula-box">
+    <em>U</em> = &minus;2<em>U</em><sub>0</sub> sin(<em>kx</em>) cos(&omega;<em>t</em>) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <em>I</em> = 2<em>I</em><sub>0</sub> cos(<em>kx</em>) sin(&omega;<em>t</em>)
+  </div>
+
+  <ul>
+    <li><strong>Trường hợp 2 — Đầu cuối hở mạch (để trống):</strong> Dòng điện tại đầu cuối bằng 0 nên sóng dòng phản xạ ngược pha 180&deg;, còn sóng điện áp phản xạ cùng pha. Tại điểm hở mạch hình thành <strong>bụng điện áp</strong> và <strong>nút dòng điện</strong> (vị trí nút dòng và nút áp đổi chỗ so với trường hợp đoản mạch).</li>
+  </ul>
+  <div class="formula-box">
+    <em>U</em> = 2<em>U</em><sub>0</sub> cos(<em>kx</em>) sin(&omega;<em>t</em>) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <em>I</em> = &minus;2<em>I</em><sub>0</sub> sin(<em>kx</em>) cos(&omega;<em>t</em>)
+  </div>
+
+  <ul>
+    <li><strong>Trường hợp 3 — Đầu cuối mắc điện trở thuần:</strong> Khi điện trở bằng trở kháng sóng đặc trưng, toàn bộ năng lượng sóng tới bị tiêu thụ trên điện trở, không có sóng phản xạ. Do không có giao thoa nên <strong>không hình thành sóng đứng</strong>.</li>
+  </ul>
+
+  <h2>3. Dụng cụ thí nghiệm</h2>
+  <div class="table-block">
+    <p class="table-caption">Bảng 1: Dụng cụ thí nghiệm</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 10%;">STT</th>
+          <th style="width: 74%;">Tên dụng cụ</th>
+          <th style="width: 16%;">Số lượng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td>Máy phát sóng dải decimet UHF, tần số 433,92 MHz, công suất phát tối đa 3 W (gồm bộ phát UHF, chân đế, nguồn nuôi)</td>
+          <td class="center">01</td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td>Vòng dipole (<em>Z</em> = 200 &Omega;) sử dụng làm anten phát</td>
+          <td class="center">01</td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td>Anten dẫn và phản xạ &lambda;/2, 1 dipole nhận &lambda;/2 tích hợp điốt, 1 dipole nhận &lambda;/2 tích hợp đèn</td>
+          <td class="center">01</td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td>Vòng lưỡng cực điện và các thanh truyền sóng (dây Lecher)</td>
+          <td class="center">01</td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td>Đèn hiển thị sự lan truyền sóng tại các nút (đầu dò dòng dùng cuộn cảm và đầu dò áp hai chân cắm)</td>
+          <td class="center">01</td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td>Thước đo cuộn dài 2 m</td>
+          <td class="center">01</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Lắp đặt và tiến hành đo</h2>
+  <h3>4.1. Nguyên tắc dò tìm sóng dừng và lắp đặt</h3>
+  <ul>
+    <li><strong>Dò sóng dòng điện:</strong> Trượt cuộn cảm mắc nối tiếp bóng đèn dọc theo dây Lecher (giữ mặt phẳng vòng dây vuông góc với đường sức từ giữa hai dây, không để cuộn cảm chạm vào thanh kim loại). Đèn sáng cực đại tại bụng dòng, tắt tại nút dòng.</li>
+    <li><strong>Dò sóng điện áp:</strong> Trượt đầu dò hai chân tiếp xúc trực tiếp lên hai thanh dây Lecher. Đèn sáng cực đại tại bụng áp, tắt tại nút áp.</li>
+    <li><strong>Lắp đặt:</strong> Kẹp máy phát UHF lên đế trụ ở chế độ <strong>CW</strong>; lắp hai thanh Lecher nằm ngang vào giá đỡ và cắm chốt 4 mm vào anten đầu ra của nguồn UHF; đặt đầu dò ở độ cao phù hợp rồi mới cấp nguồn 220 V.</li>
+  </ul>
+
+  <h3>4.2. Số liệu đo thực nghiệm</h3>
+  <p>Do bóng đèn có ngưỡng tắt sáng nên xung quanh mỗi nút xuất hiện một vùng tối. Để lấy đúng tâm nút, ta dò từ trái sang phải ghi biên đầu <em>S</em><sub>1</sub> rồi dò ngược từ phải sang trái ghi biên cuối <em>S</em><sub>2</sub>, sau đó lấy trung bình <em>S&#772;</em> = (<em>S</em><sub>1</sub> + <em>S</em><sub>2</sub>)/2.</p>
+
+  <div class="table-block">
+    <p class="table-caption">Bảng 2: Vị trí <em>S</em> của các nút dòng và nút điện áp trên dây Lecher đầu cuối đoản mạch</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 10%;"><em>N</em></th>
+          <th style="width: 18%;">Kiểu nút</th>
+          <th style="width: 24%;"><em>S</em><sub>1</sub> (cm)<br><span style="font-weight: normal; font-size: 13pt;">(trái &rarr; phải)</span></th>
+          <th style="width: 24%;"><em>S</em><sub>2</sub> (cm)<br><span style="font-weight: normal; font-size: 13pt;">(phải &rarr; trái)</span></th>
+          <th style="width: 24%;"><em>S&#772;</em> (cm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td class="center">dòng</td><td class="center">5,30</td><td class="center">8,70</td><td class="center">7,00</td></tr>
+        <tr><td class="center">2</td><td class="center">áp</td><td class="center">18,30</td><td class="center">27,80</td><td class="center">23,05</td></tr>
+        <tr><td class="center">3</td><td class="center">dòng</td><td class="center">35,90</td><td class="center">43,70</td><td class="center">39,80</td></tr>
+        <tr><td class="center">4</td><td class="center">áp</td><td class="center">52,30</td><td class="center">61,80</td><td class="center">57,05</td></tr>
+        <tr><td class="center">5</td><td class="center">dòng</td><td class="center">67,60</td><td class="center">77,40</td><td class="center">72,50</td></tr>
+        <tr><td class="center">6</td><td class="center">áp</td><td class="center">88,20</td><td class="center">88,20</td><td class="center">88,20</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-block">
+    <p class="table-caption">Bảng 3: Vị trí <em>S</em> của các nút dòng và nút điện áp trên dây Lecher đầu cuối hở mạch</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 10%;"><em>N</em></th>
+          <th style="width: 18%;">Kiểu nút</th>
+          <th style="width: 24%;"><em>S</em><sub>1</sub> (cm)<br><span style="font-weight: normal; font-size: 13pt;">(trái &rarr; phải)</span></th>
+          <th style="width: 24%;"><em>S</em><sub>2</sub> (cm)<br><span style="font-weight: normal; font-size: 13pt;">(phải &rarr; trái)</span></th>
+          <th style="width: 24%;"><em>S&#772;</em> (cm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td class="center">áp</td><td class="center">0,00</td><td class="center">9,85</td><td class="center">4,93</td></tr>
+        <tr><td class="center">2</td><td class="center">dòng</td><td class="center">15,90</td><td class="center">29,30</td><td class="center">22,60</td></tr>
+        <tr><td class="center">3</td><td class="center">áp</td><td class="center">34,30</td><td class="center">43,20</td><td class="center">38,75</td></tr>
+        <tr><td class="center">4</td><td class="center">dòng</td><td class="center">50,30</td><td class="center">59,30</td><td class="center">54,80</td></tr>
+        <tr><td class="center">5</td><td class="center">áp</td><td class="center">67,60</td><td class="center">76,30</td><td class="center">71,95</td></tr>
+        <tr><td class="center">6</td><td class="center">dòng</td><td class="center">88,20</td><td class="center">88,20</td><td class="center">88,20</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Ghi chú: Giữ nguyên 100% số đo gốc từ <em>Bài 1_THVLDC2.pdf</em> (bao gồm hàng <em>N</em> = 6 tại 88,20 cm và giá trị làm tròn 4,93 cm tại <em>N</em> = 1 Bảng 3). File tính nháp <em>bài 1.xlsx</em> chứa bộ số liệu khác, bỏ trống hàng <em>N</em> = 6 và đảo thứ tự nút Bảng 3 nên không dùng làm số liệu chính thức. Với trường hợp đầu cuối mắc điện trở thuần bằng trở kháng sóng đặc trưng, trên dây không xuất hiện nút dòng hay nút điện áp nào.</p>
+
+  <h2>5. Xử lý số liệu</h2>
+  <h3>5.1. Phương pháp hồi quy tuyến tính và công thức sai số</h3>
+  <p>Vì <em>U</em> và <em>I</em> vuông pha &pi;/2 nên khoảng cách giữa một nút dòng và một nút áp liền kề bằng &lambda;/4. Khi đó tọa độ trung bình <em>S&#772;</em> phụ thuộc tuyến tính vào thứ tự nút <em>N</em> theo dạng <em>S&#772;</em> = <em>aN</em> + <em>b</em> với hệ số góc <em>a</em> = &lambda;/4. Từ <em>n</em> = 6 điểm đo, ta xác định độ dốc <em>a</em> và sai số chuẩn của độ dốc <em>s<sub>a</sub></em> bằng phương pháp bình phương tối thiểu:</p>
+  <div class="formula-box">
+    &lambda; = 4<em>a</em>, &nbsp;&nbsp;&nbsp;&Delta;&lambda; = 4&Delta;<em>a</em> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <em>v</em> = &lambda; &middot; <em>f</em>, &nbsp;&nbsp;&nbsp;&Delta;<em>v</em> = &Delta;&lambda; &middot; <em>f</em>
+  </div>
+  <p class="note">(Trình bày cả sai số chuẩn 1&sigma; với &Delta;<em>a</em> = <em>s<sub>a</sub></em> và khoảng tin cậy 95% với hệ số Student <em>t</em><sub>0,95; 4</sub> = 2,776).</p>
+
+  <h3>5.2. Đồ thị sự phụ thuộc của vị trí nút vào thứ tự nút</h3>
+
+  <!-- Đồ thị 1: Đoản mạch (y = 16.3314x - 9.2267) -->
+  <div class="figure-wrap figure-block">
+    <svg viewBox="0 0 680 410" width="100%" style="max-width: 640px; border: 1px solid #cbd5e1; background: #fff;">
+      <text x="340" y="28" text-anchor="middle" font-family="Times New Roman" font-size="15" font-weight="bold" fill="#111">
+        ĐỒ THỊ SỰ PHỤ THUỘC CỦA VỊ TRÍ CÁC NÚT DÒNG, ĐIỆN ÁP LIÊN TIẾP
+      </text>
+      <text x="340" y="48" text-anchor="middle" font-family="Times New Roman" font-size="15" font-weight="bold" fill="#111">
+        VÀO THỨ TỰ CÁC NÚT TRONG TRƯỜNG HỢP ĐẦU CUỐI ĐOẢN MẠCH
+      </text>
+      <!-- Plot box: x in [85, 635] for N in [0, 7] (step=78.57), y in [70, 345] for S in [0, 100] (step=2.75/cm) -->
+      <!-- Horizontal grid -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="85" y1="345" x2="635" y2="345" stroke="#334155" stroke-width="1.3"/>
+        <line x1="85" y1="317.5" x2="635" y2="317.5"/>
+        <line x1="85" y1="290" x2="635" y2="290"/>
+        <line x1="85" y1="262.5" x2="635" y2="262.5"/>
+        <line x1="85" y1="235" x2="635" y2="235"/>
+        <line x1="85" y1="207.5" x2="635" y2="207.5"/>
+        <line x1="85" y1="180" x2="635" y2="180"/>
+        <line x1="85" y1="152.5" x2="635" y2="152.5"/>
+        <line x1="85" y1="125" x2="635" y2="125"/>
+        <line x1="85" y1="97.5" x2="635" y2="97.5"/>
+        <line x1="85" y1="70" x2="635" y2="70"/>
+      </g>
+      <!-- Vertical grid -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="85" y1="70" x2="85" y2="345" stroke="#334155" stroke-width="1.3"/>
+        <line x1="163.6" y1="70" x2="163.6" y2="345"/>
+        <line x1="242.1" y1="70" x2="242.1" y2="345"/>
+        <line x1="320.7" y1="70" x2="320.7" y2="345"/>
+        <line x1="399.3" y1="70" x2="399.3" y2="345"/>
+        <line x1="477.9" y1="70" x2="477.9" y2="345"/>
+        <line x1="556.4" y1="70" x2="556.4" y2="345"/>
+        <line x1="635" y1="70" x2="635" y2="345"/>
+      </g>
+      <!-- Y ticks -->
+      <g font-family="Times New Roman" font-size="13" fill="#222" text-anchor="end">
+        <text x="77" y="349">0</text>
+        <text x="77" y="321.5">10</text>
+        <text x="77" y="294">20</text>
+        <text x="77" y="266.5">30</text>
+        <text x="77" y="239">40</text>
+        <text x="77" y="211.5">50</text>
+        <text x="77" y="184">60</text>
+        <text x="77" y="156.5">70</text>
+        <text x="77" y="129">80</text>
+        <text x="77" y="101.5">90</text>
+        <text x="77" y="74">100</text>
+      </g>
+      <!-- X ticks -->
+      <g font-family="Times New Roman" font-size="13" fill="#222" text-anchor="middle">
+        <text x="85" y="363">0</text>
+        <text x="163.6" y="363">1</text>
+        <text x="242.1" y="363">2</text>
+        <text x="320.7" y="363">3</text>
+        <text x="399.3" y="363">4</text>
+        <text x="477.9" y="363">5</text>
+        <text x="556.4" y="363">6</text>
+        <text x="635" y="363">7</text>
+      </g>
+      <!-- Axis titles -->
+      <text x="360" y="392" text-anchor="middle" font-family="Times New Roman" font-size="14" font-weight="bold" fill="#111">Thứ tự nút liên tiếp N</text>
+      <text x="26" y="208" text-anchor="middle" font-family="Times New Roman" font-size="14" font-weight="bold" fill="#111" transform="rotate(-90 26 208)">Vị trí trung bình các nút S&#772; (cm)</text>
+      <!-- Linear fit line from N=1 (y_fit=7.1047 -> 325.46) to N=6 (y_fit=88.7617 -> 100.91) -->
+      <line x1="163.6" y1="325.5" x2="556.4" y2="100.9" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6,4"/>
+      <!-- Data points: N=1..6 -> (163.6, 325.75), (242.1, 281.61), (320.7, 235.55), (399.3, 188.11), (477.9, 145.63), (556.4, 102.45) -->
+      <g fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2">
+        <circle cx="163.6" cy="325.8" r="4.8"/>
+        <circle cx="242.1" cy="281.6" r="4.8"/>
+        <circle cx="320.7" cy="235.6" r="4.8"/>
+        <circle cx="399.3" cy="188.1" r="4.8"/>
+        <circle cx="477.9" cy="145.6" r="4.8"/>
+        <circle cx="556.4" cy="102.5" r="4.8"/>
+      </g>
+      <!-- Legend + Equation box -->
+      <rect x="105" y="84" width="236" height="66" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+      <circle cx="122" cy="102" r="4.5" fill="#1d4ed8"/>
+      <text x="135" y="106" font-family="Times New Roman" font-size="13" fill="#111">Số liệu đo thực nghiệm</text>
+      <line x1="113" y1="122" x2="131" y2="122" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="135" y="126" font-family="Times New Roman" font-size="13" fill="#111">Đường hồi quy tuyến tính</text>
+      <text x="115" y="143" font-family="Times New Roman" font-size="13" font-style="italic" fill="#111">y = 16,331x &minus; 9,227 ; R&sup2; = 0,9997</text>
+    </svg>
+    <div class="figure-caption">Hình 1. Đồ thị phụ thuộc S&#772;(N) trong trường hợp đầu cuối đoản mạch (Bảng 2).</div>
+  </div>
+
+  <!-- Đồ thị 2: Hở mạch (y = 16.5850x - 11.1767) -->
+  <div class="figure-wrap figure-block">
+    <svg viewBox="0 0 680 410" width="100%" style="max-width: 640px; border: 1px solid #cbd5e1; background: #fff;">
+      <text x="340" y="28" text-anchor="middle" font-family="Times New Roman" font-size="15" font-weight="bold" fill="#111">
+        ĐỒ THỊ SỰ PHỤ THUỘC CỦA VỊ TRÍ CÁC NÚT DÒNG, ĐIỆN ÁP LIÊN TIẾP
+      </text>
+      <text x="340" y="48" text-anchor="middle" font-family="Times New Roman" font-size="15" font-weight="bold" fill="#111">
+        VÀO THỨ TỰ CÁC NÚT TRONG TRƯỜNG HỢP ĐẦU CUỐI HỞ MẠCH
+      </text>
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="85" y1="345" x2="635" y2="345" stroke="#334155" stroke-width="1.3"/>
+        <line x1="85" y1="317.5" x2="635" y2="317.5"/>
+        <line x1="85" y1="290" x2="635" y2="290"/>
+        <line x1="85" y1="262.5" x2="635" y2="262.5"/>
+        <line x1="85" y1="235" x2="635" y2="235"/>
+        <line x1="85" y1="207.5" x2="635" y2="207.5"/>
+        <line x1="85" y1="180" x2="635" y2="180"/>
+        <line x1="85" y1="152.5" x2="635" y2="152.5"/>
+        <line x1="85" y1="125" x2="635" y2="125"/>
+        <line x1="85" y1="97.5" x2="635" y2="97.5"/>
+        <line x1="85" y1="70" x2="635" y2="70"/>
+      </g>
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="85" y1="70" x2="85" y2="345" stroke="#334155" stroke-width="1.3"/>
+        <line x1="163.6" y1="70" x2="163.6" y2="345"/>
+        <line x1="242.1" y1="70" x2="242.1" y2="345"/>
+        <line x1="320.7" y1="70" x2="320.7" y2="345"/>
+        <line x1="399.3" y1="70" x2="399.3" y2="345"/>
+        <line x1="477.9" y1="70" x2="477.9" y2="345"/>
+        <line x1="556.4" y1="70" x2="556.4" y2="345"/>
+        <line x1="635" y1="70" x2="635" y2="345"/>
+      </g>
+      <g font-family="Times New Roman" font-size="13" fill="#222" text-anchor="end">
+        <text x="77" y="349">0</text>
+        <text x="77" y="321.5">10</text>
+        <text x="77" y="294">20</text>
+        <text x="77" y="266.5">30</text>
+        <text x="77" y="239">40</text>
+        <text x="77" y="211.5">50</text>
+        <text x="77" y="184">60</text>
+        <text x="77" y="156.5">70</text>
+        <text x="77" y="129">80</text>
+        <text x="77" y="101.5">90</text>
+        <text x="77" y="74">100</text>
+      </g>
+      <g font-family="Times New Roman" font-size="13" fill="#222" text-anchor="middle">
+        <text x="85" y="363">0</text>
+        <text x="163.6" y="363">1</text>
+        <text x="242.1" y="363">2</text>
+        <text x="320.7" y="363">3</text>
+        <text x="399.3" y="363">4</text>
+        <text x="477.9" y="363">5</text>
+        <text x="556.4" y="363">6</text>
+        <text x="635" y="363">7</text>
+      </g>
+      <text x="360" y="392" text-anchor="middle" font-family="Times New Roman" font-size="14" font-weight="bold" fill="#111">Thứ tự nút liên tiếp N</text>
+      <text x="26" y="208" text-anchor="middle" font-family="Times New Roman" font-size="14" font-weight="bold" fill="#111" transform="rotate(-90 26 208)">Vị trí trung bình các nút S&#772; (cm)</text>
+      <!-- Fit line from N=1 (y=5.4083 -> 330.13) to N=6 (y=88.3333 -> 102.08) -->
+      <line x1="163.6" y1="330.1" x2="556.4" y2="102.1" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+      <!-- Data points: (163.6, 331.44), (242.1, 282.85), (320.7, 238.44), (399.3, 194.30), (477.9, 147.14), (556.4, 102.45) -->
+      <g fill="#0f766e" stroke="#ffffff" stroke-width="1.2">
+        <circle cx="163.6" cy="331.4" r="4.8"/>
+        <circle cx="242.1" cy="282.9" r="4.8"/>
+        <circle cx="320.7" cy="238.4" r="4.8"/>
+        <circle cx="399.3" cy="194.3" r="4.8"/>
+        <circle cx="477.9" cy="147.1" r="4.8"/>
+        <circle cx="556.4" cy="102.5" r="4.8"/>
+      </g>
+      <rect x="105" y="84" width="236" height="66" fill="#ffffff" stroke="#cbd5e1" rx="4"/>
+      <circle cx="122" cy="102" r="4.5" fill="#0f766e"/>
+      <text x="135" y="106" font-family="Times New Roman" font-size="13" fill="#111">Số liệu đo thực nghiệm</text>
+      <line x1="113" y1="122" x2="131" y2="122" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="135" y="126" font-family="Times New Roman" font-size="13" fill="#111">Đường hồi quy tuyến tính</text>
+      <text x="115" y="143" font-family="Times New Roman" font-size="13" font-style="italic" fill="#111">y = 16,585x &minus; 11,177 ; R&sup2; = 0,9998</text>
+    </svg>
+    <div class="figure-caption">Hình 2. Đồ thị phụ thuộc S&#772;(N) trong trường hợp đầu cuối hở mạch (Bảng 3).</div>
+  </div>
+
+  <h3>5.3. Trường hợp 1: Đầu cuối đoản mạch (Bảng 2)</h3>
+  <ul>
+    <li>Từ đồ thị Hình 1: phương trình hồi quy <em>y</em> = 16,3314<em>x</em> &minus; 9,2267 (<em>R</em><sup>2</sup> = 0,9997), độ dốc <em>a</em><sub>2</sub> = 16,3314 cm với sai số chuẩn <em>s</em><sub><em>a</em>2</sub> = 0,1407 cm.</li>
+    <li><strong>Bước sóng thực nghiệm:</strong>
+      <br>&lambda;<sub>2</sub> = 4 &times; 16,3314 = 65,3257 cm = 0,6533 m.
+      <br>Sai số (1&sigma;): &Delta;&lambda;<sub>2</sub> = 4 &times; 0,1407 = 0,56 cm &approx; 0,6 cm &rArr; <strong>&lambda;<sub>2</sub> = (65,3 &plusmn; 0,6) cm</strong>.
+      <br>(Nếu tính theo độ tin cậy 95% với <em>t</em> = 2,776: &Delta;&lambda;<sub>2, 95%</sub> = 1,56 cm &rArr; &lambda;<sub>2</sub> = (65,3 &plusmn; 1,6) cm).
+    </li>
+    <li><strong>Vận tốc truyền sóng</strong> (với <em>f</em> = 433,92 MHz = 433,92 &times; 10<sup>6</sup> Hz):
+      <br><em>v</em><sub>2</sub> = 0,653257 m &times; 433,92 &times; 10<sup>6</sup> Hz = 2,8346 &times; 10<sup>8</sup> m/s.
+      <br>Sai số (1&sigma;): &Delta;<em>v</em><sub>2</sub> = 0,005628 &times; 433,92 &times; 10<sup>6</sup> = 0,0244 &times; 10<sup>8</sup> m/s &rArr; <strong><em>v</em><sub>2</sub> = (2,83 &plusmn; 0,02) &times; 10<sup>8</sup> m/s</strong>.
+      <br>(Theo độ tin cậy 95%: <em>v</em><sub>2</sub> = (2,83 &plusmn; 0,07) &times; 10<sup>8</sup> m/s).
+    </li>
+  </ul>
+
+  <h3>5.4. Trường hợp 2: Đầu cuối hở mạch (Bảng 3)</h3>
+  <ul>
+    <li>Từ đồ thị Hình 2: phương trình hồi quy <em>y</em> = 16,5850<em>x</em> &minus; 11,1767 (<em>R</em><sup>2</sup> = 0,9998), độ dốc <em>a</em><sub>3</sub> = 16,5850 cm với sai số chuẩn <em>s</em><sub><em>a</em>3</sub> = 0,1083 cm.</li>
+    <li><strong>Bước sóng thực nghiệm:</strong>
+      <br>&lambda;<sub>3</sub> = 4 &times; 16,5850 = 66,3400 cm = 0,6634 m.
+      <br>Sai số (1&sigma;): &Delta;&lambda;<sub>3</sub> = 4 &times; 0,1083 = 0,43 cm &approx; 0,4 cm &rArr; <strong>&lambda;<sub>3</sub> = (66,3 &plusmn; 0,4) cm</strong>.
+      <br>(Nếu tính theo độ tin cậy 95% với <em>t</em> = 2,776: &Delta;&lambda;<sub>3, 95%</sub> = 1,20 cm &rArr; &lambda;<sub>3</sub> = (66,3 &plusmn; 1,2) cm).
+    </li>
+    <li><strong>Vận tốc truyền sóng:</strong>
+      <br><em>v</em><sub>3</sub> = 0,6634 m &times; 433,92 &times; 10<sup>6</sup> Hz = 2,8786 &times; 10<sup>8</sup> m/s.
+      <br>Sai số (1&sigma;): &Delta;<em>v</em><sub>3</sub> = 0,004333 &times; 433,92 &times; 10<sup>6</sup> = 0,0188 &times; 10<sup>8</sup> m/s &rArr; <strong><em>v</em><sub>3</sub> = (2,88 &plusmn; 0,02) &times; 10<sup>8</sup> m/s</strong>.
+      <br>(Theo độ tin cậy 95%: <em>v</em><sub>3</sub> = (2,88 &plusmn; 0,05) &times; 10<sup>8</sup> m/s).
+    </li>
+  </ul>
+
+  <h3>5.5. Đối chiếu hồi quy 6 điểm (<em>N</em> = 1..6) và 5 điểm đầu (<em>N</em> = 1..5)</h3>
+  <div class="table-block">
+    <p class="keep-with-next">Do nút <em>N</em> = 6 (88,20 cm) nằm sát mép đầu cuối thanh Lecher, ngoài bộ kết quả chính thức từ 6 điểm, ta đối chiếu thêm hồi quy 5 điểm đầu (<em>t</em><sub>0,95; 3</sub> = 3,182):</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Trường hợp</th>
+          <th>&lambda; (cm) (&plusmn;1&sigma; / &plusmn;95%)</th>
+          <th><em>v</em> (&times;10<sup>8</sup> m/s) (&plusmn;1&sigma; / &plusmn;95%)</th>
+          <th>Độ lệch lý thuyết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left">Đoản mạch — 6 điểm (chính thức)</td>
+          <td class="center">65,3 &plusmn; 0,6 / 65,3 &plusmn; 1,6</td>
+          <td class="center">2,83 &plusmn; 0,02 / 2,83 &plusmn; 0,07</td>
+          <td class="center">5,45%</td>
+        </tr>
+        <tr>
+          <td class="left">Đoản mạch — 5 điểm đầu (đối chiếu)</td>
+          <td class="center">66,0 &plusmn; 0,6 / 66,0 &plusmn; 2,0</td>
+          <td class="center">2,86 &plusmn; 0,03 / 2,86 &plusmn; 0,09</td>
+          <td class="center">4,47%</td>
+        </tr>
+        <tr>
+          <td class="left">Hở mạch — 6 điểm (chính thức)</td>
+          <td class="center">66,3 &plusmn; 0,4 / 66,3 &plusmn; 1,2</td>
+          <td class="center">2,88 &plusmn; 0,02 / 2,88 &plusmn; 0,05</td>
+          <td class="center">3,98%</td>
+        </tr>
+        <tr>
+          <td class="left">Hở mạch — 5 điểm đầu (đối chiếu)</td>
+          <td class="center">66,5 &plusmn; 0,6 / 66,5 &plusmn; 2,1</td>
+          <td class="center">2,89 &plusmn; 0,03 / 2,89 &plusmn; 0,09</td>
+          <td class="center">3,75%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Khi bỏ điểm <em>N</em> = 6 ở cuối dây, độ dốc tiến gần hơn tới &lambda;<sub>lt</sub>/4 = 17,27 cm nhưng khoảng tin cậy 95% rộng hơn do giảm bậc tự do từ 4 xuống 3. Hai cách tính chỉ chênh 0,2–0,7 cm, nằm trong dải sai số phép đo.</p>
+
+  <h3>5.6. So sánh lý thuyết &amp; Biện luận</h3>
+  <ul>
+    <li>Giá trị lý thuyết trong chân không: <em>v</em><sub>lt</sub> &approx; <em>c</em> = <span class="nowrap">299 792 458</span> m/s &approx; 3,00 &times; 10<sup>8</sup> m/s; bước sóng lý thuyết &lambda;<sub>lt</sub> = <em>c</em> / <em>f</em> = <span class="nowrap">299 792 458</span> / (433,92 &times; 10<sup>6</sup>) &approx; 69,09 cm = 0,6909 m.</li>
+    <li><strong>Độ lệch tương đối so với lý thuyết:</strong>
+      <br>&delta;<sub>2</sub> = (|65,33 &minus; 69,09| / 69,09) &times; 100% = <strong>5,45%</strong> (đoản mạch).
+      <br>&delta;<sub>3</sub> = (|66,34 &minus; 69,09| / 69,09) &times; 100% = <strong>3,98%</strong> (hở mạch).
+      <br>Trung bình hai trường hợp: &lambda;&#772; = (65,8 &plusmn; 0,5) cm; <em>v&#772;</em> = (2,86 &plusmn; 0,02) &times; 10<sup>8</sup> m/s (lệch 4,71%).
+    </li>
+  </ul>
+
+  <p><strong>Nhận xét và nguyên nhân sai số:</strong></p>
+  <ol>
+    <li><strong>Môi trường truyền sóng:</strong> Sóng truyền trong không khí phòng thí nghiệm (có độ ẩm, &epsilon; &gt; 1) và gần các trụ đỡ cách điện nên vận tốc truyền sóng thực tế chậm hơn đôi chút so với tốc độ ánh sáng trong chân không <em>c</em>, khiến bước sóng đo được nhỏ hơn &lambda;<sub>lt</sub>.</li>
+    <li><strong>Ngưỡng sáng của bóng đèn chỉ thị:</strong> Mắt thường xác định hai biên vùng đèn tắt <em>S</em><sub>1</sub>, <em>S</em><sub>2</sub> mang sai số ngẫu nhiên, nhất là ở các nút phía cuối dây nơi biên độ sóng giảm nhẹ do suy hao trên dây dẫn.</li>
+    <li><strong>Nhiễu điện dung ký sinh và ghép tải đầu dò:</strong> Cơ thể người thao tác đứng gần dây Lecher hoặc sự tiếp xúc của đầu dò lên thanh dẫn làm thay đổi nhẹ điện dung phân bố và trường điện từ xung quanh dây.</li>
+  </ol>
+
+</body>
+</html>

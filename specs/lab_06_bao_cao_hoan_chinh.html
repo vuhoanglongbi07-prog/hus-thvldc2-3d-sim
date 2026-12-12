@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Báo cáo Thực hành Vật lý Đại cương 2 — Bài 6: Dao động ký điện tử</title>
+  <style>
+    @page { size: A4; margin: 2cm 2cm 2cm 3cm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.48;
+      color: #111111;
+      background: #ffffff;
+      margin: 0 auto;
+    }
+    .header-box { text-align: center; border-bottom: 1.5px solid #1e293b; padding-bottom: 8pt; margin-bottom: 12pt; }
+    .header-sub { font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4pt; color: #334155; }
+    h1 { font-size: 18pt; text-transform: uppercase; margin: 6pt 0 4pt; }
+    h2 { font-size: 16pt; margin: 14pt 0 6pt; padding-bottom: 2pt; border-bottom: 1px solid #cbd5e1; break-after: avoid; }
+    h3 { font-size: 16pt; margin: 10pt 0 4pt; break-after: avoid; }
+    p, li { margin: 4pt 0; text-align: justify; }
+    ul, ol { margin: 4pt 0 8pt 22pt; padding: 0; }
+    .formula-box {
+      border: 1px solid #475569;
+      background: #fafafa;
+      padding: 6pt 10pt;
+      margin: 7pt 0;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.65;
+      break-inside: avoid;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2pt;
+      line-height: 1.08;
+      font-size: 0.9em;
+    }
+    .frac .num { padding: 0 3pt 1pt 3pt; border-bottom: 1px solid #111111; }
+    .frac .den { padding: 1pt 3pt 0 3pt; }
+    .math-text { font-style: normal; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0 10pt; font-size: 13.5pt; break-inside: avoid; }
+    th, td { border: 1px solid #334155; padding: 4pt 6pt; text-align: center; }
+    th { background: #f1f5f9; font-weight: bold; }
+    td.left { text-align: left; }
+    .figure-box { border: 1px solid #94a3b8; background: #ffffff; padding: 8pt; margin: 10pt 0; text-align: center; break-inside: avoid; }
+    .figure-cap { font-size: 13.5pt; font-style: italic; color: #1e293b; margin-top: 5pt; }
+    .note-box { border-left: 3px solid #0284c7; background: #f8fafc; padding: 6pt 10pt; margin: 8pt 0; font-size: 14.5pt; }
+  </style>
+</head>
+<body>
+  <div class="header-box">
+    <div class="header-sub">Trường Đại học Khoa học Tự nhiên — ĐHQGHN (HUS) • Thực hành Vật lý Đại cương 2</div>
+    <h1>BÀI 6: DAO ĐỘNG KÝ ĐIỆN TỬ VÀ MỘT SỐ ỨNG DỤNG</h1>
+    <p style="text-align:center; font-size:14pt; font-style:italic; margin:0;">
+      Bản báo cáo hoàn chỉnh (Times New Roman 16pt) — Đã khóa số liệu &amp; tách riêng 4 sơ đồ mạch học thuộc
+    </p>
+  </div>
+
+  <h2>1. Mục đích thí nghiệm</h2>
+  <ol>
+    <li>Tìm hiểu cấu tạo, nguyên lý hoạt động của ống phóng điện tử (OPĐT) và các chức năng điều khiển của dao động ký hai kênh (<code>CH1</code>, <code>CH2</code>, <code>TIME/DIV</code>, <code>VOLTS/DIV</code>, <code>CAL/VAR</code>, <code>X–Y</code>, <code>EXT BLANKING</code>).</li>
+    <li>Hiệu chỉnh hệ số thời gian <em>α</em><sub>x</sub> bằng xung vuông chuẩn <code>PROBE ADJ</code> (1 kHz, <em>T</em><sub>chuẩn</sub> = 1 ms).</li>
+    <li>Đo biên độ <em>U</em><sub>0</sub>, chu kỳ <em>T</em> và tần số <em>f</em> của điện áp xoay chiều bằng ba phương pháp: quét thời gian (<em>Y − t</em>), hình Lissajous (<em>X − Y</em>) và đếm vết chốt Z; so sánh độ ổn định và sai số.</li>
+  </ol>
+
+  <h2>2. Cơ sở lý thuyết &amp; 4 sơ đồ mạch điện học thuộc (1 mạch = 1 hình)</h2>
+  <div class="formula-box">
+    <em>U</em><sub>0</sub> = <em>m</em><sub>y</sub> · <em>K</em><sub>y</sub> · <em>α</em><sub>y</sub>, &nbsp;&nbsp;&nbsp;
+    <em>T</em> = <em>m</em><sub>x</sub> · <em>K</em><sub>x</sub> · <em>α</em><sub>x</sub>, &nbsp;&nbsp;&nbsp;
+    <em>α</em><sub>x</sub> = <span class="frac"><span class="num"><em>T</em><sub>chuẩn</sub></span><span class="den"><em>n</em><sub>x</sub> · <em>K</em><sub>x</sub></span></span>
+  </div>
+  <div class="formula-box">
+    Lissajous: <span class="frac"><span class="num"><em>f</em><sub>x</sub></span><span class="den"><em>f</em><sub>y</sub></span></span> = <span class="frac"><span class="num"><em>n</em><sub>y</sub></span><span class="den"><em>n</em><sub>x</sub></span></span>
+    &nbsp;⇒&nbsp; <em>f</em><sub>đo</sub> = <em>f</em><sub>máy phát</sub> · <span class="frac"><span class="num"><em>n</em><sub>y</sub></span><span class="den"><em>n</em><sub>x</sub></span></span>
+    &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    Đếm vết chốt Z: <em>F</em> = <em>N</em> · <em>f</em><sub>đo</sub> &nbsp;⇒&nbsp; <em>f</em><sub>đo</sub> = <span class="frac"><span class="num"><em>F</em></span><span class="den"><em>N</em></span></span>
+  </div>
+
+  <!-- HÌNH 1: SƠ ĐỒ HIỆU CHỈNH PROBE ADJ -->
+  <div class="figure-box">
+    <svg viewBox="0 0 640 165" width="96%" style="max-width:620px;">
+      <rect x="20" y="18" width="230" height="125" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <text x="135" y="42" text-anchor="middle" font-size="14" font-weight="bold">Đầu ra chuẩn PROBE ADJ</text>
+      <text x="135" y="62" text-anchor="middle" font-size="12" fill="#334155">Xung vuông f = 1 kHz (T = 1 ms)</text>
+      <polyline points="55,112 75,112 75,82 105,82 105,112 135,112 135,82 165,82 165,112 195,112" fill="none" stroke="#16a34a" stroke-width="2.4" />
+      <circle cx="250" cy="80" r="6" fill="#dc2626" />
+      <rect x="380" y="18" width="240" height="125" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <text x="500" y="42" text-anchor="middle" font-size="14" font-weight="bold">Dao động ký CRT (Chế độ Y − t)</text>
+      <text x="500" y="65" text-anchor="middle" font-size="12" fill="#334155">CH1 (DC/AC) • TIME/DIV: 0,1 &amp; 0,2 ms/vạch</text>
+      <text x="500" y="90" text-anchor="middle" font-size="12" fill="#0f172a">Đọc số vạch n_x cho 1 chu kỳ</text>
+      <text x="500" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284c7">α_x = 1 ms / (n_x · K_x) = 0,9259</text>
+      <circle cx="380" cy="80" r="6" fill="#dc2626" />
+      <line x1="256" y1="80" x2="374" y2="80" stroke="#dc2626" stroke-width="2.6" />
+      <text x="315" y="72" text-anchor="middle" font-size="12" fill="#dc2626">Que đo đồng trục BNC</text>
+    </svg>
+    <div class="figure-cap">Hình 1. Sơ đồ mạch 1 — Hiệu chỉnh hệ số thời gian α<sub>x</sub> bằng tín hiệu vuông chuẩn PROBE ADJ (1 kHz).</div>
+  </div>
+
+  <!-- HÌNH 2: SƠ ĐỒ QUÉT THỜI GIAN Y-t -->
+  <div class="figure-box">
+    <svg viewBox="0 0 640 165" width="96%" style="max-width:620px;">
+      <rect x="20" y="22" width="215" height="120" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <text x="128" y="48" text-anchor="middle" font-size="14" font-weight="bold">Nguồn xoay chiều cần đo</text>
+      <circle cx="128" cy="92" r="26" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+      <path d="M110,92 Q119,74 128,92 T146,92" fill="none" stroke="#0284c7" stroke-width="2.4" />
+      <circle cx="235" cy="64" r="5.5" fill="#dc2626" />
+      <circle cx="235" cy="112" r="5.5" fill="#1e293b" />
+      <line x1="241" y1="64" x2="374" y2="64" stroke="#dc2626" stroke-width="2.4" />
+      <line x1="241" y1="112" x2="374" y2="112" stroke="#1e293b" stroke-width="2.4" />
+      <text x="307" y="56" text-anchor="middle" font-size="11.5" fill="#dc2626">Tín hiệu u(t)</text>
+      <text x="307" y="128" text-anchor="middle" font-size="11.5" fill="#1e293b">Vỏ Mass chung (GND)</text>
+      <rect x="380" y="22" width="240" height="120" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <text x="500" y="48" text-anchor="middle" font-size="14" font-weight="bold">Dao động ký CRT (CH1 — Y−t)</text>
+      <circle cx="380" cy="64" r="5.5" fill="#dc2626" />
+      <circle cx="380" cy="112" r="5.5" fill="#1e293b" />
+      <text x="500" y="76" text-anchor="middle" font-size="12">• Đọc biên độ U₀ = 0,758 V</text>
+      <text x="500" y="98" text-anchor="middle" font-size="12">• Đo T ở chế độ VAR &amp; CAL</text>
+      <text x="500" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284c7">f_CAL = 75,95 Hz</text>
+    </svg>
+    <div class="figure-cap">Hình 2. Sơ đồ mạch 2 — Đo biên độ U<sub>0</sub>, chu kỳ T và tần số f theo chế độ quét thời gian Y − t.</div>
+  </div>
+
+  <!-- HÌNH 3: SƠ ĐỒ LISSAJOUS X-Y -->
+  <div class="figure-box">
+    <svg viewBox="0 0 640 190" width="96%" style="max-width:620px;">
+      <rect x="20" y="16" width="205" height="68" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
+      <text x="122" y="43" text-anchor="middle" font-size="13.5" font-weight="bold">Nguồn xoay chiều cần đo</text>
+      <text x="122" y="65" text-anchor="middle" font-size="12" fill="#0284c7">Tần số f_đo ≈ 75 Hz</text>
+      <rect x="20" y="106" width="205" height="68" rx="8" fill="#f8fafc" stroke="#d97706" stroke-width="2" />
+      <text x="122" y="133" text-anchor="middle" font-size="13.5" font-weight="bold">Máy phát âm tần chuẩn</text>
+      <text x="122" y="155" text-anchor="middle" font-size="12" fill="#b45309">Điều chỉnh f_máy phát (Hz)</text>
+
+      <line x1="225" y1="50" x2="375" y2="50" stroke="#0284c7" stroke-width="2.5" />
+      <line x1="225" y1="140" x2="375" y2="140" stroke="#d97706" stroke-width="2.5" />
+      <line x1="295" y1="72" x2="295" y2="118" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="4 3" />
+      <text x="300" y="42" text-anchor="middle" font-size="11.5" fill="#0284c7">Vào CH1 (Trục X)</text>
+      <text x="300" y="158" text-anchor="middle" font-size="11.5" fill="#b45309">Vào CH2 (Trục Y)</text>
+      <text x="300" y="100" text-anchor="middle" font-size="10.5" fill="#1e293b">Chung Mass</text>
+
+      <rect x="375" y="16" width="245" height="158" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <text x="498" y="42" text-anchor="middle" font-size="14" font-weight="bold">Dao động ký — Chế độ X–Y</text>
+      <ellipse cx="498" cy="102" rx="46" ry="34" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+      <path d="M460,102 C474,66 522,138 536,102 C522,66 474,138 460,102" fill="none" stroke="#4ade80" stroke-width="2.2" />
+      <text x="498" y="158" text-anchor="middle" font-size="12" font-weight="bold">Tỷ số 1/1, 1/3, 2/3, 3/4 ⇒ f̄ = 74,15 Hz</text>
+    </svg>
+    <div class="figure-cap">Hình 3. Sơ đồ mạch 3 — Đo tần số bằng phương pháp hình Lissajous ở chế độ X–Y.</div>
+  </div>
+
+  <!-- HÌNH 4: SƠ ĐỒ ĐẾM VẾT CHỐT Z KÈM MẠCH LỆCH PHA RC -->
+  <div class="figure-box">
+    <svg viewBox="0 0 640 215" width="96%" style="max-width:620px;">
+      <!-- Nguồn cần đo -->
+      <rect x="14" y="20" width="138" height="66" rx="7" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
+      <text x="83" y="46" text-anchor="middle" font-size="12.5" font-weight="bold">Nguồn cần đo</text>
+      <text x="83" y="66" text-anchor="middle" font-size="11.5" fill="#0284c7">f_đo ≈ 75 Hz</text>
+
+      <!-- Mạch lệch pha RC trên bảng lưới STE -->
+      <rect x="180" y="16" width="175" height="96" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.8" stroke-dasharray="5 3" />
+      <text x="268" y="34" text-anchor="middle" font-size="11.5" font-weight="bold">Mạch lệch pha 90° (Bảng STE)</text>
+      <rect x="200" y="48" width="46" height="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+      <text x="223" y="78" text-anchor="middle" font-size="11">R = 10 kΩ</text>
+      <line x1="152" y1="56" x2="200" y2="56" stroke="#dc2626" stroke-width="2.2" />
+      <line x1="246" y1="56" x2="294" y2="56" stroke="#1e293b" stroke-width="2.2" />
+      <line x1="294" y1="42" x2="294" y2="70" stroke="#0284c7" stroke-width="2.6" />
+      <line x1="306" y1="42" x2="306" y2="70" stroke="#0284c7" stroke-width="2.6" />
+      <text x="300" y="86" text-anchor="middle" font-size="11">C = 4 µF</text>
+      <line x1="306" y1="56" x2="395" y2="56" stroke="#16a34a" stroke-width="2.2" />
+      <line x1="270" y1="56" x2="270" y2="100" stroke="#1e293b" stroke-width="1.8" />
+      <line x1="270" y1="100" x2="395" y2="100" stroke="#1e293b" stroke-width="1.8" />
+      <text x="372" y="48" text-anchor="middle" font-size="10.5" fill="#16a34a">CH2 (Y)</text>
+      <text x="372" y="94" text-anchor="middle" font-size="10.5" fill="#1e293b">Mass</text>
+      <line x1="172" y1="56" x2="172" y2="28" stroke="#dc2626" stroke-width="1.8" />
+      <line x1="172" y1="28" x2="395" y2="28" stroke="#dc2626" stroke-width="1.8" />
+      <text x="372" y="23" text-anchor="middle" font-size="10.5" fill="#dc2626">CH1 (X)</text>
+
+      <!-- Máy phát chuẩn nối ngõ Z -->
+      <rect x="14" y="132" width="185" height="66" rx="7" fill="#f8fafc" stroke="#d97706" stroke-width="2" />
+      <text x="106" y="158" text-anchor="middle" font-size="12.5" font-weight="bold">Máy phát xung chuẩn</text>
+      <text x="106" y="178" text-anchor="middle" font-size="11.5" fill="#b45309">Tần số F = N · f_đo</text>
+      <line x1="199" y1="165" x2="395" y2="165" stroke="#d97706" stroke-width="2.5" />
+      <text x="298" y="157" text-anchor="middle" font-size="11.5" fill="#b45309">Đưa vào ngõ Z (EXT BLANKING)</text>
+
+      <!-- Dao động ký -->
+      <rect x="395" y="16" width="230" height="182" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+      <text x="510" y="40" text-anchor="middle" font-size="13.5" font-weight="bold">OS-5030 (X–Y + Ngõ Z chốt 31)</text>
+      <circle cx="510" cy="108" r="42" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+      <circle cx="510" cy="108" r="28" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-dasharray="16 13" />
+      <text x="510" y="172" text-anchor="middle" font-size="11.5" font-weight="bold">Đường tròn ngắt N vết sáng</text>
+      <text x="510" y="188" text-anchor="middle" font-size="11" fill="#0284c7">N = 1..5 ⇒ f̄_Z = 74,49 Hz</text>
+    </svg>
+    <div class="figure-cap">Hình 4. Sơ đồ mạch 4 (Hình 7 thực tế) — Đếm vết chốt Z: nguồn SF cấp R (10 kΩ) nối tiếp C (4 µF) trên bảng STE; kẹp chung 2 Mass đen tại nút giữa R–C, kẹp đỏ CH1 đo u<sub>R</sub>, kẹp đỏ CH2 đo u<sub>C</sub>; EZ FG-7002C cấp xung F vào chốt 31 ngõ Z.</div>
+  </div>
+
+  <h2>3. Bảng số liệu thực nghiệm đã khóa</h2>
+
+  <h3>3.1. Bảng 2 — Xác định hệ số hiệu chỉnh thời gian α<sub>x</sub></h3>
+  <table>
+    <thead>
+      <tr><th>Độ nhạy <em>K</em><sub>x</sub></th><th>Số vạch lý thuyết <em>n</em><sub>lt</sub></th><th>Số vạch đo <em>n</em><sub>x</sub></th><th>Hệ số <em>α</em><sub>x</sub></th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>50 µs/vạch</td><td>20,0</td><td>—</td><td>—</td><td class="left">Vượt khổ ngang 10 vạch màn CRT</td></tr>
+      <tr><td>0,1 ms/vạch</td><td>10,0</td><td>10,8</td><td><strong>0,9259</strong></td><td class="left">10,0 / 10,8 = 25/27 ≈ 0,926</td></tr>
+      <tr><td>0,2 ms/vạch</td><td>5,0</td><td>5,4</td><td><strong>0,9259</strong></td><td class="left">5,0 / 5,4 = 25/27 ≈ 0,926</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2. Bảng 3 — Đo biên độ <em>U</em><sub>0</sub>, chu kỳ <em>T</em> và tần số <em>f</em> (Quét <em>Y − t</em>)</h3>
+  <table>
+    <thead>
+      <tr><th>Lần đo</th><th><em>U</em><sub>0</sub> (V)</th><th><em>T</em><sub>VAR</sub> (s)</th><th><em>f</em><sub>VAR</sub> (Hz)</th><th><em>T</em><sub>CAL</sub> (s)</th><th><em>f</em><sub>CAL, trực tiếp</sub> (Hz)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>0,760</td><td>0,0115</td><td>86,96</td><td>0,0132</td><td>75,76</td></tr>
+      <tr><td>2</td><td>0,755</td><td>0,0116</td><td>86,21</td><td>0,0132</td><td>75,76</td></tr>
+      <tr><td>3</td><td>0,760</td><td>0,0116</td><td>86,21</td><td>0,0131</td><td>76,34</td></tr>
+      <tr><td><strong>Trung bình</strong></td><td><strong>0,758 ± 0,003</strong></td><td><strong>0,0116</strong></td><td><strong>86,46</strong></td><td><strong>0,01317</strong></td><td><strong>75,95</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="note-box">
+    <strong>Ghi chú đối chiếu (Phương án 2A):</strong> Giá trị <em>f</em><sub>CAL, trực tiếp</sub> = 75,95 ± 0,33 Hz khớp sát với máy đếm tần số trên bàn lab (75,260 Hz) và Bảng 4A/4B. Nếu nhân thêm <em>α</em><sub>x</sub> = 0,9259 vào <em>T</em><sub>CAL</sub> sẽ cho <em>f</em><sub>CAL, hiệu chỉnh</sub> = 82,03 Hz.
+  </div>
+
+  <h3>3.3. Bảng 4A — Đo tần số bằng hình Lissajous (<em>X − Y</em>)</h3>
+  <table>
+    <thead>
+      <tr><th>Tỷ số <em>N</em> = <em>n</em><sub>y</sub>/<em>n</em><sub>x</sub></th><th><em>f</em><sub>máy phát</sub> (Hz)</th><th><em>f</em><sub>đo</sub> = <em>f</em><sub>máy phát</sub> · <em>N</em> (Hz)</th><th>Nhận xét</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1/1</td><td>75,32</td><td><strong>75,32</strong></td><td class="left">Khớp ảnh máy đếm 75,260 Hz</td></tr>
+      <tr><td>1/3</td><td>225,52</td><td><strong>75,17</strong></td><td class="left">Hình 3 múi rất ổn định</td></tr>
+      <tr><td>2/3</td><td>112,24</td><td><strong>74,83</strong></td><td class="left">Ổn định tốt</td></tr>
+      <tr><td>3/4</td><td>95,06</td><td><strong>71,30</strong></td><td class="left">Lệch thấp ~4,7% do trôi pha ở bậc cao</td></tr>
+      <tr><td><strong>Trung bình</strong></td><td>—</td><td><strong>74,15 ± 1,92</strong></td><td class="left">3 điểm đầu: 75,11 ± 0,25 Hz</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4. Bảng 4B — Đo tần số bằng phương pháp đếm vết chốt Z (<code>EXT BLANKING</code>)</h3>
+  <table>
+    <thead>
+      <tr><th>Số vết <em>N</em></th><th><em>F</em><sub>1</sub> (Hz)</th><th><em>F</em><sub>2</sub> (Hz)</th><th><em>F</em><sub>3</sub> (Hz)</th><th><em>F</em><sub>tb</sub> (Hz)</th><th><em>f</em><sub>đo</sub> = <em>F</em><sub>tb</sub>/<em>N</em> (Hz)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>74,83</td><td>74,85</td><td>74,83</td><td>74,84</td><td><strong>74,84</strong></td></tr>
+      <tr><td>2</td><td>150,70</td><td>148,47</td><td>146,64</td><td>148,60</td><td><strong>74,30</strong></td></tr>
+      <tr><td>3</td><td>226,23</td><td>225,43</td><td>222,71</td><td>224,79</td><td><strong>74,93</strong></td></tr>
+      <tr><td>4</td><td>298,15</td><td>297,23</td><td>298,40</td><td>297,93</td><td><strong>74,48</strong></td></tr>
+      <tr><td>5</td><td>370,01</td><td>369,83</td><td>368,93</td><td>369,59</td><td><strong>73,92</strong></td></tr>
+      <tr><td><strong>Trung bình</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>74,49 ± 0,41 Hz</strong></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ĐỒ THỊ HỒI QUY F(N) -->
+  <div class="figure-box">
+    <svg viewBox="0 0 600 260" width="92%" style="max-width:580px;">
+      <!-- Lưới -->
+      <line x1="70" y1="20" x2="70" y2="215" stroke="#1e293b" stroke-width="1.6" />
+      <line x1="70" y1="215" x2="565" y2="215" stroke="#1e293b" stroke-width="1.6" />
+      <line x1="70" y1="166" x2="565" y2="166" stroke="#cbd5e1" stroke-dasharray="4 3" />
+      <line x1="70" y1="118" x2="565" y2="118" stroke="#cbd5e1" stroke-dasharray="4 3" />
+      <line x1="70" y1="69" x2="565" y2="69" stroke="#cbd5e1" stroke-dasharray="4 3" />
+      <line x1="70" y1="20" x2="565" y2="20" stroke="#cbd5e1" stroke-dasharray="4 3" />
+      <!-- Nhãn trục Y -->
+      <text x="62" y="219" text-anchor="end" font-size="11.5">0</text>
+      <text x="62" y="170" text-anchor="end" font-size="11.5">100</text>
+      <text x="62" y="122" text-anchor="end" font-size="11.5">200</text>
+      <text x="62" y="73" text-anchor="end" font-size="11.5">300</text>
+      <text x="62" y="25" text-anchor="end" font-size="11.5">400</text>
+      <text x="20" y="118" text-anchor="middle" font-size="12" font-weight="bold" transform="rotate(-90 20 118)">F (Hz)</text>
+      <!-- Nhãn trục X (N=1..5) -->
+      <text x="155" y="233" text-anchor="middle" font-size="12">1</text>
+      <text x="250" y="233" text-anchor="middle" font-size="12">2</text>
+      <text x="345" y="233" text-anchor="middle" font-size="12">3</text>
+      <text x="440" y="233" text-anchor="middle" font-size="12">4</text>
+      <text x="535" y="233" text-anchor="middle" font-size="12">5</text>
+      <text x="320" y="252" text-anchor="middle" font-size="12" font-weight="bold">Số vết sáng đứng yên N</text>
+      <!-- Đường hồi quy F = 73,883 N + 1,500 -->
+      <line x1="155" y1="178.3" x2="535" y2="34.2" stroke="#dc2626" stroke-width="2.2" />
+      <!-- 5 điểm thực nghiệm: (1, 74.84), (2, 148.60), (3, 224.79), (4, 297.93), (5, 369.59) -->
+      <circle cx="155" cy="178.5" r="4.8" fill="#0284c7" />
+      <circle cx="250" cy="142.6" r="4.8" fill="#0284c7" />
+      <circle cx="345" cy="105.4" r="4.8" fill="#0284c7" />
+      <circle cx="440" cy="69.8" r="4.8" fill="#0284c7" />
+      <circle cx="535" cy="34.8" r="4.8" fill="#0284c7" />
+      <rect x="92" y="30" width="242" height="44" rx="5" fill="#f8fafc" stroke="#94a3b8" />
+      <text x="102" y="48" font-size="11.5" font-weight="bold" fill="#dc2626">Hồi quy: F = 73,883·N + 1,500 (Hz)</text>
+      <text x="102" y="66" font-size="11.5" fill="#0f172a">s_a = 0,447 Hz • R² = 0,99989</text>
+    </svg>
+    <div class="figure-cap">Hình 5. Đồ thị tuyến tính F(N) theo số vết sáng đứng yên N (Phương pháp đếm vết chốt Z).</div>
+  </div>
+
+  <h2>4. So sánh ba phương pháp &amp; Kết luận</h2>
+  <table>
+    <thead>
+      <tr><th>Phương pháp đo</th><th>Tần số đo (Hz)</th><th>Lệch so với <em>f</em><sub>Z</sub></th><th>Nhận xét kỹ thuật</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="left">Quét thời gian <em>Y − t</em> (<code>CAL</code> trực tiếp)</td><td>75,95 ± 0,33</td><td>+1,96%</td><td class="left">Phụ thuộc ước lượng vạch chia mm trên CRT</td></tr>
+      <tr><td class="left">Hình Lissajous (<code>X–Y</code>, 4 tỷ số)</td><td>74,15 ± 1,92</td><td>−0,46%</td><td class="left">Nhạy khi hình dừng; bậc 3/4 dễ trôi pha</td></tr>
+      <tr><td class="left"><strong>Đếm vết chốt Z (5 bậc <em>N</em> = 1..5)</strong></td><td><strong>74,49 ± 0,41</strong></td><td><strong>0,00%</strong></td><td class="left"><strong>Ổn định nhất</strong> (<em>R</em><sup>2</sup> = 0,99989, σ = 0,41 Hz)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Kết luận:</strong> Ba phương pháp cho kết quả đồng nhất quanh dải <strong>74,15 ÷ 75,95 Hz</strong> (chênh lệch dưới 2%, khớp máy đếm thực tế 75,260 Hz). Phương pháp đếm vết chốt Z và Lissajous bậc thấp triệt tiêu sai số đọc vạch lưới màn hình CRT nên đạt độ tin cậy cao nhất.
+  </p>
+</body>
+</html>

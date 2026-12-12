@@ -1,0 +1,738 @@
+{
+  "meta": {
+    "id": "lab_01",
+    "number": 1,
+    "title": "Sóng dừng trên dây Lecher",
+    "course": "Thực hành Vật lý đại cương 2 (ĐHKHTN - HUS)",
+    "summary": "Khảo sát sóng dừng dải decimet (433,92 MHz) trên hai dây dẫn song song Lecher ở 3 chế độ đầu cuối (đoản mạch, hở mạch, phối hợp trở kháng R = Z0) để xác định bước sóng và vận tốc truyền sóng điện từ.",
+    "reportFormat": "Times New Roman, cỡ chữ 16 pt, dấu phẩy thập phân",
+    "cameraPresets": [
+      {
+        "id": "front_oblique",
+        "label": "Phía trước hơi chếch",
+        "position": [-0.85, 1.55, 3.35],
+        "target": [0.1, 0.48, -0.05]
+      },
+      {
+        "id": "rail_axis",
+        "label": "Ngang trục thanh dẫn",
+        "position": [3.25, 0.72, 0.65],
+        "target": [-0.35, 0.48, 0]
+      },
+      {
+        "id": "probe_ruler",
+        "label": "Cận cảnh đầu dò & thước",
+        "position": [0.35, 0.92, 1.45],
+        "target": [0.35, 0.42, 0.15]
+      },
+      {
+        "id": "generator_power",
+        "label": "Máy phát & Nguồn tường",
+        "position": [-2.1, 1.35, 2.15],
+        "target": [-2.2, 0.45, -0.35]
+      },
+      {
+        "id": "overview",
+        "label": "Toàn cảnh bàn",
+        "position": [0.1, 3.1, 4.9],
+        "target": [0.05, 0.42, -0.15]
+      }
+    ]
+  },
+  "apparatus": {
+    "devices": [
+      {
+        "id": "uhf_gen",
+        "name": "Máy phát cao tần UHF 433,92 MHz",
+        "kind": "generator",
+        "position": [-2.35, 0.42, 0],
+        "size": [0.9, 0.68, 0.72],
+        "avoidZone": {
+          "min": [-2.85, 0, -0.45],
+          "max": [-1.85, 0.85, 0.45]
+        },
+        "controls": [
+          {
+            "id": "power220V",
+            "type": "toggle",
+            "label": "Công tắc nguồn 220 V",
+            "default": true
+          },
+          {
+            "id": "cwMode",
+            "type": "toggle",
+            "label": "Chế độ sóng liên tục (CW)",
+            "default": true
+          },
+          {
+            "id": "powerWatt",
+            "type": "slider",
+            "label": "Công suất phát",
+            "min": 0,
+            "max": 3,
+            "step": 0.1,
+            "unit": "W",
+            "default": 2.4
+          },
+          {
+            "id": "freqMHz",
+            "type": "slider",
+            "label": "Tần số phát UHF",
+            "min": 430,
+            "max": 440,
+            "step": 0.01,
+            "unit": "MHz",
+            "default": 433.92
+          }
+        ]
+      },
+      {
+        "id": "dipole_emitter",
+        "name": "Vòng dipole phát (Z = 200 Ω)",
+        "kind": "antenna",
+        "position": [-1.52, 0.44, 0],
+        "size": [0.38, 0.32, 0.34],
+        "avoidZone": {
+          "min": [-1.75, 0.15, -0.25],
+          "max": [-1.28, 0.72, 0.25]
+        },
+        "controls": []
+      },
+      {
+        "id": "lecher_rails",
+        "name": "Hệ hai thanh dây Lecher & thước đo cuộn 2 m",
+        "kind": "transmission_line",
+        "position": [0.35, 0.44, 0],
+        "size": [3.0, 0.18, 0.28],
+        "avoidZone": {
+          "min": [-1.2, 0.32, -0.22],
+          "max": [1.9, 0.56, 0.22]
+        },
+        "controls": [
+          {
+            "id": "activeProbe",
+            "type": "select",
+            "label": "Đầu dò đang sử dụng",
+            "options": [
+              { "value": "current", "label": "Đầu dò dòng điện (cuộn cảm + đèn)" },
+              { "value": "voltage", "label": "Đầu dò điện áp (2 chân tiếp xúc + đèn)" }
+            ],
+            "default": "current"
+          },
+          {
+            "id": "s_cm",
+            "type": "slider",
+            "label": "Tọa độ đầu dò trên thước",
+            "min": 0,
+            "max": 88.2,
+            "step": 0.05,
+            "unit": "cm",
+            "default": 7.0
+          }
+        ]
+      },
+      {
+        "id": "termination_unit",
+        "name": "Cụm đầu cuối dây Lecher (x = 0)",
+        "kind": "termination",
+        "position": [1.95, 0.44, 0],
+        "size": [0.32, 0.26, 0.32],
+        "avoidZone": {
+          "min": [1.78, 0.25, -0.22],
+          "max": [2.15, 0.62, 0.22]
+        },
+        "controls": [
+          {
+            "id": "terminationMode",
+            "type": "select",
+            "label": "Trạng thái đầu cuối",
+            "options": [
+              { "value": "short", "label": "Đoản mạch (cắm cầu nối chập)" },
+              { "value": "open", "label": "Hở mạch (tháo cầu nối)" },
+              { "value": "matched", "label": "Mắc điện trở thuần phối hợp trở kháng (R = Z0)" }
+            ],
+            "default": "short"
+          }
+        ]
+      },
+      {
+        "id": "current_probe",
+        "name": "Đầu dò dòng điện (cuộn cảm + đèn chỉ thị)",
+        "kind": "probe_inductive",
+        "position": [0.0, 0.58, 0],
+        "size": [0.22, 0.28, 0.22],
+        "avoidZone": {
+          "min": [-0.12, 0.48, -0.12],
+          "max": [0.12, 0.78, 0.12]
+        },
+        "controls": [
+          {
+            "id": "coilAngleDeg",
+            "type": "slider",
+            "label": "Góc nghiêng cuộn cảm so với mặt phẳng dây",
+            "min": 0,
+            "max": 90,
+            "step": 5,
+            "unit": "độ",
+            "default": 90
+          },
+          {
+            "id": "coilGapMm",
+            "type": "slider",
+            "label": "Khoảng cách cuộn cảm tới thanh Lecher",
+            "min": 0,
+            "max": 25,
+            "step": 1,
+            "unit": "mm",
+            "default": 6
+          }
+        ]
+      },
+      {
+        "id": "voltage_probe",
+        "name": "Đầu dò điện áp (2 chân tiếp xúc + đèn chỉ thị)",
+        "kind": "probe_contact",
+        "position": [0.4, 0.58, 0],
+        "size": [0.22, 0.28, 0.24],
+        "avoidZone": {
+          "min": [0.28, 0.48, -0.12],
+          "max": [0.52, 0.78, 0.12]
+        },
+        "controls": [
+          {
+            "id": "contactQuality",
+            "type": "slider",
+            "label": "Độ bám tiếp xúc hai chân lên thanh Lecher",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "unit": "",
+            "default": 1
+          }
+        ]
+      }
+    ],
+    "terminals": [
+      {
+        "terminalId": "uhf_out_a",
+        "deviceId": "uhf_gen",
+        "label": "UHF OUT A (4 mm)",
+        "polarity": "signal_a",
+        "color": "#dc2626",
+        "position": [-1.88, 0.48, -0.1],
+        "accepts": ["dipole_in_a"]
+      },
+      {
+        "terminalId": "uhf_out_b",
+        "deviceId": "uhf_gen",
+        "label": "UHF OUT B (4 mm)",
+        "polarity": "signal_b",
+        "color": "#2563eb",
+        "position": [-1.88, 0.48, 0.1],
+        "accepts": ["dipole_in_b"]
+      },
+      {
+        "terminalId": "dipole_in_a",
+        "deviceId": "dipole_emitter",
+        "label": "Dipole A",
+        "polarity": "signal_a",
+        "color": "#dc2626",
+        "position": [-1.68, 0.46, -0.09],
+        "accepts": ["uhf_out_a"]
+      },
+      {
+        "terminalId": "dipole_in_b",
+        "deviceId": "dipole_emitter",
+        "label": "Dipole B",
+        "polarity": "signal_b",
+        "color": "#2563eb",
+        "position": [-1.68, 0.46, 0.09],
+        "accepts": ["uhf_out_b"]
+      },
+      {
+        "terminalId": "dipole_out_a",
+        "deviceId": "dipole_emitter",
+        "label": "Chốt 4 mm nhánh A",
+        "polarity": "signal_a",
+        "color": "#dc2626",
+        "position": [-1.34, 0.44, -0.07],
+        "accepts": ["lecher_in_a"]
+      },
+      {
+        "terminalId": "dipole_out_b",
+        "deviceId": "dipole_emitter",
+        "label": "Chốt 4 mm nhánh B",
+        "polarity": "signal_b",
+        "color": "#2563eb",
+        "position": [-1.34, 0.44, 0.07],
+        "accepts": ["lecher_in_b"]
+      },
+      {
+        "terminalId": "lecher_in_a",
+        "deviceId": "lecher_rails",
+        "label": "Đầu vào thanh A (s = 0 cm)",
+        "polarity": "signal_a",
+        "color": "#dc2626",
+        "position": [-1.15, 0.44, -0.07],
+        "accepts": ["dipole_out_a"]
+      },
+      {
+        "terminalId": "lecher_in_b",
+        "deviceId": "lecher_rails",
+        "label": "Đầu vào thanh B (s = 0 cm)",
+        "polarity": "signal_b",
+        "color": "#2563eb",
+        "position": [-1.15, 0.44, 0.07],
+        "accepts": ["dipole_out_b"]
+      },
+      {
+        "terminalId": "lecher_end_a",
+        "deviceId": "lecher_rails",
+        "label": "Đầu cuối thanh A (s = 88,2 cm)",
+        "polarity": "term_a",
+        "color": "#f59e0b",
+        "position": [1.85, 0.44, -0.07],
+        "accepts": ["short_bridge_a", "load_z0_a"]
+      },
+      {
+        "terminalId": "lecher_end_b",
+        "deviceId": "lecher_rails",
+        "label": "Đầu cuối thanh B (s = 88,2 cm)",
+        "polarity": "term_b",
+        "color": "#f59e0b",
+        "position": [1.85, 0.44, 0.07],
+        "accepts": ["short_bridge_b", "load_z0_b"]
+      },
+      {
+        "terminalId": "short_bridge_a",
+        "deviceId": "termination_unit",
+        "label": "Cầu đoản mạch A",
+        "polarity": "term_a",
+        "color": "#eab308",
+        "position": [1.96, 0.44, -0.07],
+        "accepts": ["lecher_end_a"]
+      },
+      {
+        "terminalId": "short_bridge_b",
+        "deviceId": "termination_unit",
+        "label": "Cầu đoản mạch B",
+        "polarity": "term_b",
+        "color": "#eab308",
+        "position": [1.96, 0.44, 0.07],
+        "accepts": ["lecher_end_b"]
+      },
+      {
+        "terminalId": "load_z0_a",
+        "deviceId": "termination_unit",
+        "label": "Đầu điện trở Z0 A",
+        "polarity": "term_a",
+        "color": "#10b981",
+        "position": [2.04, 0.44, -0.07],
+        "accepts": ["lecher_end_a"]
+      },
+      {
+        "terminalId": "load_z0_b",
+        "deviceId": "termination_unit",
+        "label": "Đầu điện trở Z0 B",
+        "polarity": "term_b",
+        "color": "#10b981",
+        "position": [2.04, 0.44, 0.07],
+        "accepts": ["lecher_end_b"]
+      }
+    ]
+  },
+  "wiring": {
+    "standardConnections": [
+      {
+        "id": "w_uhf_dipole_a",
+        "from": "uhf_out_a",
+        "to": "dipole_in_a",
+        "color": "#dc2626",
+        "role": "Truyền sóng cao tần UHF nhánh A vào vòng dipole"
+      },
+      {
+        "id": "w_uhf_dipole_b",
+        "from": "uhf_out_b",
+        "to": "dipole_in_b",
+        "color": "#2563eb",
+        "role": "Truyền sóng cao tần UHF nhánh B vào vòng dipole"
+      },
+      {
+        "id": "w_dipole_lecher_a",
+        "from": "dipole_out_a",
+        "to": "lecher_in_a",
+        "color": "#dc2626",
+        "role": "Cắm chốt 4 mm nhánh A từ anten phát vào thanh Lecher A"
+      },
+      {
+        "id": "w_dipole_lecher_b",
+        "from": "dipole_out_b",
+        "to": "lecher_in_b",
+        "color": "#2563eb",
+        "role": "Cắm chốt 4 mm nhánh B từ anten phát vào thanh Lecher B"
+      },
+      {
+        "id": "w_short_a",
+        "from": "lecher_end_a",
+        "to": "short_bridge_a",
+        "color": "#eab308",
+        "role": "Nối đầu cuối thanh A vào cầu đoản mạch (khi đo Bảng 2)",
+        "optionalForModes": ["open", "matched"]
+      },
+      {
+        "id": "w_short_b",
+        "from": "lecher_end_b",
+        "to": "short_bridge_b",
+        "color": "#eab308",
+        "role": "Nối đầu cuối thanh B vào cầu đoản mạch (khi đo Bảng 2)",
+        "optionalForModes": ["open", "matched"]
+      }
+    ],
+    "commonMistakes": [
+      {
+        "id": "mistake_loose_4mm",
+        "label": "Chốt 4 mm cắm lỏng vào vòng dipole",
+        "symptom": "Bóng đèn trên đầu dò tối hẳn hoặc chập chờn dù bật nguồn 220 V."
+      },
+      {
+        "id": "mistake_wrong_cw",
+        "label": "Quên chuyển máy phát UHF sang chế độ sóng liên tục CW",
+        "symptom": "Không có sóng mang ổn định, đèn không hiện rõ vùng sáng/tối tuần hoàn."
+      },
+      {
+        "id": "mistake_forgot_open",
+        "label": "Quên tháo cầu nối đoản mạch khi sang phần đo hở mạch",
+        "symptom": "Kiểu nút đo được vẫn giống Bảng 2 (nút dòng ở N = 1, 3, 5) thay vì đảo sang nút áp."
+      },
+      {
+        "id": "mistake_coil_parallel",
+        "label": "Xoay cuộn cảm đầu dò dòng song song với mặt phẳng dây",
+        "symptom": "Từ thông qua vòng dây bằng 0 nên bóng đèn đầu dò dòng tắt ở mọi vị trí."
+      }
+    ],
+    "validationRules": {
+      "requireClosedLoop": true,
+      "detectReversedPolarity": true,
+      "detectShortCircuit": true,
+      "requireCWMode": true,
+      "checkTerminationMode": true
+    },
+    "faultCases": [
+      {
+        "id": "hand_capacitance",
+        "label": "Nhiễu điện dung tay người / thước kim loại gần dây",
+        "description": "Đưa tay lại gần thanh Lecher tạo tụ ký sinh nối đất làm dịch vị trí vùng tối và sụt độ sáng bóng đèn.",
+        "effect": {
+          "signalMultiplier": 0.65,
+          "noiseMultiplier": 3.4,
+          "zeroShiftCm": 2.4
+        }
+      },
+      {
+        "id": "coil_parallel_orientation",
+        "label": "Đặt cuộn cảm đầu dò dòng song song mặt phẳng dây",
+        "description": "Mặt phẳng vòng cuộn cảm song song với đường sức từ trường nên suất điện động cảm ứng triệt tiêu.",
+        "effect": {
+          "signalMultiplier": 0.05,
+          "noiseMultiplier": 1.0,
+          "zeroShiftCm": 0
+        }
+      },
+      {
+        "id": "coil_touching_rail",
+        "label": "Cuộn cảm đầu dò dòng chạm vào thanh Lecher",
+        "description": "Gây nhiễu tải và chập cục bộ tại vị trí đầu dò, làm méo phân bố nút dọc dây.",
+        "effect": {
+          "signalMultiplier": 0.42,
+          "noiseMultiplier": 4.0,
+          "zeroShiftCm": -1.8
+        }
+      },
+      {
+        "id": "matched_load_connected",
+        "label": "Đầu cuối đang mắc điện trở thuần phối hợp trở kháng (R = Z0)",
+        "description": "Không có sóng phản xạ nên không hình thành sóng dừng; đèn sáng đều và tắt dần nhẹ dọc dây.",
+        "effect": {
+          "signalMultiplier": 0.72,
+          "noiseMultiplier": 1.1,
+          "standingWaveRatio": 1.0,
+          "zeroShiftCm": 0
+        }
+      },
+      {
+        "id": "forgot_remove_short_bridge",
+        "label": "Quên rút cầu nối đoản mạch khi đo chế độ hở mạch",
+        "description": "Hệ vẫn ở trạng thái phản xạ đoản mạch nên thứ tự nút dòng/áp không đảo so với Bảng 2.",
+        "effect": {
+          "forceTermination": "short",
+          "signalMultiplier": 1.0,
+          "noiseMultiplier": 1.0,
+          "zeroShiftCm": 0
+        }
+      },
+      {
+        "id": "loose_4mm_connector",
+        "label": "Tiếp xúc kém ở chốt 4 mm hoặc hai chân đầu dò áp",
+        "description": "Suy giảm công suất ghép vào dây Lecher hoặc rớt áp tại chân tiếp xúc làm vùng tối mở rộng bất thường.",
+        "effect": {
+          "signalMultiplier": 0.35,
+          "noiseMultiplier": 2.5,
+          "zeroShiftCm": 0.6
+        }
+      }
+    ]
+  },
+  "physicsModel": {
+    "constants": {
+      "c": 299792458,
+      "freqMHzDefault": 433.92,
+      "railLengthCm": 88.2,
+      "lambdaTheoryCm": 69.09,
+      "epsEffAirLab": 1.102,
+      "attenuationAlphaPerCm": 0.0022,
+      "lampThresholdNormalized": 0.32
+    },
+    "variables": [
+      {
+        "id": "s_cm",
+        "label": "Vị trí đầu dò trên thước",
+        "unit": "cm",
+        "min": 0,
+        "max": 88.2,
+        "step": 0.05
+      },
+      {
+        "id": "terminationMode",
+        "label": "Trạng thái đầu cuối",
+        "unit": "",
+        "options": ["short", "open", "matched"]
+      },
+      {
+        "id": "activeProbe",
+        "label": "Đầu dò sử dụng",
+        "unit": "",
+        "options": ["current", "voltage"]
+      }
+    ],
+    "formulas": {
+      "vWave": "c / sqrt(epsEffAirLab)",
+      "lambdaCm": "(vWave / (freqMHz * 1e6)) * 100",
+      "xFromEndCm": "railLengthCm - s_cm",
+      "shortCircuitCurrentAmp": "exp(-alpha * s_cm) * abs(cos(2 * PI * xFromEndCm / lambdaCm))",
+      "shortCircuitVoltageAmp": "exp(-alpha * s_cm) * abs(sin(2 * PI * xFromEndCm / lambdaCm))",
+      "openCircuitCurrentAmp": "exp(-alpha * s_cm) * abs(sin(2 * PI * xFromEndCm / lambdaCm))",
+      "openCircuitVoltageAmp": "exp(-alpha * s_cm) * abs(cos(2 * PI * xFromEndCm / lambdaCm))",
+      "matchedLoadAmp": "0.68 * exp(-alpha * s_cm)",
+      "lampBrightness": "max(0, (rawAmp - lampThresholdNormalized) / (1 - lampThresholdNormalized))"
+    },
+    "noiseProfile": {
+      "readingStdDev": 0.025,
+      "positionJitterCm": 0.15,
+      "darkZoneHalfWidthCm": 5.0
+    },
+    "faultModifiers": {
+      "angleSensitivity": "abs(sin(coilAngleDeg * PI / 180))",
+      "gapAttenuation": "exp(-0.04 * coilGapMm)",
+      "contactFactor": "contactQuality"
+    }
+  },
+  "dataProcessing": {
+    "tableColumns": [
+      { "key": "N", "label": "Thứ tự nút N", "unit": "", "raw": true },
+      { "key": "nodeType", "label": "Kiểu nút", "unit": "", "raw": true },
+      { "key": "S1_cm", "label": "S1 (trái → phải)", "unit": "cm", "raw": true },
+      { "key": "S2_cm", "label": "S2 (phải → trái)", "unit": "cm", "raw": true },
+      { "key": "S_mean_cm", "label": "S̄ = (S1 + S2)/2", "unit": "cm", "raw": false },
+      { "key": "halfDarkWidth_cm", "label": "ΔS_tối = |S2 - S1|/2", "unit": "cm", "raw": false }
+    ],
+    "lockedRawDatasets": {
+      "shortCircuitTable2": [
+        { "N": 1, "nodeType": "dòng", "S1_cm": 5.30, "S2_cm": 8.70, "S_mean_cm": 7.00 },
+        { "N": 2, "nodeType": "áp", "S1_cm": 18.30, "S2_cm": 27.80, "S_mean_cm": 23.05 },
+        { "N": 3, "nodeType": "dòng", "S1_cm": 35.90, "S2_cm": 43.70, "S_mean_cm": 39.80 },
+        { "N": 4, "nodeType": "áp", "S1_cm": 52.30, "S2_cm": 61.80, "S_mean_cm": 57.05 },
+        { "N": 5, "nodeType": "dòng", "S1_cm": 67.60, "S2_cm": 77.40, "S_mean_cm": 72.50 },
+        { "N": 6, "nodeType": "áp", "S1_cm": 88.20, "S2_cm": 88.20, "S_mean_cm": 88.20 }
+      ],
+      "openCircuitTable3": [
+        { "N": 1, "nodeType": "áp", "S1_cm": 0.00, "S2_cm": 9.85, "S_mean_cm": 4.93 },
+        { "N": 2, "nodeType": "dòng", "S1_cm": 15.90, "S2_cm": 29.30, "S_mean_cm": 22.60 },
+        { "N": 3, "nodeType": "áp", "S1_cm": 34.30, "S2_cm": 43.20, "S_mean_cm": 38.75 },
+        { "N": 4, "nodeType": "dòng", "S1_cm": 50.30, "S2_cm": 59.30, "S_mean_cm": 54.80 },
+        { "N": 5, "nodeType": "áp", "S1_cm": 67.60, "S2_cm": 76.30, "S_mean_cm": 71.95 },
+        { "N": 6, "nodeType": "dòng", "S1_cm": 88.20, "S2_cm": 88.20, "S_mean_cm": 88.20 }
+      ],
+      "matchedLoadObservation": "Không xuất hiện vị trí tắt đèn rõ rệt dọc toàn bộ dây Lecher; không hình thành sóng đứng."
+    },
+    "derivedFormulas": [
+      "S_mean = (S1 + S2) / 2",
+      "S_mean(N) = a * N + b  (hồi quy bình phương tối thiểu, a = λ / 4)",
+      "s_a = sqrt(sum((S_mean_i - (a*N_i + b))^2) / ((n - 2) * sum((N_i - N_mean)^2)))",
+      "lambda = 4 * a",
+      "delta_lambda_1sigma = 4 * s_a",
+      "delta_lambda_95 = t_{0.95; n-2} * 4 * s_a",
+      "v = lambda * f",
+      "delta_v = delta_lambda * f"
+    ],
+    "uncertaintyRules": {
+      "significantDigits": 1,
+      "keepRawMeasurementsLocked": true,
+      "studentT95_df4": 2.776,
+      "studentT95_df3": 3.182,
+      "decimalSeparator": ","
+    },
+    "referenceResults": {
+      "shortCircuit6Pts": {
+        "slope_cm": 16.3314,
+        "intercept_cm": -9.2267,
+        "rSquared": 0.9997,
+        "slopeStd_cm": 0.1407,
+        "lambda_cm": 65.3,
+        "deltaLambda1Sigma_cm": 0.6,
+        "deltaLambda95_cm": 1.6,
+        "v_1e8_ms": 2.83,
+        "deltaV1Sigma_1e8_ms": 0.02,
+        "deltaV95_1e8_ms": 0.07,
+        "relativeDeviationPct": 5.45
+      },
+      "openCircuit6Pts": {
+        "slope_cm": 16.5850,
+        "intercept_cm": -11.1767,
+        "rSquared": 0.9998,
+        "slopeStd_cm": 0.1083,
+        "lambda_cm": 66.3,
+        "deltaLambda1Sigma_cm": 0.4,
+        "deltaLambda95_cm": 1.2,
+        "v_1e8_ms": 2.88,
+        "deltaV1Sigma_1e8_ms": 0.02,
+        "deltaV95_1e8_ms": 0.05,
+        "relativeDeviationPct": 3.98
+      },
+      "average6Pts": {
+        "lambda_cm": 65.8,
+        "deltaLambda1Sigma_cm": 0.5,
+        "v_1e8_ms": 2.86,
+        "deltaV1Sigma_1e8_ms": 0.02,
+        "relativeDeviationPct": 4.71
+      },
+      "shortCircuit5Pts": {
+        "slope_cm": 16.5000,
+        "intercept_cm": -9.6200,
+        "rSquared": 0.9997,
+        "lambda_cm": 66.0,
+        "deltaLambda1Sigma_cm": 0.6,
+        "deltaLambda95_cm": 2.0,
+        "v_1e8_ms": 2.86,
+        "relativeDeviationPct": 4.47
+      },
+      "openCircuit5Pts": {
+        "slope_cm": 16.6250,
+        "intercept_cm": -11.2700,
+        "rSquared": 0.9997,
+        "lambda_cm": 66.5,
+        "deltaLambda1Sigma_cm": 0.6,
+        "deltaLambda95_cm": 2.1,
+        "v_1e8_ms": 2.89,
+        "relativeDeviationPct": 3.75
+      }
+    },
+    "chartConfig": {
+      "type": "scatter_with_regression",
+      "xKey": "N",
+      "yKey": "S_mean_cm",
+      "uncertaintyKey": "halfDarkWidth_cm",
+      "xLabel": "Thứ tự nút liên tiếp N",
+      "yLabel": "Vị trí trung bình các nút S̄ (cm)",
+      "yTicksInteger": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+      "connectScatterPoints": false,
+      "showTrendline": true,
+      "showLegend": true
+    }
+  },
+  "studyContent": {
+    "eightSections": {
+      "purpose": "Tạo sóng dừng dải decimet (433,92 MHz) trên dây Lecher trong 3 trường hợp đầu cuối (đoản mạch, hở mạch, mắc điện trở thuần phối hợp trở kháng); xác định bước sóng λ và vận tốc lan truyền sóng điện từ v dọc dây, đối chiếu với lý thuyết.",
+      "theory": "Sóng điện từ truyền trên hai dây dẫn song song với vận tốc v = c / √(εμ) ≈ c trong không khí khi b ≪ λ. Đặt gốc x = 0 tại đầu cuối dây (x ≤ 0): khi đoản mạch (U_cuối = 0), sóng áp phản xạ ngược pha 180° tạo nút áp, bụng dòng ở x = 0; khi hở mạch (I_cuối = 0), sóng dòng phản xạ ngược pha 180° tạo nút dòng, bụng áp ở x = 0; khi mắc điện trở R = Z0 không có phản xạ nên không hình thành sóng dừng. Vì U và I vuông pha π/2, hai nút cùng loại cách nhau λ/2 và nút dòng – nút áp liền kề cách nhau λ/4.",
+      "setupSteps": [
+        "1. Kẹp máy phát UHF 433,92 MHz lên đế trụ, kiểm tra đặt chế độ sóng liên tục (CW).",
+        "2. Gắn hai thanh dây dẫn song song Lecher vào giá đỡ cách điện cho thẳng và ổn định.",
+        "3. Cắm chắc hai chốt 4 mm của dây Lecher vào vòng dipole đầu ra của máy phát UHF.",
+        "4. Chỉnh độ cao máy phát để hai thanh Lecher nằm ngang, song song mặt bàn; đặt thước đo 2 m dọc dây.",
+        "5. Gắn đầu dò lên giá trượt (cầm phần cách điện), chỉnh đầu dò áp tiếp xúc đều hoặc cuộn cảm đầu dò dòng vuông góc từ trường, không chạm dây."
+      ],
+      "measurementSteps": [
+        "1. Đầu cuối đoản mạch (Bảng 2): cắm cầu nối chập ở đầu cuối, bật nguồn 220 V. Trượt đầu dò dòng (N = 1, 3, 5) và đầu dò áp (N = 2, 4, 6) hai chiều trái → phải (S1) và phải → trái (S2) để ghi mép tắt đèn; dùng đầu dò còn lại kiểm tra chéo bụng/nút.",
+        "2. Đầu cuối hở mạch (Bảng 3): rút cầu nối để hở hoàn toàn, lặp lại phép dò hai chiều (lúc này N = 1, 3, 5 là nút áp; N = 2, 4, 6 là nút dòng).",
+        "3. Đầu cuối mắc điện trở thuần Z0: nối điện trở phối hợp trở kháng vào đầu cuối, trượt cả hai đầu dò dọc dây xác nhận đèn không xuất hiện điểm tắt rõ rệt (không có sóng dừng)."
+      ],
+      "practicalNotes": [
+        "Bóng đèn có ngưỡng phát sáng nên tạo vùng tối rộng 8–13 cm quanh nút; bắt buộc đo hai biên S1, S2 rồi lấy trung bình để tìm tâm nút.",
+        "Không đưa tay trần hay thước kim loại sát dây Lecher vì điện dung ký sinh làm nhảy lệch vị trí nút và sụt sáng đèn.",
+        "Giữ cuộn cảm đầu dò dòng vuông góc mặt phẳng từ trường và không chạm kim loại vào thanh dây.",
+        "Nút N = 6 (88,20 cm) nằm sát đầu cuối cơ học thanh dây; chú ý sách hướng dẫn HUS in nhầm lặp kiểu nút ở Bảng 3 và in nhầm chiều trượt S2."
+      ],
+      "tableRecordingGuide": "Ghi S1, S2 tới hàng 0,05–0,1 cm bằng dấu phẩy thập phân. Khóa cứng 100% số liệu gốc Bảng 2 (7,00; 23,05; 39,80; 57,05; 72,50; 88,20 cm) và Bảng 3 (4,93; 22,60; 38,75; 54,80; 71,95; 88,20 cm). Không dùng bộ số liệu nháp trong file Excel cũ bị thiếu N = 6.",
+      "dataProcessingGuide": "Vẽ đồ thị S̄ theo thứ tự nút N và hồi quy tuyến tính S̄ = aN + b với a = λ/4 ⇒ λ = 4a, Δλ = 4Δa, v = λf, Δv = fΔλ. Kết quả 6 điểm: Đoản mạch λ2 = (65,3 ± 0,6) cm [1σ] / (65,3 ± 1,6) cm [95%], v2 = (2,83 ± 0,02)×10^8 m/s (lệch 5,45%); Hở mạch λ3 = (66,3 ± 0,4) cm [1σ] / (66,3 ± 1,2) cm [95%], v3 = (2,88 ± 0,02)×10^8 m/s (lệch 3,98%). Đồ thị tách riêng 6 điểm rời rạc và đường hồi quy nét đứt, trục tung số nguyên 0..100.",
+      "reportAuditNotes": "Đã sửa toàn bộ lỗi đánh máy (SÓNG DỪNG, dây Lecher), khôi phục Bảng 1 không cắt chữ, bổ sung mục 4.1–4.2 và TH3 mắc điện trở, bổ sung đầy đủ sai số hồi quy 1σ và 95%, làm tròn đúng chữ số có nghĩa và sửa chuẩn 2 đồ thị trong specs/lab_01_bao_cao_hoan_chinh.md."
+    },
+    "revisedReport": "Bản báo cáo hoàn chỉnh (Times New Roman 16 pt, dấu phẩy thập phân) đã được chốt tại specs/lab_01_bao_cao_hoan_chinh.md và specs/lab_01_bao_cao_hoan_chinh.html với 100% số liệu gốc Bảng 2 và Bảng 3 được giữ nguyên.",
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Sơ đồ & Cấu tạo",
+        "question": "Vẽ sơ đồ hệ đo sóng dừng trên dây Lecher và nêu vai trò của máy phát UHF, vòng dipole và hai đầu dò.",
+        "answer": "Máy phát UHF (433,92 MHz, tối đa 3 W, chế độ sóng liên tục CW) cấp sóng cao tần qua vòng dipole (Z = 200 Ω) và chốt 4 mm vào hai thanh dây dẫn song song Lecher dài 88,2 cm. Đầu cuối dây chuyển đổi giữa cầu nối đoản mạch, hở mạch và điện trở Z0. Đầu dò dòng (cuộn cảm + đèn) móc từ thông biến thiên không chạm dây; đầu dò áp (2 chân tiếp xúc + đèn) đo hiệu điện thế giữa hai thanh.",
+        "followUp": "Tại sao đầu dò dòng không cần chạm dây còn đầu dò áp phải chạm hai chân lên hai dây?",
+        "trapNote": "Nhấn mạnh dòng điện tạo từ trường biến thiên xung quanh/giữa hai dây nên đo bằng cảm ứng điện từ; điện áp là hiệu điện thế giữa hai dây nên phải nối song song hai chân."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Điều kiện vật lý",
+        "question": "Nêu điều kiện truyền sóng trên dây Lecher và giải thích sự khác nhau tại đầu cuối khi đoản mạch, hở mạch và mắc điện trở Z0.",
+        "answer": "Khoảng cách b giữa hai dây phải rất nhỏ so với bước sóng (b ≪ λ) để truyền sóng ngang điện từ TEM. Khi đoản mạch (U_cuối = 0), sóng áp phản xạ ngược pha 180° tạo nút áp và bụng dòng tại đầu cuối. Khi hở mạch (I_cuối = 0), sóng dòng phản xạ ngược pha 180° tạo nút dòng và bụng áp tại đầu cuối. Khi mắc điện trở thuần R = Z0, sóng tới bị hấp thụ hết, không có sóng phản xạ nên không có sóng dừng.",
+        "followUp": "Vì sao khoảng cách giữa một nút dòng và một nút áp liền kề bằng λ/4?",
+        "trapNote": "Do U và I vuông pha π/2 trong không gian (sin kx và cos kx); hai nút cùng loại cách nhau λ/2 nên nút dòng – nút áp kề nhau cách đúng λ/4."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — Điều kiện vật lý (bẫy gốc tọa độ)",
+        "question": "Nếu đầu cuối mắc điện trở R khác Z0 (ví dụ R = 3·Z0) thì trên dây có sóng dừng không?",
+        "answer": "Vẫn có phản xạ một phần với hệ số phản xạ Γ = (R - Z0)/(R + Z0) ≠ 0, tạo nên sóng dừng một phần kết hợp sóng chạy: đèn vẫn sáng rõ hơn ở bụng và tối hơn ở nút, nhưng tại cực tiểu đèn không tắt hẳn.",
+        "followUp": "Trong công thức U = -2U0·sin(kx)·cos(ωt), gốc tọa độ x = 0 được đặt ở đâu?",
+        "trapNote": "x = 0 đặt ở đầu cuối dây (nơi phản xạ), chiều dương hướng theo sóng tới nên trên dây x ≤ 0, khác với gốc thước S = 0 cm ở đầu phía nguồn."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Giải thích đồ thị & tín hiệu",
+        "question": "Vì sao đồ thị S̄ theo N là đường thẳng y = ax + b, và vì sao hệ số b có giá trị âm?",
+        "answer": "Vì các nút dòng và áp xen kẽ cách đều nhau từng đoạn λ/4 nên S̄_N = (λ/4)N + (S̄_1 - λ/4). Độ dốc a = λ/4 nên λ = 4a. Hệ số b = S̄_1 - λ/4 âm (-9,23 cm ở Bảng 2 và -11,18 cm ở Bảng 3) là bình thường vì N đánh số từ 1 còn gốc thước 0 cm nằm ở đầu phía máy phát, không trùng nút thứ 0.",
+        "followUp": "Độ sáng cực đại của đèn ở các bụng liên tiếp dọc dây có bằng nhau hoàn toàn không?",
+        "trapNote": "Không bằng nhau tuyệt đối; biên độ giảm nhẹ dọc dây do suy hao điện trở bề mặt ở 433,92 MHz, tổn hao bức xạ và ảnh hưởng ghép trường gần."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biến thể thao tác",
+        "question": "Nếu làm khác đi: chỉ trượt đầu dò một chiều từ trái sang phải rồi ghi tọa độ tắt đèn cho nhanh có được không?",
+        "answer": "Không nên. Bóng đèn chỉ sáng khi vượt ngưỡng điện áp/dòng nhất định nên quanh mỗi nút có vùng tối rộng 8–13 cm. Nếu chỉ dò một chiều sẽ ghi trúng mép vùng tối thay vì tâm nút, gây sai số hệ thống dịch toàn bộ số đo. Dò hai chiều (S1, S2) rồi lấy trung bình S̄ = (S1 + S2)/2 mới xác định đúng tâm nút.",
+        "followUp": "Vì sao ở Bảng 3 hàng N = 1 lại có S1 = 0,00 cm và S2 = 9,85 cm?",
+        "trapNote": "Mép trái của vùng tối vượt quá gốc 0 của thước nên bị chặn cơ học tại 0,00 cm; khi giữ nguyên số gốc ta phải giải thích được lý do thực nghiệm này."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Biến thể thao tác",
+        "question": "Nếu chỉ đo khoảng cách 2 nút liên tiếp rồi nhân lên, hoặc chỉ dùng một mình đầu dò điện áp có tính được λ không?",
+        "answer": "Về lý thuyết là được (2 nút cùng loại cách nhau λ/2), nhưng trên đoạn dây 88,2 cm chỉ bắt được 2–3 nút cùng loại nên không đủ điểm hồi quy chính xác; dùng thêm bụng áp lại khó nhìn cực đại bằng mắt hơn nhìn điểm tắt đèn. Đo xen kẽ cả nút dòng và nút áp cho đủ 6 điểm qua 5 khoảng λ/4 giúp giảm sai số ngẫu nhiên nhờ hồi quy bình phương tối thiểu.",
+        "followUp": "Nếu tăng tần số máy phát UHF lên gấp đôi trên cùng dây Lecher dài 88,2 cm thì số nút đo được thay đổi thế nào?",
+        "trapNote": "Tần số tăng gấp đôi thì bước sóng giảm một nửa, khoảng cách λ/4 giảm một nửa nên số nút xuất hiện trên dây tăng gấp đôi (khoảng 11–12 nút)."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Sai số & Sự cố thực tế",
+        "question": "Vì sao bước sóng đo được (65,3 cm và 66,3 cm) đều nhỏ hơn giá trị lý thuyết 69,09 cm, và sự cố tay chạm/đưa gần dây gây hiện tượng gì?",
+        "answer": "Sóng truyền qua không khí phòng thí nghiệm ẩm và gần các giá đỡ nhựa có hằng số điện môi hiệu dụng ε_eff > 1 nên v = c/√ε_eff < c và λ = v/f < λ_lt; cộng thêm tải nhẹ của đầu dò áp, điện dung ký sinh đầu dây và vùng tối 8–13 cm ở ngưỡng tắt đèn. Khi đưa tay hoặc thước kim loại lại gần dây, tay người tạo tụ ký sinh nối đất làm vùng tối nhảy lệch và đèn sụt sáng mạnh; phải đứng lùi ra và chỉ cầm phần cách điện.",
+        "followUp": "Nếu đèn đầu dò dòng tắt ở mọi vị trí trên dây dù máy phát vẫn bật, cần kiểm tra ngay những lỗi nào?",
+        "trapNote": "Kiểm tra: (1) cuộn cảm có bị xoay song song với mặt phẳng dây (từ thông qua vòng bằng 0) hay không; (2) công tắc nguồn 220 V, chế độ CW và công suất phát; (3) chốt 4 mm nối vòng dipole với thanh Lecher có bị lỏng không."
+      }
+    ]
+  }
+}

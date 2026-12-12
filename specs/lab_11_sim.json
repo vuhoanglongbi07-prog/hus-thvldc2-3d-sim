@@ -1,0 +1,159 @@
+{
+  "labId": "lab_11",
+  "labNumber": 11,
+  "title": "Bài 11: Định luật Ôm",
+  "shortTitle": "Định luật Ôm (R, l, A, ρ)",
+  "course": "Thực hành Vật lý Đại cương II — ĐHKHTN (HUS-VNU)",
+  "apparatus": [
+    "Giá đế 6 dây điện trở kéo căng song song (l = 1,00 m): 5 dây Constantan (1,00; 0,70×2; 0,50; 0,35 mm) & 1 dây Đồng thau (0,50 mm)",
+    "Nguồn điện một chiều DC 0–12 V có chiết áp chỉnh mịn từ 0 V",
+    "02 Đồng hồ vạn năng hiện số DMM: 1 Vôn kế (DCV, R_V ≈ 10 MΩ) & 1 Ampe kế (DCA)",
+    "Bộ dây nối bắp chuối 100 cm và dây cầu nối ngắn 25 cm (ghép nối tiếp l = 2,00 m)"
+  ],
+  "physicsConstants": {
+    "rho_const_lt": 0.49,
+    "rho_const_graph": 0.4987,
+    "drho_const_graph": 0.0065,
+    "rho_brass_meas": 0.0821,
+    "drho_brass_meas": 0.0006,
+    "ratio_2m_1m": 2.0123,
+    "ratio_const_brass": 6.1876
+  },
+  "experiments": [
+    { "id": "area", "label": "Tiết diện A (4 dây)", "desc": "Đo 4 dây Constantan (l = 1 m, d = 1,00 / 0,70 / 0,50 / 0,35 mm) để vẽ R(1/A) và tính ρ." },
+    { "id": "length", "label": "Chiều dài l (1m vs 2m)", "desc": "Ghép nối tiếp 2 dây Constantan 0,70 mm bằng cầu nối 25 cm để kiểm chứng R(2m)/R(1m) ≈ 2." },
+    { "id": "material", "label": "Vật liệu (Const vs Đồng thau)", "desc": "So sánh dây Constantan 0,50 mm với Đồng thau 0,50 mm cùng chiều dài l = 1 m." }
+  ],
+  "datasets": {
+    "wiresSummary": [
+      { "id": "c100", "label": "Constantan 1,00 mm (1 m)", "material": "Constantan", "d_mm": 1.00, "A_mm2": 0.7854, "invA": 1.2732, "l_m": 1.0, "n": 12, "R": 0.6857, "dR_nn": 0.0013, "dR_ht": 0.0014, "dR_tot": 0.0027, "r2": 0.99981, "rho": 0.5386, "drho": 0.0032 },
+      { "id": "c070", "label": "Constantan 0,70 mm (1 m)", "material": "Constantan", "d_mm": 0.70, "A_mm2": 0.3848, "invA": 2.5985, "l_m": 1.0, "n": 11, "R": 1.3967, "dR_nn": 0.0047, "dR_ht": 0.0048, "dR_tot": 0.0095, "r2": 0.99949, "rho": 0.5375, "drho": 0.0047 },
+      { "id": "c050", "label": "Constantan 0,50 mm (1 m)", "material": "Constantan", "d_mm": 0.50, "A_mm2": 0.1963, "invA": 5.0930, "l_m": 1.0, "n": 9, "R": 2.5886, "dR_nn": 0.0013, "dR_ht": 0.0108, "dR_tot": 0.0120, "r2": 0.99999, "rho": 0.5083, "drho": 0.0034 },
+      { "id": "c035", "label": "Constantan 0,35 mm (1 m)", "material": "Constantan", "d_mm": 0.35, "A_mm2": 0.0962, "invA": 10.3938, "l_m": 1.0, "n": 5, "R": 5.1286, "dR_nn": 0.0381, "dR_ht": 0.0234, "dR_tot": 0.0615, "r2": 0.99878, "rho": 0.4934, "drho": 0.0069 },
+      { "id": "c070_2m", "label": "Constantan 0,70 mm (2 m)", "material": "Constantan", "d_mm": 0.70, "A_mm2": 0.3848, "invA": 2.5985, "l_m": 2.0, "n": 11, "R": 2.8107, "dR_nn": 0.0087, "dR_ht": 0.0104, "dR_tot": 0.0191, "r2": 0.99956, "rho": 0.5408, "drho": 0.0042 },
+      { "id": "b050", "label": "Đồng thau 0,50 mm (1 m)", "material": "Đồng thau", "d_mm": 0.50, "A_mm2": 0.1963, "invA": 5.0930, "l_m": 1.0, "n": 8, "R": 0.4184, "dR_nn": 0.0013, "dR_ht": 0.0010, "dR_tot": 0.0024, "r2": 0.99965, "rho": 0.0821, "drho": 0.0006 }
+    ],
+    "rawUI": {
+      "c100": [
+        { "I": 0.136, "U": 0.100 }, { "I": 0.341, "U": 0.239 }, { "I": 0.461, "U": 0.323 },
+        { "I": 0.575, "U": 0.400 }, { "I": 0.740, "U": 0.509 }, { "I": 0.895, "U": 0.620 },
+        { "I": 1.046, "U": 0.713 }, { "I": 1.207, "U": 0.822 }, { "I": 1.323, "U": 0.905 },
+        { "I": 1.458, "U": 1.002 }, { "I": 1.639, "U": 1.120 }, { "I": 1.775, "U": 1.218 }
+      ],
+      "c070": [
+        { "I": 0.140, "U": 0.198 }, { "I": 0.294, "U": 0.416 }, { "I": 0.432, "U": 0.606 },
+        { "I": 0.567, "U": 0.796 }, { "I": 0.714, "U": 1.004 }, { "I": 0.851, "U": 1.199 },
+        { "I": 0.991, "U": 1.404 }, { "I": 1.131, "U": 1.600 }, { "I": 1.288, "U": 1.801 },
+        { "I": 1.449, "U": 2.018 }, { "I": 1.600, "U": 2.200 }
+      ],
+      "c050": [
+        { "I": 0.159, "U": 0.415 }, { "I": 0.318, "U": 0.824 }, { "I": 0.466, "U": 1.208 },
+        { "I": 0.621, "U": 1.612 }, { "I": 0.780, "U": 2.020 }, { "I": 0.933, "U": 2.417 },
+        { "I": 1.085, "U": 2.806 }, { "I": 1.240, "U": 3.213 }, { "I": 1.389, "U": 3.590 }
+      ],
+      "c035": [
+        { "I": 0.149, "U": 0.783 }, { "I": 0.301, "U": 1.589 }, { "I": 0.463, "U": 2.427 },
+        { "I": 0.624, "U": 3.197 }, { "I": 0.776, "U": 3.930 }
+      ],
+      "c070_2m": [
+        { "I": 0.123, "U": 0.423 }, { "I": 0.282, "U": 0.799 }, { "I": 0.431, "U": 1.220 },
+        { "I": 0.580, "U": 1.604 }, { "I": 0.717, "U": 2.025 }, { "I": 0.865, "U": 2.420 },
+        { "I": 0.994, "U": 2.809 }, { "I": 1.139, "U": 3.220 }, { "I": 1.281, "U": 3.600 },
+        { "I": 1.447, "U": 4.060 }, { "I": 1.567, "U": 4.390 }
+      ],
+      "b050": [
+        { "I": 0.240, "U": 0.100 }, { "I": 0.525, "U": 0.215 }, { "I": 0.738, "U": 0.310 },
+        { "I": 0.970, "U": 0.406 }, { "I": 1.185, "U": 0.506 }, { "I": 1.445, "U": 0.604 },
+        { "I": 1.676, "U": 0.697 }, { "I": 1.978, "U": 0.826 }
+      ]
+    }
+  },
+  "faultModes": [
+    {
+      "id": "overcurrent",
+      "title": "Bật nguồn ở mức áp cao (> 2 A)",
+      "detail": "Không vặn chiết áp về 0 V trước khi bật nguồn dễ làm dòng vượt 2 A gây đứt cầu chì đồng hồ vạn năng."
+    }
+  ],
+  "studyContent": {
+    "pdfExports": [
+      {
+        "id": "lab11_report",
+        "label": "Báo cáo hoàn chỉnh Bài 11 (A4)",
+        "fileName": "lab_11_bao_cao_hoan_chinh.pdf",
+        "href": "/exports/lab_11_bao_cao_hoan_chinh.pdf"
+      },
+      {
+        "id": "lab11_audit",
+        "label": "Kiểm định số liệu & 6 câu vấn đáp HUS",
+        "fileName": "lab_11_audit_va_vandap.pdf",
+        "href": "/exports/lab_11_audit_va_vandap.pdf"
+      }
+    ],
+    "eightSections": {
+      "purpose": "Kiểm nghiệm định luật Ôm (U = R·I) cho dây dẫn kim loại; khảo sát sự phụ thuộc của điện trở R vào tiết diện A, chiều dài l và vật liệu (Constantan vs Đồng thau); xác định điện trở suất ρ từ từng dây và từ độ dốc đồ thị R(1/A).",
+      "theory": "U = R·I và R = ρ·l/A (với A = πd²/4 tính bằng mm², l tính bằng m thì ρ = R·A/l có đơn vị µΩ·m). Hồi quy ép qua gốc cho R = Σ(I_i·U_i)/Σ(I_i²); sai số tổng ΔR_tổng = ΔR_nn + ΔR_ht và Δρ/ρ = ΔR_tổng/R + Δl/l.",
+      "setupSteps": [
+        "Đặt giá đế 6 dây điện trở kéo căng ở trung tâm bàn thí nghiệm, nguồn DC 0–12 V bên trái và 2 đồng hồ số DMM (Vôn kế DCV, Ampe kế DCA) phía trên.",
+        "Luôn vặn chiết áp nguồn DC về 0 V trước khi cắm dây và trước khi bật/tắt nguồn.",
+        "Mắc Ampe kế nối tiếp trong mạch chính, mắc Vôn kế song song sát hai chốt đầu dây cần đo (mạch đo ngoài để loại sụt áp trên Ampe kế).",
+        "Khi khảo sát l = 2,00 m, dùng dây cầu nối ngắn 25 cm nối hai chốt đầu phải của cặp dây Constantan 0,70 mm."
+      ],
+      "measurementSteps": [
+        "Thí nghiệm 1 (Tiết diện A): Lần lượt đo U–I cho 4 dây Constantan l = 1 m (d = 1,00; 0,70; 0,50; 0,35 mm).",
+        "Thí nghiệm 2 (Chiều dài l): Ghép nối tiếp 2 dây Constantan 0,70 mm (l = 2 m), đo 11 mốc U–I từ 0,4 V đến 4,4 V.",
+        "Thí nghiệm 3 (Vật liệu): Đo 8 mốc U–I trên dây Đồng thau 0,50 mm (l = 1 m) từ 0,1 V đến 0,83 V."
+      ],
+      "practicalNotes": [
+        "Giữ dòng điện dưới 2,0 A để tránh đứt cầu chì DMM và tránh đốt nóng dây dẫn.",
+        "Cắm chặt đầu bắp chuối để giảm điện trở tiếp xúc (ảnh hưởng rõ nhất ở các dây điện trở nhỏ như Đồng thau 0,42 Ω và Constantan 1,00 mm).",
+        "Kiểm tra kỹ số thập phân khi nhập bảng (tránh gõ dư dấu chấm làm mất điểm đo)."
+      ],
+      "tableRecordingGuide": "Khóa nguyên 100% số đo gốc từ Bai_11_nhap_so_lieu.xlsx sau khi khôi phục 2 lỗi gõ dấu chấm ('1..085' → 1,085 A và '.1.978' → 1,978 A).",
+      "dataProcessingGuide": "Tính hồi quy qua gốc U = R·I cho cả 6 dây, cộng cả ΔR ngẫu nhiên và ΔR hệ thống theo độ phân giải DMM; vẽ đồ thị R(1/A) thu ρ = 0,4987 ± 0,0065 µΩ·m (sai số +1,78% so với 0,49 µΩ·m), R(2m)/R(1m) = 2,0123 (+0,62%), R_Const/R_Đồng thau = 6,1876.",
+      "reportAuditNotes": "Báo cáo Bài 11 được xây dựng hoàn chỉnh từ A đến Z dựa trên tệp số liệu đo gốc, kèm 2 sơ đồ mạch tách riêng (1 mạch = 1 hình) và đồ thị R(1/A)."
+    },
+    "oralExamQA": [
+      {
+        "layer": 1,
+        "layerName": "Tầng 1 — Cách mắc Vôn kế & Ampe kế",
+        "question": "Vì sao phải mắc Vôn kế song song sát hai đầu dây đo (kiểu đo ngoài) thay vì mắc Vôn kế bao trùm cả Ampe kế?",
+        "answer": "Vì điện trở dây đo rất nhỏ (0,4–5,1 Ω) so với nội trở Vôn kế số (≈ 10 MΩ), nên dòng rẽ qua Vôn kế gần bằng 0 (< 10⁻⁶), đồng thời loại trừ hoàn toàn sụt áp trên Ampe kế và dây nối nguồn.",
+        "followUp": "Nếu mắc Vôn kế trùm cả Ampe kế thì điện trở đo được sẽ tăng hay giảm?",
+        "trapNote": "Tăng thêm đúng bằng nội trở Ampe kế R_A, gây sai số hệ thống dương rất lớn (đặc biệt với dây Đồng thau 0,42 Ω)."
+      },
+      {
+        "layer": 2,
+        "layerName": "Tầng 2 — An toàn thao tác nguồn DC",
+        "question": "Tại sao trước khi bật và tắt nguồn DC bắt buộc phải vặn chiết áp về 0 V?",
+        "answer": "Vì điện trở các dây mẫu rất nhỏ (0,42–0,69 Ω). Nếu bật nguồn khi điện áp đang đặt cao (4–5 V), dòng tức thời vượt quá 2 A sẽ làm đứt ngay cầu chì bảo vệ của Ampe kế DMM.",
+        "followUp": "Vì sao dây Đồng thau 0,50 mm chỉ đo đến U ≈ 0,83 V đã đạt dòng gần 2 A?",
+        "trapNote": "Vì điện trở dây Đồng thau chỉ 0,4184 Ω, nên tại U = 0,826 V dòng đã là I = 1,978 A chạm sát ngưỡng an toàn 2 A."
+      },
+      {
+        "layer": 3,
+        "layerName": "Tầng 3 — Điện trở tiếp xúc & Đồ thị R(1/A)",
+        "question": "Tại sao ρ đo riêng trên dây to (1,00 mm: 0,5386 µΩ·m) cao hơn 0,49 µΩ·m, còn đồ thị R(1/A) lại cho 0,4987 µΩ·m rất sát chuẩn?",
+        "answer": "Vì điện trở tiếp xúc chốt cắm (~0,05 Ω) chiếm tỉ trọng lớn (~9%) trên dây to có R nhỏ, đẩy ρ riêng lẻ lên cao; khi hồi quy R theo 1/A, trọng số chính nằm ở dây mảnh (5,13 Ω) nên ảnh hưởng tiếp xúc giảm mạnh, chỉ còn lệch +1,78%.",
+        "followUp": "Làm thế nào loại trừ triệt để điện trở tiếp xúc khi đo điện trở rất nhỏ?",
+        "trapNote": "Dùng phương pháp đo 4 dây (Kelvin): hai dây ngoài cấp dòng và hai dây trong tách riêng dẫn vào Vôn kế."
+      },
+      {
+        "layer": 4,
+        "layerName": "Tầng 4 — Bản chất vật liệu Constantan",
+        "question": "Vì sao dùng hợp kim Constantan (55% Cu – 45% Ni) làm dây điện trở mẫu thay vì dây đồng?",
+        "answer": "Constantan có điện trở suất lớn gấp ~29 lần đồng (~0,49 µΩ·m) và hệ số nhiệt điện trở cực nhỏ (~10⁻⁵ K⁻¹), giúp điện trở ổn định không bị trôi khi dây nóng lên dưới dòng điện 1–1,8 A.",
+        "followUp": "Tỉ số R_Constantan / R_Đồng thau cùng kích thước đo được là bao nhiêu?",
+        "trapNote": "2,5886 / 0,4184 = 6,1876 lần."
+      },
+      {
+        "layer": 5,
+        "layerName": "Tầng 5 — Kiểm chứng chiều dài l = 2 m",
+        "question": "Tại sao R(2 m) / R(1 m) = 2,0123 hơi lớn hơn 2 (+0,62%)?",
+        "answer": "Do mạch 2 m dùng thêm dây cầu nối ngắn 25 cm và thêm hai mối tiếp xúc bắp chuối ở đầu phải, cộng thêm khoảng 0,017 Ω vào điện trở tổng 2,8107 Ω.",
+        "followUp": "Độ lệch +0,62% này có đủ khẳng định định luật R ∝ l không?",
+        "trapNote": "Hoàn toàn khẳng định chính xác vì sai số nhỏ hơn 1% và R² = 0,99956."
+      }
+    ]
+  }
+}
