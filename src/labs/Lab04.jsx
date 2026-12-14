@@ -137,6 +137,295 @@ function formatComma(val, decimals = 2) {
   return Number(val).toFixed(decimals).replace('.', ',');
 }
 
+// ============================================================================
+// PROCEDURAL CANVAS TEXTURES BÁM SÁT 3 ẢNH THỰC TẾ BÀI 4
+// ============================================================================
+
+function createLeyboldAcPowerFrontTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 560;
+  const ctx = c.getContext('2d');
+
+  // Nền vỏ trắng kem LEYBOLD
+  ctx.fillStyle = '#e7e5df';
+  ctx.fillRect(0, 0, 1024, 560);
+  ctx.strokeStyle = '#9ca3af';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(10, 10, 1004, 540);
+
+  // Khoang trái xám đậm (công tắc cam + cầu chì + 2 chốt 12 V~)
+  ctx.fillStyle = '#9ca3af';
+  ctx.fillRect(42, 42, 220, 412);
+  ctx.strokeStyle = '#4b5563';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(42, 42, 220, 412);
+
+  // Khoang phải xám đậm lớn (công tắc gạt + núm xoay xám + cặp chốt AC/DC)
+  ctx.fillStyle = '#9ca3af';
+  ctx.fillRect(288, 42, 694, 412);
+  ctx.strokeRect(288, 42, 694, 412);
+
+  // Vòng chia vạch quanh núm vặn chính
+  const kx = 670;
+  const ky = 215;
+  ctx.strokeStyle = '#1f2937';
+  ctx.lineWidth = 3;
+  for (let i = 0; i <= 10; i += 1) {
+    const a = (-2.25 + (i / 10) * 4.5) - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(kx + Math.cos(a) * 72, ky + Math.sin(a) * 72);
+    ctx.lineTo(kx + Math.cos(a) * 86, ky + Math.sin(a) * 86);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = '#111827';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('12 V ~', 160, 355);
+  ctx.fillText('5 A', 358, 175);
+  ctx.fillText('0–25 V ~ / =', 336, 305);
+  ctx.fillStyle = '#1d4ed8';
+  ctx.fillText('~ (0)', 790, 320);
+  ctx.fillStyle = '#dc2626';
+  ctx.fillText('~ (+)', 880, 320);
+
+  // Logo LEYBOLD góc dưới trái
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 34px sans-serif';
+  ctx.fillText('LEYBOLD', 46, 520);
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillStyle = '#475569';
+  ctx.textAlign = 'right';
+  ctx.fillText('LOW VOLTAGE AC/DC POWER SUPPLY', 978, 520);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createTransformer562601BoardTexture() {
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 768;
+  const ctx = c.getContext('2d');
+
+  // Mặt bảng trắng LEYBOLD 562 601
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, 1024, 768);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(8, 8, 1008, 752);
+
+  // Vẽ sơ đồ mạch từ hình chữ nhật + 4 cuộn dây (2 trái, 2 phải — bám sát ảnh 1)
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(180, 150, 664, 380);
+  ctx.strokeRect(204, 174, 616, 332);
+
+  // 4 cuộn dây in đen dọc hai cạnh trái & phải
+  const drawCoilSym = (cx, yStart) => {
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 5;
+    for (let k = 0; k < 4; k += 1) {
+      ctx.beginPath();
+      ctx.arc(cx, yStart + k * 28, 16, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  };
+  drawCoilSym(192, 206);
+  drawCoilSym(192, 378);
+  drawCoilSym(832, 206);
+  drawCoilSym(832, 378);
+
+  // Các vòng lỗ cắm chốt đen (hàng trên 4 lỗ + ma trận 2×2 giữa + 2 lỗ cạnh)
+  const sockets = [
+    [130, 110], [410, 110], [614, 110], [894, 110],
+    [410, 290], [614, 290],
+    [410, 386], [614, 386],
+    [130, 520], [894, 520],
+  ];
+  sockets.forEach(([sx, sy]) => {
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#475569';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 10, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Đường dẫn sơ đồ nối từ cuộn dây ra chốt giữa
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(208, 290); ctx.lineTo(388, 290);
+  ctx.moveTo(208, 386); ctx.lineTo(388, 386);
+  ctx.moveTo(636, 290); ctx.lineTo(816, 290);
+  ctx.moveTo(636, 386); ctx.lineTo(816, 386);
+  ctx.stroke();
+
+  // Logo & mã LEYBOLD 562 601 dưới bảng
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 34px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('LEYBOLD', 42, 728);
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 24px sans-serif';
+  ctx.fillText('562 601  •  COUPLING TRANSFORMER', 982, 728);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createBenchAmmeterTopTexture() {
+  const c = document.createElement('canvas');
+  c.width = 768;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+
+  // Vỏ xám kem ampe kế kim bàn (bám sát ảnh 3 phía sau)
+  ctx.fillStyle = '#d6d3cb';
+  ctx.fillRect(0, 0, 768, 512);
+  ctx.strokeStyle = '#78716c';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(8, 8, 752, 496);
+
+  // Cửa sổ mặt kim màu trắng bên trái
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(28, 36, 430, 320);
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(28, 36, 430, 320);
+
+  // Cung chia vạch & chữ A trên mặt đồng hồ
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(243, 330, 210, Math.PI * 1.18, Math.PI * 1.82);
+  ctx.stroke();
+  for (let i = 0; i <= 15; i += 1) {
+    const a = Math.PI * 1.18 + (i / 15) * (Math.PI * 0.64);
+    const rIn = i % 5 === 0 ? 185 : 196;
+    ctx.beginPath();
+    ctx.moveTo(243 + Math.cos(a) * rIn, 330 + Math.sin(a) * rIn);
+    ctx.lineTo(243 + Math.cos(a) * 212, 330 + Math.sin(a) * 212);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 46px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('A', 243, 250);
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('0', 84, 178);
+  ctx.fillText('0.5', 175, 118);
+  ctx.fillText('1.0', 312, 118);
+  ctx.fillText('1.5', 402, 178);
+
+  // Cột 4 thang đo dọc bên phải (A: 5, 0.5, 0.05, 0 — đúng ảnh 3!)
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 34px sans-serif';
+  ctx.fillText('A', 565, 86);
+  const ranges = ['5', '0.5', '0.05', '0'];
+  ctx.font = 'bold 28px sans-serif';
+  ctx.textAlign = 'right';
+  ranges.forEach((lbl, idx) => {
+    ctx.fillText(lbl, 585, 168 + idx * 92);
+  });
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createKyoritsu1009FaceTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 820;
+  const ctx = c.getContext('2d');
+
+  // Viền vỏ cao su xanh ngọc đặc trưng KYORITSU 1009
+  ctx.fillStyle = '#0f766e';
+  ctx.fillRect(0, 0, 512, 820);
+  // Mặt trong màu đen nhám
+  ctx.fillStyle = '#18181b';
+  ctx.fillRect(36, 30, 440, 760);
+
+  // Logo KYORITSU MODEL 1009 trên đỉnh
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = 'bold 24px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('KYORITSU  MODEL 1009', 256, 72);
+
+  // Nhãn cảnh báo dán ngang ngay dưới màn LCD (cực đặc trưng HUS trong ảnh 3!)
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(46, 224, 420, 44);
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(46, 224, 420, 44);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('KHÔNG ĐO DÒNG VƯỢT 1,5 A', 256, 253);
+
+  // Hàng 4 nút nhỏ (vàng SELECT, xám RANGE/HOLD, xanh dương Hz/DUTY)
+  const btns = [
+    { x: 96, col: '#facc15', lbl: 'SEL' },
+    { x: 196, col: '#64748b', lbl: 'RNG' },
+    { x: 296, col: '#64748b', lbl: 'HLD' },
+    { x: 400, col: '#38bdf8', lbl: 'Hz' },
+  ];
+  btns.forEach((b) => {
+    ctx.fillStyle = b.col;
+    ctx.fillRect(b.x - 32, 286, 64, 24);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(b.lbl, b.x, 303);
+  });
+
+  // Vành thang đo xanh dương + vàng quanh núm xoay giữa (bám sát ảnh 3)
+  const cx = 256;
+  const cy = 472;
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 42;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 128, Math.PI * 0.92, Math.PI * 2.08);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 42;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 128, Math.PI * 1.32, Math.PI * 1.56);
+  ctx.stroke();
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText('OFF', 112, 494);
+  ctx.fillText('V~', 132, 422);
+  ctx.fillText('V=', 168, 372);
+  ctx.fillText('Ω', 240, 350);
+  ctx.fillText('µA', 322, 372);
+  ctx.fillText('mA', 368, 422);
+  ctx.fillText('A', 386, 494);
+
+  // Nhãn 4 chốt cắm phía dưới (10A, mA, COM, V/Ω)
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText('10A', 120, 644);
+  ctx.fillText('mA', 120, 748);
+  ctx.fillText('COM', 278, 748);
+  ctx.fillText('V Ω Hz', 392, 748);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 function AcPowerSource3D({
   position,
   u1_V,
@@ -150,50 +439,81 @@ function AcPowerSource3D({
   onHoverTerminal,
   showLabels,
 }) {
+  const frontTex = useMemo(() => createLeyboldAcPowerFrontTexture(), []);
+  useEffect(() => () => frontTex.dispose(), [frontTex]);
+
   return (
     <group position={position}>
+      {/* Thân máy LEYBOLD trắng kem có bậc hốc tay nắm trên nóc (đúng ảnh 2) */}
       <mesh position={[0, 0.25, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.08, 0.50, 0.80]} />
-        <meshStandardMaterial color="#e2e8f0" roughness={0.42} metalness={0.1} />
+        <boxGeometry args={[1.12, 0.50, 0.84]} />
+        <meshStandardMaterial color="#e7e5df" roughness={0.44} metalness={0.08} />
       </mesh>
-      <mesh position={[0, 0.54, 0]}>
-        <boxGeometry args={[0.56, 0.045, 0.09]} />
-        <meshStandardMaterial color="#18181b" roughness={0.6} />
+      {/* Hốc tay nắm lõm + quai xách đen trên nóc */}
+      <mesh position={[0, 0.504, 0.02]}>
+        <boxGeometry args={[0.62, 0.015, 0.18]} />
+        <meshStandardMaterial color="#d6d3cb" roughness={0.55} />
       </mesh>
-      <mesh position={[-0.36, 0.28, 0.405]}>
-        <boxGeometry args={[0.055, 0.09, 0.025]} />
+      <mesh position={[0, 0.535, 0.02]} castShadow>
+        <boxGeometry args={[0.52, 0.036, 0.08]} />
+        <meshStandardMaterial color="#18181b" roughness={0.5} />
+      </mesh>
+      {/* Mặt bảng điều khiển in CanvasTexture 1024×560 */}
+      <mesh position={[0, 0.25, 0.424]}>
+        <planeGeometry args={[1.08, 0.47]} />
+        <meshStandardMaterial map={frontTex} roughness={0.45} />
+      </mesh>
+      {/* Công tắc nguồn cam phát sáng góc trên trái */}
+      <mesh position={[-0.38, 0.37, 0.432]}>
+        <boxGeometry args={[0.06, 0.09, 0.025]} />
         <meshStandardMaterial
           color={isPowerOn ? '#f97316' : '#7c2d12'}
           emissive={isPowerOn ? '#ea580c' : '#000000'}
-          emissiveIntensity={isPowerOn ? 0.35 : 0}
+          emissiveIntensity={isPowerOn ? 0.75 : 0}
         />
       </mesh>
+      {/* Cầu chì & 2 chốt đen 12 V~ xếp dọc bên trái */}
+      {[0.25, 0.17, 0.09].map((ky, i) => (
+        <mesh key={i} position={[-0.38, ky, 0.43]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.024, 0.026, 0.03, 14]} />
+          <meshStandardMaterial color="#18181b" roughness={0.45} />
+        </mesh>
+      ))}
+      {/* Công tắc gạt nhỏ chọn dải bên trái khoang phải */}
+      <mesh position={[-0.14, 0.31, 0.435]} rotation={[0.3, 0, 0]}>
+        <boxGeometry args={[0.035, 0.055, 0.028]} />
+        <meshStandardMaterial color="#18181b" />
+      </mesh>
+      {/* Núm xoay chỉnh áp màu xám sáng có khía rãnh (đúng ảnh 2) */}
       <RotaryKnob3D
-        position={[0.06, 0.29, 0.415]}
+        position={[0.17, 0.31, 0.438]}
         rotation={[Math.PI / 2, 0, 0]}
-        radius={0.088}
+        radius={0.078}
         min={0}
         max={10}
         step={0.5}
         value={u1_V}
         unit="V"
         label="U₁ (AC)"
-        color="#334155"
-        accentColor="#ef4444"
+        color="#cbd5e1"
+        accentColor="#1e293b"
         onChange={onU1Change}
         onDragStateChange={onDragStateChange}
       />
-
-      <Html position={[0.06, 0.44, 0.415]} center transform distanceFactor={3.5} zIndexRange={[20, 0]}>
-        <div className="pointer-events-none select-none rounded bg-slate-950/90 px-2 py-0.5 font-mono text-xs font-bold text-amber-300 shadow">
-          {isPowerOn ? `${formatComma(u1_V, 1)} V AC` : 'OFF'}
-        </div>
-      </Html>
+      {/* Cặp chốt AC phụ (xanh dương / đỏ) bên phải */}
+      <mesh position={[0.31, 0.21, 0.432]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.025, 0.027, 0.032, 14]} />
+        <meshStandardMaterial color="#2563eb" />
+      </mesh>
+      <mesh position={[0.41, 0.21, 0.432]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.025, 0.027, 0.032, 14]} />
+        <meshStandardMaterial color="#dc2626" />
+      </mesh>
 
       {showLabels && (
         <Html position={[0, 0.68, 0.1]} center zIndexRange={[20, 0]}>
           <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-semibold text-amber-200 shadow">
-            Nguồn AC thấp áp LEYBOLD
+            Nguồn AC/DC LEYBOLD ({isPowerOn ? `${formatComma(u1_V, 1)} V AC` : 'OFF'})
           </div>
         </Html>
       )}
@@ -383,65 +703,77 @@ function TransformerUnit3D({
   onHoverTerminal,
   showLabels,
 }) {
-  // SOFT: 2 cuộn tách trên 2 trụ (-0.28 và +0.28) và hở khe thanh gông trên; HARD: 2 cuộn quấn chung trụ khép kín
-  const isSoft = transformerType === 'soft';
-  const priPos = isSoft ? [-0.28, 0.29, 0.07] : [-0.28, 0.24, 0.07];
-  const secPos = isSoft ? [0.28, 0.29, 0.07] : [-0.28, 0.36, 0.07];
-  const yokeY = coreGapFault ? 0.56 : isSoft ? 0.48 : 0.46;
+  const boardTex = useMemo(() => createTransformer562601BoardTexture(), []);
+  useEffect(() => () => boardTex.dispose(), [boardTex]);
 
-  const priColor = ratioKey === '150_300' ? '#d97706' : '#b45309';
-  const secColor = ratioKey === '300_150' ? '#d97706' : '#92400e';
+  const isSoft = transformerType === 'soft';
+  const priPos = isSoft ? [-0.26, 0.28, 0.18] : [-0.18, 0.28, 0.18];
+  const secPos = isSoft ? [0.26, 0.28, 0.18] : [0.18, 0.28, 0.18];
+  const yokeY = coreGapFault ? 0.54 : isSoft ? 0.46 : 0.43;
 
   return (
     <group position={position}>
-      {/* Đế nhựa trắng LEYBOLD trung tâm */}
-      <mesh position={[0, 0.07, -0.08]} castShadow receiveShadow>
-        <boxGeometry args={[1.18, 0.14, 0.96]} />
+      {/* Bảng biến thế LEYBOLD 562 601 trắng in sơ đồ mạch từ + 4 cuộn dây + hàng chốt đen (bám sát ảnh 1) */}
+      <mesh position={[0, 0.07, -0.06]} castShadow receiveShadow>
+        <boxGeometry args={[1.22, 0.14, 1.06]} />
         <meshStandardMaterial color="#f8fafc" roughness={0.35} />
       </mesh>
-      {/* Lõi thép ghép lá chữ U (đáy + 2 trụ) */}
-      <mesh position={[0, 0.17, 0.07]} castShadow>
-        <boxGeometry args={[0.74, 0.10, 0.18]} />
-        <meshStandardMaterial color="#475569" metalness={0.65} roughness={0.4} />
+      <mesh position={[0, 0.143, -0.06]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.18, 1.02]} />
+        <meshStandardMaterial map={boardTex} roughness={0.42} />
       </mesh>
-      <mesh position={[-0.28, 0.31, 0.07]} castShadow>
-        <boxGeometry args={[0.17, 0.28, 0.18]} />
-        <meshStandardMaterial color="#475569" metalness={0.65} roughness={0.4} />
+
+      {/* Lõi thép lá ghép màu nâu xám đặc trưng + tem nhãn trắng mặt trước (đúng ảnh 1) */}
+      <mesh position={[0, 0.20, 0.18]} castShadow>
+        <boxGeometry args={[0.74, 0.12, 0.28]} />
+        <meshStandardMaterial color="#57534e" metalness={0.55} roughness={0.48} />
       </mesh>
-      <mesh position={[0.28, 0.31, 0.07]} castShadow>
-        <boxGeometry args={[0.17, 0.28, 0.18]} />
-        <meshStandardMaterial color="#475569" metalness={0.65} roughness={0.4} />
+      {/* Tem nhãn trắng mặt trước lõi thép */}
+      <mesh position={[0, 0.21, 0.324]}>
+        <planeGeometry args={[0.42, 0.08]} />
+        <meshBasicMaterial color="#f8fafc" />
+      </mesh>
+      <mesh position={[-0.26, 0.32, 0.18]} castShadow>
+        <boxGeometry args={[0.16, 0.24, 0.22]} />
+        <meshStandardMaterial color="#57534e" metalness={0.55} roughness={0.48} />
+      </mesh>
+      <mesh position={[0.26, 0.32, 0.18]} castShadow>
+        <boxGeometry args={[0.16, 0.24, 0.22]} />
+        <meshStandardMaterial color="#57534e" metalness={0.55} roughness={0.48} />
       </mesh>
       {/* Thanh gông chữ I phía trên */}
-      <mesh position={[0, yokeY, 0.07]} castShadow>
-        <boxGeometry args={[isSoft ? 0.68 : 0.76, 0.075, 0.18]} />
-        <meshStandardMaterial color="#334155" metalness={0.68} roughness={0.38} />
+      <mesh position={[0, yokeY, 0.18]} castShadow>
+        <boxGeometry args={[isSoft ? 0.68 : 0.76, 0.07, 0.22]} />
+        <meshStandardMaterial color="#44403c" metalness={0.6} roughness={0.44} />
       </mesh>
 
-      {/* Hai cuộn dây đồng N1 và N2 */}
-      <mesh position={priPos} castShadow>
-        <boxGeometry args={[0.27, isSoft ? 0.21 : 0.10, 0.25]} />
-        <meshStandardMaterial color={priColor} metalness={0.55} roughness={0.3} />
-      </mesh>
-      <mesh position={secPos} castShadow>
-        <boxGeometry args={[0.27, isSoft ? 0.21 : 0.10, 0.25]} />
-        <meshStandardMaterial color={secColor} metalness={0.55} roughness={0.3} />
-      </mesh>
+      {/* Hai bối dây đồng quấn sơn cách điện màu vàng hổ phách bóng + má nhựa vàng (đúng ảnh 1) */}
+      {[priPos, secPos].map((cPos, idx) => (
+        <group key={idx} position={cPos}>
+          <mesh castShadow>
+            <boxGeometry args={[0.28, 0.22, 0.28]} />
+            <meshStandardMaterial color={idx === 0 ? '#b45309' : '#c2691e'} metalness={0.42} roughness={0.22} />
+          </mesh>
+          {/* Hai má bích nhựa màu vàng hổ phách */}
+          <mesh position={[0, 0.115, 0]}>
+            <boxGeometry args={[0.31, 0.018, 0.31]} />
+            <meshStandardMaterial color="#eab308" roughness={0.35} />
+          </mesh>
+          <mesh position={[0, -0.115, 0]}>
+            <boxGeometry args={[0.31, 0.018, 0.31]} />
+            <meshStandardMaterial color="#eab308" roughness={0.35} />
+          </mesh>
+        </group>
+      ))}
 
-      {/* Bảng chốt cắm sơ đồ phía sau biến thế */}
-      <mesh position={[0, 0.50, -0.26]} castShadow>
-        <boxGeometry args={[0.96, 0.14, 0.48]} />
-        <meshStandardMaterial color="#e2e8f0" roughness={0.4} />
-      </mesh>
-
-      {/* Tấm bìa/mica trong suốt nằm ngang ngay trên mặt trên 2 trụ lõi từ */}
+      {/* Tấm bìa/mica trong suốt nằm ngang ngay trên mặt trên 2 trụ lõi từ + phổ mạt sắt */}
       <group>
-        <mesh position={[0, 0.515, 0.07]} receiveShadow>
+        <mesh position={[0, 0.515, 0.12]} receiveShadow>
           <boxGeometry args={[0.92, 0.012, 0.52]} />
           <meshPhysicalMaterial
             color="#f8fafc"
             transparent
-            opacity={showFieldLines ? 0.72 : 0.25}
+            opacity={showFieldLines ? 0.72 : 0.22}
             roughness={0.18}
           />
         </mesh>
@@ -453,9 +785,9 @@ function TransformerUnit3D({
       </group>
 
       {showLabels && (
-        <Html position={[0, 0.90, -0.1]} center zIndexRange={[20, 0]}>
+        <Html position={[0, 0.88, -0.1]} center zIndexRange={[20, 0]}>
           <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 shadow">
-            Biến thế LEYBOLD ({isSoft ? 'SOFT - Tách 2 trụ' : 'HARD - Lõi kín'}
+            Biến thế LEYBOLD 562 601 ({isSoft ? 'SOFT - Tách 2 trụ' : 'HARD - Lõi kín'}
             {autoPhaseMode !== 'isolated' ? ` | Tự ngẫu ${autoPhaseMode === 'additive' ? 'Cộng pha' : 'Ngược pha'}` : ''})
           </div>
         </Html>
@@ -481,7 +813,7 @@ function TransformerUnit3D({
   );
 }
 
-// Dựng 3D Ampe kế để bàn mặt nghiêng cỡ lớn (Kyoritsu) có thang chia vạch, kim quay động & cọc COM / 1,5 A / 3 A
+// Dựng 3D Ampe kế kim để bàn màu xám kem (mặt nghiêng trắng + cột 4 chốt 5 / 0.5 / 0.05 / 0 — bám sát ảnh 3)
 function BenchtopKyoritsuAmmeter3D({
   position,
   title,
@@ -495,55 +827,48 @@ function BenchtopKyoritsuAmmeter3D({
   onHoverTerminal,
   showLabels,
 }) {
-  // Góc kim từ +0,75 rad (0 A) sang -0,75 rad (1,5 A)
+  const topTex = useMemo(() => createBenchAmmeterTopTexture(), []);
+  useEffect(() => () => topTex.dispose(), [topTex]);
+
   const clamped = Math.min(1.65, Math.max(0, isPowerOn ? currentA : 0));
   const needleAngle = 0.72 - (clamped / 1.5) * 1.44;
 
   return (
     <group position={position}>
-      {/* Thân máy để bàn cỡ lớn màu xám sáng */}
-      <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.66, 0.32, 0.56]} />
-        <meshStandardMaterial color="#d8dde4" roughness={0.42} metalness={0.12} />
+      {/* Thân hộp ampe kế bàn xám kem */}
+      <mesh position={[0, 0.14, 0]} castShadow receiveShadow>
+        <boxGeometry args={[0.72, 0.28, 0.52]} />
+        <meshStandardMaterial color="#d6d3cb" roughness={0.44} metalness={0.08} />
       </mesh>
-      {/* Mặt nghiêng chứa thang đo chia vạch */}
-      <mesh position={[0, 0.34, -0.05]} rotation={[-0.42, 0, 0]} castShadow>
-        <boxGeometry args={[0.58, 0.05, 0.36]} />
-        <meshStandardMaterial color="#f8fafc" roughness={0.3} />
+      {/* Mặt trên in CanvasTexture (cửa sổ kim trắng trái + cột 4 thang A: 5, 0.5, 0.05, 0 phải) */}
+      <mesh position={[0, 0.284, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.68, 0.48]} />
+        <meshStandardMaterial map={topTex} roughness={0.38} />
       </mesh>
-      {/* Vòng cung thang chia vạch & kim chỉ thị đỏ */}
-      <group position={[0, 0.37, -0.05]} rotation={[-0.42, 0, 0]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.13, 0.005, 8, 28, Math.PI * 0.75]} />
-          <meshStandardMaterial color="#0f172a" />
+      {/* Kim chỉ thị 3D quay theo dòng điện thực */}
+      <group position={[-0.12, 0.295, 0.06]} rotation={[0, needleAngle, 0]}>
+        <mesh position={[0, 0, -0.09]}>
+          <boxGeometry args={[0.01, 0.008, 0.18]} />
+          <meshStandardMaterial color={overcurrent ? '#ef4444' : '#0f172a'} />
         </mesh>
-        <group position={[0, 0.008, 0.08]} rotation={[0, needleAngle, 0]}>
-          <mesh position={[0, 0, -0.065]}>
-            <boxGeometry args={[0.008, 0.006, 0.13]} />
-            <meshStandardMaterial color="#dc2626" />
-          </mesh>
-        </group>
-        {/* Nhãn thang đo trực tiếp trên mặt đồng hồ */}
-        <Html position={[0, 0.02, -0.02]} center transform distanceFactor={3.4} zIndexRange={[20, 0]}>
-          <div className="pointer-events-none select-none rounded border border-slate-400 bg-white/95 px-2 py-0.5 text-center font-mono text-[10px] font-bold text-slate-900">
-            <div>{title}: {formatComma(isPowerOn ? currentA : 0, 3)} A</div>
-            <div className={`text-[8px] ${overcurrent ? 'text-red-600' : 'text-slate-600'}`}>
-              KYORITSU 1,5 A / 3 A
-            </div>
-          </div>
-        </Html>
       </group>
-
-      {/* Cọc đo phụ 3 A trang trí màu đỏ cạnh cọc 1,5 A & COM */}
-      <mesh position={[-0.01, 0.18, 0.29]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.024, 0.024, 0.04, 14]} />
-        <meshStandardMaterial color="#b91c1c" />
-      </mesh>
+      {/* Cột 4 chốt cắm 3D bên phải (5, 0.5, 0.05 đỏ; 0 đen) */}
+      {[
+        { z: -0.13, col: '#dc2626' },
+        { z: -0.04, col: '#dc2626' },
+        { z: 0.05, col: '#dc2626' },
+        { z: 0.14, col: '#18181b' },
+      ].map((p, idx) => (
+        <mesh key={idx} position={[0.24, 0.30, p.z]}>
+          <cylinderGeometry args={[0.024, 0.026, 0.036, 14]} />
+          <meshStandardMaterial color={p.col} roughness={0.35} />
+        </mesh>
+      ))}
 
       {showLabels && (
-        <Html position={[0, 0.56, -0.05]} center zIndexRange={[20, 0]}>
+        <Html position={[0, 0.50, -0.05]} center zIndexRange={[20, 0]}>
           <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[10px] font-semibold text-amber-200 shadow">
-            {title} (Ampe kế bàn Kyoritsu)
+            {title}: {formatComma(isPowerOn ? currentA : 0, 3)} A (Ampe kế kim 5 / 0,5 / 0,05 / 0)
           </div>
         </Html>
       )}
@@ -568,7 +893,82 @@ function BenchtopKyoritsuAmmeter3D({
   );
 }
 
-// 2 Vôn kế số cầm tay V1, V2 đặt gọn bên phải để phân biệt rõ với Ampe kế bàn Kyoritsu
+// 2 Đồng hồ vạn năng số KYORITSU MODEL 1009 (vỏ cao su xanh ngọc + nhãn "KHÔNG ĐO DÒNG VƯỢT 1,5 A" — bám sát ảnh 3)
+function Kyoritsu1009Single3D({ position, val, warn, isPowerOn, faceTex }) {
+  const lcdCanvasRef = useRef(null);
+  const lcdTex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 96;
+    lcdCanvasRef.current = c;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+
+  useEffect(() => () => lcdTex.dispose(), [lcdTex]);
+
+  useEffect(() => {
+    const c = lcdCanvasRef.current;
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = warn ? '#fecaca' : '#c6d1bd';
+    ctx.fillRect(0, 0, 256, 96);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, 252, 92);
+    ctx.fillStyle = warn ? '#991b1b' : '#0f172a';
+    ctx.font = 'bold 58px monospace';
+    ctx.textAlign = 'right';
+    const txt = !isPowerOn ? '00.00' : warn ? 'OL 15V' : val.toFixed(2).padStart(5, '0');
+    ctx.fillText(txt, 236, 68);
+    lcdTex.needsUpdate = true;
+  }, [val, warn, isPowerOn, lcdTex]);
+
+  return (
+    <group position={position} rotation={[-0.45, 0, 0]}>
+      {/* Vỏ cao su bảo vệ màu xanh ngọc KYORITSU */}
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[0.46, 0.72, 0.16]} />
+        <meshStandardMaterial color="#0f766e" roughness={0.48} />
+      </mesh>
+      {/* Mặt máy in CanvasTexture sắc nét */}
+      <mesh position={[0, 0, 0.083]}>
+        <planeGeometry args={[0.44, 0.70]} />
+        <meshStandardMaterial map={faceTex} roughness={0.42} />
+      </mesh>
+      {/* Màn hình LCD live nằm đúng hốc phía trên nhãn "KHÔNG ĐO DÒNG VƯỢT 1,5 A" */}
+      <mesh position={[0, 0.215, 0.086]}>
+        <planeGeometry args={[0.31, 0.11]} />
+        <meshBasicMaterial map={lcdTex} />
+      </mesh>
+      {/* Núm xoay chọn thang đo 3D đen ở giữa */}
+      <group position={[0, -0.05, 0.10]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.095, 0.105, 0.036, 24]} />
+          <meshStandardMaterial color="#18181b" roughness={0.42} />
+        </mesh>
+        <mesh position={[0, 0.022, 0]} rotation={[0, -0.5, 0]}>
+          <boxGeometry args={[0.03, 0.018, 0.17]} />
+          <meshStandardMaterial color="#27272a" roughness={0.35} />
+        </mesh>
+      </group>
+      {/* 4 chốt giắc đo phía dưới (10A, mA đỏ; COM đen; V/Ω đỏ) */}
+      {[
+        [-0.12, -0.22, '#dc2626'],
+        [-0.12, -0.29, '#dc2626'],
+        [0.02, -0.29, '#18181b'],
+        [0.12, -0.29, '#dc2626'],
+      ].map(([jx, jy, jcol], idx) => (
+        <mesh key={idx} position={[jx, jy, 0.092]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.022, 0.024, 0.024, 14]} />
+          <meshStandardMaterial color={jcol} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function HandheldVoltmeters3D({
   u1_V,
   u2_V,
@@ -581,34 +981,18 @@ function HandheldVoltmeters3D({
   onHoverTerminal,
   showLabels,
 }) {
+  const faceTex = useMemo(() => createKyoritsu1009FaceTexture(), []);
+  useEffect(() => () => faceTex.dispose(), [faceTex]);
+
   return (
     <group>
-      {[
-        { x: 3.06, label: 'V₁', val: u1_V, warn: false },
-        { x: 3.56, label: 'V₂', val: u2_V, warn: over15V },
-      ].map((vm) => (
-        <group key={vm.label} position={[vm.x, 0.24, 0.42]} rotation={[-0.45, 0, 0]}>
-          <mesh castShadow receiveShadow>
-            <boxGeometry args={[0.42, 0.46, 0.16]} />
-            <meshStandardMaterial color="#0f766e" roughness={0.42} />
-          </mesh>
-          <mesh position={[0, 0.11, 0.085]}>
-            <boxGeometry args={[0.32, 0.14, 0.01]} />
-            <meshStandardMaterial color="#cbd5c0" roughness={0.3} />
-          </mesh>
-          <Html position={[0, 0.11, 0.095]} center transform distanceFactor={3.4} zIndexRange={[20, 0]}>
-            <div className="pointer-events-none select-none rounded bg-[#b7c4a9] px-1.5 py-0.5 text-center font-mono text-[10px] font-bold text-slate-950">
-              <div>{vm.label}: {formatComma(isPowerOn ? vm.val : 0, 2)} V</div>
-              {vm.warn && <div className="text-[8px] text-red-700">QUÁ 15 V!</div>}
-            </div>
-          </Html>
-        </group>
-      ))}
+      <Kyoritsu1009Single3D position={[3.04, 0.34, 0.44]} val={u1_V} warn={false} isPowerOn={isPowerOn} faceTex={faceTex} />
+      <Kyoritsu1009Single3D position={[3.58, 0.34, 0.44]} val={u2_V} warn={over15V} isPowerOn={isPowerOn} faceTex={faceTex} />
 
       {showLabels && (
-        <Html position={[3.31, 0.62, 0.35]} center zIndexRange={[20, 0]}>
+        <Html position={[3.31, 0.78, 0.35]} center zIndexRange={[20, 0]}>
           <div className="pointer-events-none whitespace-nowrap rounded bg-slate-900/90 px-2 py-0.5 text-[10px] font-semibold text-teal-300 shadow">
-            Vôn kế V₁, V₂ (AC)
+            2 × KYORITSU MODEL 1009 (V₁, V₂ — KHÔNG ĐO DÒNG VƯỢT 1,5 A)
           </div>
         </Html>
       )}
